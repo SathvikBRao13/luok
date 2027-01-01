@@ -201,7 +201,10 @@
     }
 
     /* ---------- Enter the world: start music + transition only here ---------- */
+    var fsDone = false;
     function goFullscreen() {
+      if (fsDone) return;
+      fsDone = true;
       try {
         var el = document.documentElement;
         if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.msFullscreenElement) {
