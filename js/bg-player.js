@@ -63,6 +63,8 @@
     function resolveWidget(track) {
       var url = track.link || "";
       if (/soundcloud\.com/i.test(url)) {
+        var mapped = window.SOUNDQUEST_WIDGETS && window.SOUNDQUEST_WIDGETS[url];
+        if (mapped) return Promise.resolve({ type: "soundcloud", src: mapped });
         var oe = "https://soundcloud.com/oembed?format=json&url=" + encodeURIComponent(url);
         return fetch(oe, { mode: "cors" })
           .then(function (r) { if (!r.ok) throw new Error("oembed"); return r.json(); })

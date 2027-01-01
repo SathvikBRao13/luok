@@ -25,7 +25,7 @@
     return null;
   }
 
-  function initInstagramBackground(url) {
+  function initInstagramBackground(url, openUrl) {
     var host = document.getElementById("ig-bg");
     if (!host) return;
     host.innerHTML = "";
@@ -48,8 +48,13 @@
       el.loop = true;
       el.playsInline = true;
       el.setAttribute("muted", "");
+      el.setAttribute("playsinline", "");
       var p = el.play();
       if (p && typeof p.catch === "function") p.catch(function () {});
+      document.addEventListener("pointerdown", function tryPlay() {
+        document.removeEventListener("pointerdown", tryPlay);
+        if (el.paused) el.play().catch(function () {});
+      }, { once: true });
     } else {
       el = document.createElement("iframe");
       el.src = info.src;
@@ -63,13 +68,14 @@
     }
     host.appendChild(el);
 
-    if (info.open) {
+    var target = openUrl || info.open;
+    if (target && /^https?:/i.test(target)) {
       var cta = document.querySelector(".home-cta");
       if (cta) {
         var a = document.createElement("a");
         a.id = "home-ig-link";
         a.className = "btn btn--ghost";
-        a.href = info.open;
+        a.href = target;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = "♥ WATCH ON INSTAGRAM ↗";
@@ -81,6 +87,7 @@
   window.initInstagramBackground = initInstagramBackground;
   ready(function () {
     var c = window.SITE_CONTENT;
-    initInstagramBackground(c && c.meta ? c.meta.instaReel : "");
+    var m = c && c.meta ? c.meta : {};
+    initInstagramBackground(m.instaVideo || m.instaReel || "", m.instaReel || "");
   });
 })();

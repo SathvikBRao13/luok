@@ -17,7 +17,8 @@ window.SITE_CONTENT = {
     siteTitle: "luok — Music & Code Portfolio",
     tagline: "Beats, games, and late-night builds — sound and code from luok.",
     themeColor: "#07070f",
-    instaReel: "https://www.instagram.com/reel/De7dH1HTm_2/"
+    instaReel: "https://www.instagram.com/reel/De7dH1HTm_2/",
+    instaVideo: "assets/luok-reel.mp4"
   },
 
   profile: {

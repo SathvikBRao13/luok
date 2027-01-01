@@ -29,6 +29,10 @@
   filter: grayscale(1) contrast(1.12) brightness(0.92) blur(4px);
   opacity: 0.72;
 }
+.ig-bg video {
+  filter: grayscale(1) contrast(1.15) brightness(0.95) blur(2px);
+  opacity: 0.78;
+}
 
 /* Keep the hero text crisp and the page on-brand */
 .ig-bg::after {
