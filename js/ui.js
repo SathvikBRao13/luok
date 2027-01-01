@@ -98,10 +98,20 @@
   }
 
   function applyRoute(route, initial) {
+    var prev = SQ.Router.current;
+    var prevIndex = ROUTES.indexOf(prev);
+    var nextIndex = ROUTES.indexOf(route);
+    var direction = nextIndex >= prevIndex ? "forward" : "backward";
+
     SQ.Router.current = route;
 
     SQ.$$(".screen").forEach(function (section) {
-      section.classList.toggle("is-active", section.getAttribute("data-screen") === route);
+      var isTarget = section.getAttribute("data-screen") === route;
+      section.classList.toggle("is-active", isTarget);
+      section.classList.remove("enter-forward", "enter-backward", "enter-initial");
+      if (isTarget) {
+        section.classList.add(initial ? "enter-initial" : (direction === "forward" ? "enter-forward" : "enter-backward"));
+      }
     });
 
     SQ.$$("[data-route]").forEach(function (link) {
@@ -128,7 +138,7 @@
     if (!initial) {
       var main = document.getElementById("main-content");
       if (main) { try { main.focus({ preventScroll: true }); } catch (e) {} }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
   }
 
