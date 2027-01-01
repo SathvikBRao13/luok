@@ -360,3 +360,27 @@
     if (isHome()) armIdle();
   })();
 
+  /* ---------- Brand logo heatup on hover ---------- */
+  (function () {
+    var brand = document.querySelector(".brand");
+    if (!brand) return;
+    var heatTimer = null;
+    function startHeat() {
+      brand.classList.add("is-heating");
+      brand.classList.remove("is-overheated");
+      if (heatTimer) clearTimeout(heatTimer);
+      heatTimer = setTimeout(function () {
+        if (brand.classList.contains("is-heating")) {
+          brand.classList.add("is-overheated");
+        }
+      }, 5000);
+    }
+    function stopHeat() {
+      if (heatTimer) { clearTimeout(heatTimer); heatTimer = null; }
+      brand.classList.remove("is-heating", "is-overheated");
+    }
+    brand.addEventListener("mouseenter", startHeat);
+    brand.addEventListener("mouseleave", stopHeat);
+    brand.addEventListener("blur", stopHeat);
+  })();
+
