@@ -83,27 +83,18 @@
     // Reel CTA removed; Instagram button lives in home markup.
   }
 
-  // Heartbeat: hovering the home menu items (Music/Work/Life/About) briefly
-  // restores the reel/video's original colors; it reverts afterwards.
+  // Heartbeat: while a home menu item is hovered, the reel shows its
+  // original colors; it reverts as soon as the pointer leaves.
   (function () {
     var host = document.getElementById("ig-bg");
     if (!host) return;
     var links = document.querySelectorAll(".game-menu__link");
-    var timer = null;
     function setColored(on) {
       host.classList.toggle("ig-bg--color", on);
     }
-    function arm() {
-      setColored(true);
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(function () { setColored(false); }, 1000);
-    }
     links.forEach(function (a) {
-      a.addEventListener("mouseenter", arm);
-      a.addEventListener("mouseleave", function () {
-        setColored(false);
-        if (timer) { clearTimeout(timer); timer = null; }
-      });
+      a.addEventListener("mouseenter", function () { setColored(true); });
+      a.addEventListener("mouseleave", function () { setColored(false); });
     });
   })();
 
