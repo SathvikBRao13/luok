@@ -338,10 +338,11 @@ body::before, body::after { display: none !important; }
 .toast-wrap { right: auto !important; left: 20px !important; bottom: 20px !important; }
 .toast { border-radius: 0 !important; background: rgba(0,0,0,0.96) !important; border: 1px solid #333 !important; font-family: "Syne", sans-serif !important; font-size: 11px !important; }
 .toast--success { border-color: color-mix(in srgb, var(--accent), transparent 45%) !important; }
-.site-footer { background: #000000 !important; border-top: 1px solid var(--line) !important; padding: 22px 0 !important; }
+.site-footer { background: transparent !important; border-top: none !important; padding: 22px 0 !important; position: relative; z-index: 2; }
 .site-footer__inner { font-family: "Syne", sans-serif !important; font-size: 10px !important; letter-spacing: 0.1em !important; text-transform: uppercase; color: #777 !important; }
 .site-footer__brand { font-family: "Syne", sans-serif !important; color: var(--fg) !important; }
 .site-footer__glyph { color: var(--accent) !important; }
+.site-footer__copy, .site-footer__copy span { color: var(--accent) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .mq-ticker__track { animation: none !important; }
