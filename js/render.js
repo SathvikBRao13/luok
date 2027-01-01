@@ -188,10 +188,17 @@
       }
 
       grid.innerHTML = this.projects.map(function (p, i) {
-        var a = accentOf(p, i);
         var glyph = GLYPHS[i % GLYPHS.length];
-        return '<article class="project-card reveal-item" style="--i:' + (i % 3) + '" tabindex="0" role="button" ' +
-          'data-index="' + i + '" data-category="' + esc(p.category) + '" aria-label="Open details: ' + esc(p.title) + '">' +
+        var link = p.links && p.links[0] && /^https?:/i.test(p.links[0].url || "") ? p.links[0].url : "";
+        var tag = link ? "a" : "article";
+        var attrs = link
+          ? 'href="' + esc(link) + '" target="_blank" rel="noopener noreferrer"'
+          : 'tabindex="0" role="button" data-index="' + i + '"';
+        var label = link
+          ? 'Open on GitHub <span class="project-card__cta-arrow" aria-hidden="true">↗</span>'
+          : 'View details <span class="project-card__cta-arrow" aria-hidden="true">→</span>';
+        return '<' + tag + ' class="project-card reveal-item" style="--i:' + (i % 3) + '" ' +
+          'data-category="' + esc(p.category) + '" aria-label="' + esc(p.title) + ' — ' + (link ? "open GitHub repository" : "open details") + '" ' + attrs + '>' +
           '<div class="project-card__cover">' +
             '<div class="project-card__cover-bg project-card__cover-bg--sharp"></div>' +
             '<div class="project-card__cover-inner">' +
@@ -203,9 +210,9 @@
             '<h3 class="project-card__title">' + esc(p.title) + "</h3>" +
             '<p class="project-card__desc">' + esc(p.summary) + "</p>" +
             '<div class="project-card__tags">' + (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
-            '<span class="project-card__cta">View details <span class="project-card__cta-arrow" aria-hidden="true">→</span></span>' +
+            '<span class="project-card__cta">' + label + "</span>" +
           "</div>" +
-        "</article>";
+        "</" + tag + ">";
       }).join("");
 
       if (empty) empty.hidden = this.projects.length !== 0;

@@ -90,7 +90,7 @@ js/mirror-controls.js locks the style (Syne / clean / signal red)
 css/bg-player.css   persistent background music bar
 js/bg-player.js     SoundCloud/YouTube widget playback + NEXT + LIKE↗
 css/ig-background.css + js/ig-background.js  Home Instagram/MP4 background
-js/content.js       ← EDIT THIS: all text, links, lists
+js/content.js       ← EDIT THIS: all text, links, lists (projects link to GitHub)
 js/storage.js       local life-journal storage + JSON backup
 js/audio.js         optional generative ambient beat (starts only on click)
 js/background.js    animated waveform/particle canvas

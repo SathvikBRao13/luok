@@ -166,64 +166,58 @@ window.SITE_CONTENT = {
 
   projects: [
     {
-      title: "2D Chess",
-      year: "2026",
-      category: "Game",
-      tags: ["JavaScript", "Chess Engine", "Web Audio"],
-      summary: "Zero-dependency two-player chess in the browser — legal-move engine, SAN history, FEN/PGN, clock and sound.",
-      details: "A complete vanilla-JS chess app with no frameworks and no build step. It includes a standalone rules engine covering legal moves, check/checkmate and draws, a board UI with SAN move history, FEN/PGN support, an optional AI, move timers and Web Audio sound. Open index.html and play in the browser.",
-      links: [],
-      accent: "#e7c377"
-    },
-    {
       title: "SOUNDQUEST Portfolio",
       year: "2027",
       category: "Web",
-      tags: ["HTML/CSS/JS", "Design", "Portfolio"],
-      summary: "This game-menu-style music + code portfolio — hash router, animated screens, canvas background and a one-file content model.",
-      details: "The site you are looking at: a handcrafted static portfolio with no framework and no build step. It uses a hash router, animated screen transitions, a canvas/waveform background, a localStorage journal with JSON import/export, and a single js/content.js file for all text, music and projects. Built to deploy free on static hosting.",
-      links: [],
-      accent: "#7c5cff"
+      tags: ["HTML/CSS/JS", "SoundCloud", "Static"],
+      summary: "This music + code portfolio: game-menu home, real SoundCloud player, reel background and one-file editing.",
+      details: "Static HTML/CSS/JS with no build step — hash router, SoundCloud widget queue with NEXT and Like↗, looping reel background, and a Local life journal with JSON export.",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/soundquest-site" }]
+    },
+    {
+      title: "Araa — Ambient VST3",
+      year: "2026",
+      category: "Audio",
+      tags: ["C++", "JUCE", "VST3"],
+      summary: "Windows VST3 that turns short samples into ambient pads, granular clouds and drones.",
+      details: "Six macro controls, key/scale-aware harmonic resonator, warp modes, bit-reduction and four variation slots. v0.2.0-alpha available on GitHub Releases.",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/araa-vst3" }]
+    },
+    {
+      title: "Agri-Cure",
+      year: "2026",
+      category: "AI",
+      tags: ["Flutter", "FastAPI", "PyTorch", "CLIP"],
+      summary: "Open-source AI crop & plant health assistant for South Indian plantations (early MVP).",
+      details: "Android app plus FastAPI backend using MobileNetV3 and Zero-Shot CLIP, grounded in verified ICAR/CPCRI treatment records for arecanut, coconut, pepper and banana.",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/agricure" }]
     },
     {
       title: "Meko One-Memory",
       year: "2026",
       category: "AI",
-      tags: ["Node.js", "MCP", "GitHub Actions", "Tests"],
-      summary: "Hackathon demo of one shared memory layer across AI agents — before/after APIs with a 0/5 to 5/5 compliance audit.",
-      details: "A hackathon project showing shared Meko context across agents. It ships before/after Node API implementations, an S1-S5 compliance audit (0/5 before, 5/5 after), passing node:test suites, and a pull-request review workflow. The source and history are public on GitHub.",
-      links: [{ label: "View on GitHub", url: "https://github.com/SathvikBRao13/meko-one-memory-yosh" }],
-      accent: "#22d3ee"
+      tags: ["Node.js", "MCP", "Audit", "Tests"],
+      summary: "One shared memory layer across Antigravity and OpenCode coding agents — hackathon demo.",
+      details: "Connects both harnesses to a Meko datapack, with before/after APIs, a 0/5 → 5/5 compliance audit and passing node:test suites.",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/meko-one-memory-yosh" }]
     },
     {
-      title: "Warp Extract CLI",
+      title: "StockVision AI",
       year: "2026",
-      category: "Audio",
-      tags: ["Node.js", "DSP", "CLI", "Audio"],
-      summary: "Dependency-free CLI reconstructing Ableton warp-marker mapping and phase-vocoder time-stretch, with self-test and WAV processing.",
-      details: "A technical audio-DSP reconstruction built from reverse-engineered evidence. It maps Ableton Live warp markers and implements phase-vocoder time-stretch in plain ES modules. Includes warp-cli.js for WAV processing and a built-in self-test (node warp-cli.js --selftest).",
-      links: [],
-      accent: "#ff7ab6"
+      category: "AI",
+      tags: ["Python", "Streamlit", "Sentiment", "ML"],
+      summary: "Stock price prediction from news sentiment in a six-stage modular pipeline.",
+      details: "Market and news collection, text preprocessing, sentiment scoring, hybrid features, comparative modelling and evaluation charts in one Streamlit app.",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/stockvision-ai" }]
     },
     {
-      title: "Workflow Cost CLI",
+      title: "Support Hackathon",
       year: "2026",
       category: "Tool",
-      tags: ["Node.js", "CLI", "JSONL", "Analytics"],
-      summary: "Small dependency-free CLI that summarizes a workflow ledger: run counts and run-weighted average token cost.",
-      details: "Reads an OpenCode workflow ledger in JSONL and reports total workflows, total runs, and average tokens per run weighted by run count. Zero dependencies — run node index.js <ledger.jsonl>.",
-      links: [],
-      accent: "#f59e6c"
-    },
-    {
-      title: "Araa2 Blood (WIP)",
-      year: "2027",
-      category: "Audio",
-      tags: ["DSP", "Audio FX", "VST3 / CLAP", "Porting"],
-      summary: "Work-in-progress port of the Araa audio effect to the Blood DSP toolchain, targeting VST3, CLAP and standalone.",
-      details: "An in-progress reimplementation of the Araa effect as Araa2: a 15-parameter base contract copied from the Araa2 drafts, plus a note-color extension and real-time-safety notes. The original JUCE source, binaries and UI/DSP internals are not included in this workspace, and the build has not been verified here — shown honestly as a work in progress rather than a finished release.",
-      links: [],
-      accent: "#7c5cff"
+      tags: ["Python", "Streamlit", "AI Agents", "Eval"],
+      summary: "Team hackathon workspace for support-ticket resolution with a locked baseline-vs-Meko contract.",
+      details: "Split into agent/, data/, kb/, eval/ and Streamlit app folders around resolve_ticket(ticket, mode='baseline'|'meko').",
+      links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/support-hackathon" }]
     }
   ],
 

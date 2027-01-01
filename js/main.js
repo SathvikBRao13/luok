@@ -50,13 +50,13 @@
     if (grid) {
       grid.addEventListener("click", function (e) {
         var card = e.target.closest(".project-card");
-        if (!card) return;
+        if (!card || card.tagName === "A") return;
         Render.openProject(Number(card.getAttribute("data-index")));
       });
       grid.addEventListener("keydown", function (e) {
         if (e.key !== "Enter" && e.key !== " ") return;
         var card = e.target.closest(".project-card");
-        if (!card) return;
+        if (!card || card.tagName === "A") return;
         e.preventDefault();
         Render.openProject(Number(card.getAttribute("data-index")));
       });
