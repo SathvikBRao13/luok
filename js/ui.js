@@ -106,8 +106,8 @@
     SQ.Router.current = route;
     window.__sqEnterWorldNav = false;
 
-    // Simple + reliable: adjacent moves slide both ways; jumps are instant.
-    var useSlide = !initial && Math.abs(diff) === 1;
+    // Slide for any page change in order direction (both ways).
+    var useSlide = !initial && diff !== 0;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
