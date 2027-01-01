@@ -283,17 +283,23 @@ code {
   transition: color 0.2s ease, text-shadow 0.2s ease, filter 0.2s ease;
 }
 /* Logo heatup: hover 5s => slowly heats, then overheated */
-.brand.is-heating .brand__name {
+.brand.is-heating .brand__name,
+#home-artist-name.is-heating {
   color: #ff6a2a !important;
   text-shadow: 0 0 8px rgba(255, 120, 40, 0.35), 0 0 18px rgba(255, 80, 20, 0.18);
   filter: saturate(1.1);
   transition: color 5s linear, text-shadow 5s linear, filter 5s linear;
 }
-.brand.is-overheated .brand__name {
+.brand.is-overheated .brand__name,
+#home-artist-name.is-overheated {
   color: #ff3b1a !important;
   text-shadow: 0 0 6px rgba(255, 90, 40, 0.9), 0 0 18px rgba(255, 50, 20, 0.75), 0 0 36px rgba(255, 30, 0, 0.45);
   filter: saturate(1.35);
   animation: logoOverheatPulse 0.9s ease-in-out infinite alternate;
+}
+#home-artist-name {
+  transition: color 0.2s ease, text-shadow 0.2s ease, filter 0.2s ease;
+  cursor: default;
 }
 @keyframes logoOverheatPulse {
   from {

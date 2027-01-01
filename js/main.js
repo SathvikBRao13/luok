@@ -360,27 +360,27 @@
     if (isHome()) armIdle();
   })();
 
-  /* ---------- Brand logo heatup on hover ---------- */
+  /* ---------- Logo heatup on hover (luok) ---------- */
   (function () {
-    var brand = document.querySelector(".brand");
-    if (!brand) return;
-    var heatTimer = null;
-    function startHeat() {
-      brand.classList.add("is-heating");
-      brand.classList.remove("is-overheated");
-      if (heatTimer) clearTimeout(heatTimer);
-      heatTimer = setTimeout(function () {
-        if (brand.classList.contains("is-heating")) {
-          brand.classList.add("is-overheated");
-        }
-      }, 5000);
-    }
-    function stopHeat() {
-      if (heatTimer) { clearTimeout(heatTimer); heatTimer = null; }
-      brand.classList.remove("is-heating", "is-overheated");
-    }
-    brand.addEventListener("mouseenter", startHeat);
-    brand.addEventListener("mouseleave", stopHeat);
-    brand.addEventListener("blur", stopHeat);
+    var targets = [document.querySelector(".brand"), document.getElementById("home-artist-name")].filter(Boolean);
+    if (!targets.length) return;
+    targets.forEach(function (el) {
+      var heatTimer = null;
+      function startHeat() {
+        el.classList.add("is-heating");
+        el.classList.remove("is-overheated");
+        if (heatTimer) clearTimeout(heatTimer);
+        heatTimer = setTimeout(function () {
+          if (el.classList.contains("is-heating")) el.classList.add("is-overheated");
+        }, 5000);
+      }
+      function stopHeat() {
+        if (heatTimer) { clearTimeout(heatTimer); heatTimer = null; }
+        el.classList.remove("is-heating", "is-overheated");
+      }
+      el.addEventListener("mouseenter", startHeat);
+      el.addEventListener("mouseleave", stopHeat);
+      el.addEventListener("blur", stopHeat);
+    });
   })();
 
