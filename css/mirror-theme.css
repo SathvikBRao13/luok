@@ -482,3 +482,5 @@ body:not(.is-scrolled) .site-header:focus-within {
 
 
 .cv__rating { color: #888; font-weight: 500; font-size: 11px; margin-left: 4px; }
+
+.home-social { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
