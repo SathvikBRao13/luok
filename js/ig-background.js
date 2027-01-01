@@ -25,10 +25,20 @@
     return null;
   }
 
+  function syncVisibility() {
+    var host = document.getElementById("ig-bg");
+    if (!host || !host.dataset.ready) return;
+    var home = document.getElementById("screen-home");
+    var active = !!(home && home.classList.contains("is-active"));
+    host.classList.toggle("is-active", active);
+  }
+
   function initInstagramBackground(url, openUrl) {
     var host = document.getElementById("ig-bg");
     if (!host) return;
+    if (host.parentElement !== document.body) document.body.appendChild(host);
     host.innerHTML = "";
+    host.dataset.ready = "";
     var old = document.getElementById("home-ig-link");
     if (old) old.remove();
 
@@ -37,7 +47,9 @@
       host.classList.remove("is-active");
       return;
     }
-    host.classList.add("is-active");
+    host.dataset.ready = "1";
+    syncVisibility();
+    window.addEventListener("hashchange", syncVisibility);
 
     var el;
     if (info.type === "video") {
