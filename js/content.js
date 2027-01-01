@@ -15,7 +15,7 @@ window.SITE_CONTENT = {
   meta: {
     brand: "",
     siteTitle: "luok — Music & Code Portfolio",
-    tagline: "Beats, games, and late-night builds — sound and code from luok.",
+    tagline: "music code game.",
     themeColor: "#07070f",
     instaReel: "https://www.instagram.com/reel/De7dH1HTm_2/",
     instaVideo: "assets/luok-reel.mp4",
