@@ -210,6 +210,12 @@
       var evalPct = (game._evalPct != null) ? game._evalPct : 50;
       var evalLabel = game._evalLabel || "0.0";
       var lastMove = (game._lastMove || "—");
+      var moveText = "Start position";
+      if (ply > 0) {
+        var moveSan = (game._sans && game._sans[ply-1]) ? game._sans[ply-1] : "?";
+        var moveNo = Math.ceil(ply/2);
+        moveText = (ply % 2 === 1 ? (moveNo + ". " + moveSan) : (moveNo + "... " + moveSan));
+      }
 
       return '<article class="chess-card chess-card--viewer">' +
         '<div class="chess-card__top">' +
@@ -240,7 +246,7 @@
               '<button type="button" class="cv__btn" data-cact="next" data-cid="' + esc(id) + '" aria-label="Next">▶</button>' +
               '<button type="button" class="cv__btn" data-cact="end" data-cid="' + esc(id) + '" aria-label="End">⏭</button>' +
             '</div>' +
-            '<p class="cv__status">' + esc(lastMove) + '</p>' +
+            '<p class="cv__status">' + esc(moveText) + ' · ' + esc(lastMove) + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="chess-card__foot">' +
@@ -294,22 +300,26 @@
     /* ---------- Eval (Stockfish) ---------- */
     var sf = null, sfReady = false, sfQueue = null;
     function initStockfish(){
-      if (sf || !window.Worker) return;
+      if (sf || !window.Worker || window.__sfInit) return;
+      window.__sfInit = true;
       try {
-        // use CDN stockfish
         var url = "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
-        sf = new Worker(url);
-        sf.onmessage = function(e){
-          var line = String(e.data||"");
-          if(line.indexOf("uciok")>-1){ sfReady=true; if(sfQueue){ var q=sfQueue; sfQueue=null; runEval(q.state,q.fen); } }
-          var m = line.match(/score cp (-?\d+)/);
-          var mm = line.match(/score mate (-?\d+)/);
-          if(m && sfQueue && sfQueue.state){ sfQueue.state.game._evalPct = evalPercent(Number(m[1]), null); sfQueue.state.game._evalLabel = (Number(m[1])/100).toFixed(1); if(Number(m[1])>0) sfQueue.state.game._evalLabel = "+"+sfQueue.state.game._evalLabel; }
-          if(mm && sfQueue && sfQueue.state){ var mate=Number(mm[1]); sfQueue.state.game._evalPct = evalPercent(null, mate); sfQueue.state.game._evalLabel = "M"+Math.abs(mate); }
-          if(line.indexOf("bestmove")>-1 && sfQueue){ var st=sfQueue.state; sfQueue=null; mount(); /* keep state ref */ }
-        };
-        sf.postMessage("uci");
-      } catch(e){ sf=null; }
+        fetch(url).then(function(r){ return r.text(); }).then(function(txt){
+          var blob = new Blob([txt], {type:"application/javascript"});
+          var wurl = URL.createObjectURL(blob);
+          sf = new Worker(wurl);
+          sf.onmessage = function(e){
+            var line = String(e.data||"");
+            if(line.indexOf("uciok")>-1){ sfReady=true; if(sfQueue){ var q=sfQueue; sfQueue=null; runEval(q.state,q.fen); } }
+            var m = line.match(/score cp (-?\d+)/);
+            var mm = line.match(/score mate (-?\d+)/);
+            if(m && sfQueue && sfQueue.state){ sfQueue.state.game._evalPct = evalPercent(Number(m[1]), null); sfQueue.state.game._evalLabel = (Number(m[1])/100).toFixed(1); if(Number(m[1])>0) sfQueue.state.game._evalLabel = "+"+sfQueue.state.game._evalLabel; }
+            if(mm && sfQueue && sfQueue.state){ var mate=Number(mm[1]); sfQueue.state.game._evalPct = evalPercent(null, mate); sfQueue.state.game._evalLabel = "M"+Math.abs(mate); }
+            if(line.indexOf("bestmove")>-1 && sfQueue){ var st=sfQueue.state; sfQueue=null; mount(); }
+          };
+          sf.postMessage("uci");
+        }).catch(function(){ window.__sfInit = false; });
+      } catch(e){ sf=null; window.__sfInit=false; }
     }
     function runEval(st, fen){
       if(!sf || !sfReady) return;
@@ -336,8 +346,9 @@
       var states = buildStatesFromPGN(pgn);
       if(!states || !states.length){ states = [g.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]; }
       var lastMove = "";
+      var sans = [];
       if(ChessCtor && pgn){
-        try { var tmp=new ChessCtor(); tmp.load_pgn(pgn,{sloppy:true}); var hist=tmp.history(); lastMove = hist.length ? ("Last: " + hist[hist.length-1]) : ""; } catch(e){}
+        try { var tmp=new ChessCtor(); tmp.load_pgn(pgn,{sloppy:true}); sans = tmp.history(); lastMove = sans.length ? ("Last: " + sans[sans.length-1]) : ""; } catch(e){}
       }
       var whiteTime="", blackTime="";
       try {
@@ -350,28 +361,38 @@
         }
       } catch(e){}
       g._lastMove = lastMove;
+      g._sans = sans;
       g._whiteTime = whiteTime;
       g._blackTime = blackTime;
       return { url:url, states:states, lastMove:lastMove };
     }
 
+    var lastArchiveFetch = 0;
+    var lastArchiveGame = null;
     function fetchLastGame(){
+      // cache archive fallback for 60s to avoid rate limits
+      if (lastArchiveGame && (Date.now() - lastArchiveFetch) < 60000) {
+        return Promise.resolve(lastArchiveGame);
+      }
       return fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games/archives", { cache: "no-store" })
-        .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
         .then(function(d){
           var arcs = (d && d.archives) ? d.archives : [];
           if(!arcs.length) return null;
-          return fetch(arcs[arcs.length-1], { cache:"no-store" }).then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); });
+          return fetch(arcs[arcs.length-1], { cache:"no-store" }).then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); });
         })
         .then(function(d){
           if(!d) return null;
           var games = (d && d.games) ? d.games : [];
           if(!games.length) return null;
-          return games[games.length-1];
+          lastArchiveGame = games[games.length-1];
+          lastArchiveFetch = Date.now();
+          return lastArchiveGame;
         })
-        .catch(function(){ return null; });
+        .catch(function(){ return lastArchiveGame; });
     }
 
+    var loadingArchive = false;
     function fetchGames(){
       var gamesP = fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games", { cache: "no-store" })
         .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
@@ -388,14 +409,41 @@
           return;
         }
 
-        // if no current daily games, show latest game from archives
-        if (!games.length && !Object.keys(boards).length) {
-          sub.textContent = "No live daily game · showing latest game";
+        // if no current daily games, show latest game from archives (and keep it)
+        if (!games.length) {
+          var hasLiveBoard = Object.keys(boards).some(function(k){ return !boards[k].archive; });
+          var hasArchiveBoard = Object.keys(boards).some(function(k){ return boards[k].archive; });
+          if (hasArchiveBoard && !hasLiveBoard) {
+            // keep showing archive board, refresh occasionally
+            if ((Date.now() - lastArchiveFetch) > 60000 && !loadingArchive) {
+              loadingArchive = true;
+              fetchLastGame().then(function(g){
+                loadingArchive = false;
+                if(g){ processGames([g], true); }
+              }).catch(function(){ loadingArchive = false; });
+            }
+            return;
+          }
+          if (!Object.keys(boards).length) {
+            if (loadingArchive) return;
+            loadingArchive = true;
+            sub.textContent = "No live daily game · showing latest game";
+            fetchLastGame().then(function(g){
+              loadingArchive = false;
+              if(!g){ mount(); return; }
+              processGames([g], true);
+            }).catch(function(){ loadingArchive = false; mount(); });
+            return;
+          }
+          // has live boards but API returned empty now - clear them and show archive
+          Object.keys(boards).forEach(function(k){ delete boards[k]; });
+          if (loadingArchive) return;
+          loadingArchive = true;
           fetchLastGame().then(function(g){
+            loadingArchive = false;
             if(!g){ mount(); return; }
-            games = [g];
-            processGames(games, true);
-          });
+            processGames([g], true);
+          }).catch(function(){ loadingArchive = false; mount(); });
           return;
         }
 
