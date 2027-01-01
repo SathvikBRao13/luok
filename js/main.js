@@ -219,6 +219,11 @@
         } catch (e) { /* ignore */ }
       });
     }
+    // Ensure only Enter the world gets slide transition; nav clicks do not.
+    SQ.$$("[data-route]").forEach(function (a) {
+      if (a.id === "home-enter-btn") return;
+      a.addEventListener("click", function () { window.__sqEnterWorldNav = false; });
+    });
   });
 
   function wireModalClose(modalId, closeId, backdropId) {
