@@ -252,18 +252,6 @@
 
     if (openLink) openLink.addEventListener("click", function () { started = true; });
 
-    /* Start on first user gesture anywhere on the page (browser autoplay rule). */
-    function firstGesture() {
-      if (started) return;
-      started = true;
-      document.removeEventListener("pointerdown", firstGesture);
-      document.removeEventListener("keydown", firstGesture);
-      play();
-      toast("♪ " + tracks[current].title + " — NEXT to skip, ♥ to like", "success");
-    }
-    document.addEventListener("pointerdown", firstGesture, { once: true });
-    document.addEventListener("keydown", firstGesture, { once: true });
-
     window.BGPlayer = {
       play: play,
       pause: pause,

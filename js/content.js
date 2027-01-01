@@ -14,8 +14,8 @@
 window.SITE_CONTENT = {
   meta: {
     brand: "",
-    siteTitle: "luok",
-    tagline: "Beats, games, and late-night builds.",
+    siteTitle: "luok — Music & Code Portfolio",
+    tagline: "Beats, games, and late-night builds — sound and code from luok.",
     themeColor: "#07070f",
     instaReel: "https://www.instagram.com/reel/De7dH1HTm_2/",
     instaVideo: "assets/luok-reel.mp4"
@@ -24,11 +24,11 @@ window.SITE_CONTENT = {
   profile: {
     name: "luok",
     artistName: "luok",
-    roles: [],
+    roles: ["Music Producer & Developer", "Sound Designer", "Creative Builder"],
     location: "Remote · Worldwide",
     email: "sathvikbrao131@gmail.com",
     bio: [
-      "I'm luok — building worlds you can hear and play. A track, a sound pack, a tiny game, or a tool: it usually starts with one texture, groove, or idea and grows into something you can move through.",
+      "I'm luok — a music producer and creative developer building worlds you can hear and play. A track, a sound pack, a tiny game, or a tool: it usually starts with one texture, groove, or idea and grows into something you can move through.",
       "On the music side I work in Ableton Live and FL Studio — beats, sound design, mixing, and cinematic or game-ready audio. On the tech side I build with JavaScript, Python, and AI tools: small web games, audio utilities, and automations. The through-line is the same in both: timing, feedback, and feel."
     ],
     stats: [

@@ -85,7 +85,7 @@
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
       setText("music-artist-name", p.artistName || p.name);
-      setText("music-roles", "");
+      setText("music-roles", (p.roles || []).join(" · "));
       setText("music-location-text", p.location);
 
       var skills = $("#music-skills");
@@ -278,7 +278,7 @@
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
       setText("about-name", p.name);
-      setText("about-roles", "");
+      setText("about-roles", (p.roles || []).join(" · "));
 
       var bio = $("#about-bio-text");
       if (bio) bio.innerHTML = (p.bio || []).map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("");
