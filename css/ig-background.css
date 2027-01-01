@@ -61,3 +61,10 @@
 .ig-bg.ig-bg--color video {
   filter: none;
 }
+
+/* Idle immersive (5s no mouse on Home): show reel in original colors until
+   the mouse moves again. */
+body.home-immersive .ig-bg iframe,
+body.home-immersive .ig-bg video {
+  filter: none;
+}
