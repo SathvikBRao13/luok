@@ -1,5 +1,5 @@
 /* ==========================================================
-   EDIT YOUR SITE HERE (SOUNDQUEST)
+   EDIT YOUR SITE HERE
    ----------------------------------------------------------
    This file controls all the text, links, and list items.
    - Keep the structure the same (quotes, commas, brackets).
@@ -13,7 +13,7 @@
 
 window.SITE_CONTENT = {
   meta: {
-    brand: "SOUNDQUEST",
+    brand: "",
     siteTitle: "luok — Music & Code Portfolio",
     tagline: "Beats, games, and late-night builds — sound and code from luok.",
     themeColor: "#07070f",
@@ -166,7 +166,7 @@ window.SITE_CONTENT = {
 
   projects: [
     {
-      title: "SOUNDQUEST Portfolio",
+      title: "Portfolio Site",
       year: "2027",
       category: "Web",
       tags: ["HTML/CSS/JS", "SoundCloud", "Static"],

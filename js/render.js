@@ -56,9 +56,9 @@
       var p = c.profile, m = c.meta;
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
-      setText("brand-name", m.brand);
-      setText("footer-brand", m.brand);
-      setText("home-brand-text", m.brand);
+      setText("brand-name", m.brand || "");
+      setText("footer-brand", m.brand || "");
+      setText("home-brand-text", m.brand || "");
       document.title = m.siteTitle || (m.brand + " — Portfolio");
 
       setText("home-artist-name", p.name);
