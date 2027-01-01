@@ -209,8 +209,10 @@
               if (errEl) errEl.textContent = "";
               SQ.toast("Message sent. Thank you!", "success");
             } else {
-              if (errEl) errEl.textContent = (data && data.message) || "Could not send. Try again later.";
-              SQ.toast("Send failed.", "error");
+              var msg = (data && data.message) || "Could not send. Try again later.";
+              if (errEl) errEl.textContent = msg;
+              SQ.toast("Send failed: " + msg, "error");
+              console.warn("Web3Forms:", data);
             }
           })
           .catch(function () {
