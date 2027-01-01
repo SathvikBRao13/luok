@@ -104,13 +104,10 @@
     var diff = nextIndex - prevIndex;
 
     SQ.Router.current = route;
-
-    if (!initial && window.__sqEnterWorldNav === true) {
-      window.__sqWorldMode = true;
-    }
     window.__sqEnterWorldNav = false;
 
-    var useSlide = !initial && window.__sqWorldMode === true && Math.abs(diff) === 1;
+    // Simple + reliable: adjacent moves slide both ways; jumps are instant.
+    var useSlide = !initial && Math.abs(diff) === 1;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
@@ -122,7 +119,6 @@
         } else if (initial) {
           section.classList.add("enter-initial");
         }
-        // non-adjacent nav clicks: instant
       }
     });
 
