@@ -201,9 +201,10 @@
           'data-category="' + esc(p.category) + '" aria-label="' + esc(p.title) + ' — ' + (link ? "open GitHub repository" : "open details") + '" ' + attrs + '>' +
           '<div class="project-card__cover">' +
             '<div class="project-card__cover-bg project-card__cover-bg--sharp"></div>' +
+            (p.image ? '<img class="project-card__img" src="' + esc(p.image) + '" alt="" loading="lazy">' : "") +
             '<div class="project-card__cover-inner">' +
               '<div class="project-card__cover-top"><span class="project-card__category">' + esc(p.category) + '</span><span class="project-card__year">' + esc(p.year) + "</span></div>" +
-              '<span class="project-card__glyph" aria-hidden="true">' + glyph + "</span>" +
+              (p.image ? "" : '<span class="project-card__glyph" aria-hidden="true">' + glyph + "</span>") +
             "</div>" +
           "</div>" +
           '<div class="project-card__body">' +

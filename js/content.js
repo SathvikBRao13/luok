@@ -172,6 +172,7 @@ window.SITE_CONTENT = {
       tags: ["HTML/CSS/JS", "SoundCloud", "Static"],
       summary: "This music + code portfolio: game-menu home, real SoundCloud player, reel background and one-file editing.",
       details: "Static HTML/CSS/JS with no build step — hash router, SoundCloud widget queue with NEXT and Like↗, looping reel background, and a Local life journal with JSON export.",
+      image: "assets/projects/soundquest-site.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/soundquest-site" }]
     },
     {
@@ -181,6 +182,7 @@ window.SITE_CONTENT = {
       tags: ["C++", "JUCE", "VST3"],
       summary: "Windows VST3 that turns short samples into ambient pads, granular clouds and drones.",
       details: "Six macro controls, key/scale-aware harmonic resonator, warp modes, bit-reduction and four variation slots. v0.2.0-alpha available on GitHub Releases.",
+      image: "assets/projects/araa-vst3.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/araa-vst3" }]
     },
     {
@@ -190,6 +192,7 @@ window.SITE_CONTENT = {
       tags: ["Flutter", "FastAPI", "PyTorch", "CLIP"],
       summary: "Open-source AI crop & plant health assistant for South Indian plantations (early MVP).",
       details: "Android app plus FastAPI backend using MobileNetV3 and Zero-Shot CLIP, grounded in verified ICAR/CPCRI treatment records for arecanut, coconut, pepper and banana.",
+      image: "assets/projects/agricure.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/agricure" }]
     },
     {
@@ -199,6 +202,7 @@ window.SITE_CONTENT = {
       tags: ["Node.js", "MCP", "Audit", "Tests"],
       summary: "One shared memory layer across Antigravity and OpenCode coding agents — hackathon demo.",
       details: "Connects both harnesses to a Meko datapack, with before/after APIs, a 0/5 → 5/5 compliance audit and passing node:test suites.",
+      image: "assets/projects/meko-one-memory-yosh.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/meko-one-memory-yosh" }]
     },
     {
@@ -208,6 +212,7 @@ window.SITE_CONTENT = {
       tags: ["Python", "Streamlit", "Sentiment", "ML"],
       summary: "Stock price prediction from news sentiment in a six-stage modular pipeline.",
       details: "Market and news collection, text preprocessing, sentiment scoring, hybrid features, comparative modelling and evaluation charts in one Streamlit app.",
+      image: "assets/projects/stockvision-ai.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/stockvision-ai" }]
     },
     {
@@ -217,6 +222,7 @@ window.SITE_CONTENT = {
       tags: ["Python", "Streamlit", "AI Agents", "Eval"],
       summary: "Team hackathon workspace for support-ticket resolution with a locked baseline-vs-Meko contract.",
       details: "Split into agent/, data/, kb/, eval/ and Streamlit app folders around resolve_ticket(ticket, mode='baseline'|'meko').",
+      image: "assets/projects/support-hackathon.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/support-hackathon" }]
     }
   ],

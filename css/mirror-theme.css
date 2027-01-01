@@ -259,8 +259,20 @@ body::before, body::after { display: none !important; }
   border-radius: 0 !important; box-shadow: none !important; transition: 0.25s ease;
 }
 .project-card:hover { border-color: var(--accent) !important; transform: translateY(-4px); box-shadow: none !important; }
-.project-card__cover { border-radius: 0 !important; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse, #292929, #080808 68%) !important; }
+.project-card__cover { border-radius: 0 !important; border-bottom: 1px solid var(--line); background: #000 !important; aspect-ratio: 16 / 9 !important; }
 .project-card__cover-bg--sharp { background: transparent !important; }
+.project-card__img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(1) contrast(1.08) brightness(0.72);
+  transition: filter 0.25s ease, transform 0.35s ease;
+}
+.project-card:hover .project-card__img { filter: grayscale(0) contrast(1.02) brightness(0.9); transform: scale(1.02); }
+.project-card__cover::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.45));
+}
+.project-card__cover-inner { z-index: 3; }
 .project-card__glyph {
   font-size: 66px !important; color: #ddd !important; text-shadow: none !important;
 }
