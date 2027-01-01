@@ -46,11 +46,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="#/home" data-route="home"><span class="site-nav__index" aria-hidden="true">00</span>Home</a></li>
-          <li><a class="site-nav__link" href="#/music" data-route="music"><span class="site-nav__index" aria-hidden="true">01</span>Music</a></li>
-          <li><a class="site-nav__link" href="#/work" data-route="work"><span class="site-nav__index" aria-hidden="true">02</span>Work</a></li>
-          <li><a class="site-nav__link" href="#/life" data-route="life"><span class="site-nav__index" aria-hidden="true">03</span>Life</a></li>
-          <li><a class="site-nav__link" href="#/about" data-route="about"><span class="site-nav__index" aria-hidden="true">04</span>About</a></li>
+          <li><a class="site-nav__link" href="#/home" data-route="home">Home</a></li>
+          <li><a class="site-nav__link" href="#/music" data-route="music">Music</a></li>
+          <li><a class="site-nav__link" href="#/work" data-route="work">Work</a></li>
+          <li><a class="site-nav__link" href="#/life" data-route="life">Life</a></li>
+          <li><a class="site-nav__link" href="#/about" data-route="about">About</a></li>
         </ul>
       </nav>
 
@@ -85,11 +85,11 @@
       <p class="mobile-menu__eyebrow">Select destination</p>
       <nav aria-label="Mobile navigation">
         <ul class="mobile-menu__list">
-          <li><a class="mobile-menu__link" href="#/home" data-route="home"><span class="mobile-menu__num">00</span><span class="mobile-menu__label">Home</span><span class="mobile-menu__hint">Title screen</span></a></li>
-          <li><a class="mobile-menu__link" href="#/music" data-route="music"><span class="mobile-menu__num">01</span><span class="mobile-menu__label">Music</span><span class="mobile-menu__hint">Tracks &amp; sound</span></a></li>
-          <li><a class="mobile-menu__link" href="#/work" data-route="work"><span class="mobile-menu__num">02</span><span class="mobile-menu__label">Work</span><span class="mobile-menu__hint">Projects &amp; builds</span></a></li>
-          <li><a class="mobile-menu__link" href="#/life" data-route="life"><span class="mobile-menu__num">03</span><span class="mobile-menu__label">Life</span><span class="mobile-menu__hint">Journal &amp; moments</span></a></li>
-          <li><a class="mobile-menu__link" href="#/about" data-route="about"><span class="mobile-menu__num">04</span><span class="mobile-menu__label">About</span><span class="mobile-menu__hint">Bio &amp; contact</span></a></li>
+          <li><a class="mobile-menu__link" href="#/home" data-route="home"><span class="mobile-menu__label">Home</span><span class="mobile-menu__hint">Title screen</span></a></li>
+          <li><a class="mobile-menu__link" href="#/music" data-route="music"><span class="mobile-menu__label">Music</span><span class="mobile-menu__hint">Tracks &amp; sound</span></a></li>
+          <li><a class="mobile-menu__link" href="#/work" data-route="work"><span class="mobile-menu__label">Work</span><span class="mobile-menu__hint">Projects &amp; builds</span></a></li>
+          <li><a class="mobile-menu__link" href="#/life" data-route="life"><span class="mobile-menu__label">Life</span><span class="mobile-menu__hint">Journal &amp; moments</span></a></li>
+          <li><a class="mobile-menu__link" href="#/about" data-route="about"><span class="mobile-menu__label">About</span><span class="mobile-menu__hint">Bio &amp; contact</span></a></li>
         </ul>
       </nav>
       <p class="mobile-menu__footer"><span aria-hidden="true">♟ </span>Press a destination to enter</p>
@@ -104,9 +104,9 @@
       <div class="ig-bg" id="ig-bg" aria-hidden="true"></div>
       <div class="home-layout">
         <div class="home-hero">
-          <p class="eyebrow home-eyebrow reveal-item" style="--i:0">
+          <p class="eyebrow home-eyebrow reveal-item" style="--i:0" id="home-eyebrow-wrap" hidden>
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span id="home-eyebrow-text">Player 1 · Music producer</span>
+            <span id="home-eyebrow-text"></span>
           </p>
 
           <p class="home-pretitle reveal-item" style="--i:1" id="home-brand-line" hidden></p>
@@ -135,7 +135,7 @@
             <ul class="game-menu" id="game-menu" aria-label="Main menu">
               <li class="game-menu__item">
                 <a class="game-menu__link" href="#/music" data-route="music" data-menu-index="0">
-                  <span class="game-menu__num" aria-hidden="true">01</span>
+
                   <span class="game-menu__icon" aria-hidden="true">♙</span>
                   <span class="game-menu__body">
                     <span class="game-menu__title">Music</span>
@@ -146,7 +146,7 @@
               </li>
               <li class="game-menu__item">
                 <a class="game-menu__link" href="#/work" data-route="work" data-menu-index="1">
-                  <span class="game-menu__num" aria-hidden="true">02</span>
+
                   <span class="game-menu__icon" aria-hidden="true">♖</span>
                   <span class="game-menu__body">
                     <span class="game-menu__title">Work</span>
@@ -157,7 +157,7 @@
               </li>
               <li class="game-menu__item">
                 <a class="game-menu__link" href="#/life" data-route="life" data-menu-index="2">
-                  <span class="game-menu__num" aria-hidden="true">03</span>
+
                   <span class="game-menu__icon" aria-hidden="true">♗</span>
                   <span class="game-menu__body">
                     <span class="game-menu__title">Life</span>
@@ -168,7 +168,7 @@
               </li>
               <li class="game-menu__item">
                 <a class="game-menu__link" href="#/about" data-route="about" data-menu-index="3">
-                  <span class="game-menu__num" aria-hidden="true">04</span>
+
                   <span class="game-menu__icon" aria-hidden="true">♔</span>
                   <span class="game-menu__body">
                     <span class="game-menu__title">About</span>
@@ -231,7 +231,7 @@
     <section class="screen" data-screen="music" id="screen-music" aria-labelledby="music-title">
       <div class="screen-inner">
         <div class="screen-header">
-          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">01 /</span> The sound</p>
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The sound</p>
           <h2 class="screen-title" id="music-title">Music <span class="screen-title__glyph" aria-hidden="true">♙</span></h2>
           <p class="screen-lead">Tracks, textures, and moods from the studio. Press play on a vibe — every piece is a small world.</p>
         </div>
@@ -240,7 +240,7 @@
           <div class="music-profile__main">
             <p class="music-profile__label">Artist profile</p>
             <p class="music-profile__name" id="music-artist-name">luok</p>
-            <p class="music-profile__roles" id="music-roles">Music Producer · Sound Designer</p>
+            <p class="music-profile__roles" id="music-roles" hidden></p>
             <p class="music-profile__location" id="music-location"><span aria-hidden="true">⌖ </span><span id="music-location-text">Your City, Earth</span></p>
           </div>
           <div class="music-profile__skills">
@@ -269,7 +269,7 @@
     <section class="screen" data-screen="work" id="screen-work" aria-labelledby="work-title">
       <div class="screen-inner">
         <div class="screen-header">
-          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">02 /</span> The build</p>
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The build</p>
           <h2 class="screen-title" id="work-title">Work <span class="screen-title__glyph" aria-hidden="true">♖</span></h2>
           <p class="screen-lead">Music projects, sound design, web experiments, and small games — the things I make when curiosity wins.</p>
         </div>
@@ -289,7 +289,7 @@
     <section class="screen" data-screen="life" id="screen-life" aria-labelledby="life-title">
       <div class="screen-inner">
         <div class="screen-header">
-          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">03 /</span> The journey</p>
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The journey</p>
           <h2 class="screen-title" id="life-title">Life <span class="screen-title__glyph" aria-hidden="true">♗</span></h2>
           <p class="screen-lead">A journal of studio moments, small wins, and ideas worth keeping. The real story behind the sound.</p>
         </div>
@@ -324,7 +324,7 @@
     <section class="screen" data-screen="about" id="screen-about" aria-labelledby="about-title">
       <div class="screen-inner">
         <div class="screen-header">
-          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">04 /</span> The player</p>
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The player</p>
           <h2 class="screen-title" id="about-title">About <span class="screen-title__glyph" aria-hidden="true">♔</span></h2>
           <p class="screen-lead">A bit about me, what I use, and where to find me. Every good quest needs a party invite.</p>
         </div>
@@ -349,7 +349,7 @@
             </div>
             <div class="about-bio__content">
               <p class="about-bio__name" id="about-name">luok</p>
-              <p class="about-bio__roles" id="about-roles">Music Producer · Sound Designer · Creative Builder</p>
+              <p class="about-bio__roles" id="about-roles" hidden></p>
               <div class="about-bio__text" id="about-bio-text">
                 <!-- rendered by JS -->
               </div>
@@ -495,12 +495,12 @@
   <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Scripts (classic, file:// safe, order matters) -->
-  <script src="js/content.js?v=11"></script>
+  <script src="js/content.js?v=12"></script>
   <script src="js/storage.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/background.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/render.js?v=6"></script>
+  <script src="js/render.js?v=7"></script>
   <script src="js/main.js?v=9"></script>
   <script src="js/mirror-controls.js?v=4"></script>
   <script src="js/player-tracks.js?v=2"></script>

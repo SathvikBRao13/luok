@@ -64,7 +64,7 @@
       setText("home-artist-name", p.name);
       setText("home-tagline", m.tagline);
       setText("home-intro", (p.bio && p.bio[0]) || "");
-      setText("home-eyebrow-text", "Player 1 · " + ((p.roles && p.roles[0]) || "Creator"));
+      setText("home-eyebrow-text", "");
 
       var t0 = c.music[0];
       if (t0) {
@@ -85,7 +85,7 @@
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
       setText("music-artist-name", p.artistName || p.name);
-      setText("music-roles", (p.roles || []).join(" · "));
+      setText("music-roles", "");
       setText("music-location-text", p.location);
 
       var skills = $("#music-skills");
@@ -278,7 +278,7 @@
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
       setText("about-name", p.name);
-      setText("about-roles", (p.roles || []).join(" · "));
+      setText("about-roles", "");
 
       var bio = $("#about-bio-text");
       if (bio) bio.innerHTML = (p.bio || []).map(function (para) { return "<p>" + esc(para) + "</p>"; }).join("");

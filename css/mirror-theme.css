@@ -88,7 +88,7 @@ body::before, body::after { display: none !important; }
 .menu-toggle { border: 1px solid #333 !important; border-radius: 0 !important; }
 
 .mobile-menu { background: #000000 !important; }
-.mobile-menu__link { border: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; }
+.mobile-menu__link { border: none !important; border-radius: 0 !important; background: transparent !important; }
 .mobile-menu__num { color: var(--accent) !important; font-family: "Syne", sans-serif !important; }
 .mobile-menu__label { font-family: "Syne", sans-serif !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: -0.02em; }
 .mobile-menu__hint { font-family: "Syne", sans-serif !important; text-transform: uppercase; letter-spacing: 0.1em; }
@@ -165,8 +165,8 @@ body::before, body::after { display: none !important; }
 .home-menu-wrap { margin-top: 56px !important; max-width: 860px; }
 
 /* Index-style menu rows */
-.game-menu { gap: 0 !important; border-top: 1px solid var(--line); }
-.game-menu__item { border-bottom: 1px solid var(--line); }
+.game-menu { gap: 0 !important; border-top: none !important; }
+.game-menu__item { border-bottom: none !important; }
 .game-menu__link {
   background: transparent !important; border: 0 !important; border-radius: 0 !important;
   padding: 23px 10px !important; gap: 22px !important; box-shadow: none !important;
