@@ -252,6 +252,24 @@
 
     if (openLink) openLink.addEventListener("click", function () { started = true; });
 
+    /* Auto-play on open/reload (best effort) + fallback to first gesture */
+    function tryAutoPlay() {
+      if (started) return;
+      started = true;
+      play();
+    }
+    // try on load (may be blocked by browser policy)
+    setTimeout(tryAutoPlay, 600);
+    // fallback: first user gesture
+    function firstGesture() {
+      if (!started) { started = true; play(); }
+      else if (!playing) { play(); }
+      document.removeEventListener("pointerdown", firstGesture);
+      document.removeEventListener("keydown", firstGesture);
+    }
+    document.addEventListener("pointerdown", firstGesture, { once: true });
+    document.addEventListener("keydown", firstGesture, { once: true });
+
     window.BGPlayer = {
       play: play,
       pause: pause,
