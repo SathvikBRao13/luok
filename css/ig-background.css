@@ -54,3 +54,10 @@
     background: linear-gradient(180deg, rgba(2,2,2,0.86), rgba(2,2,2,0.55) 55%, rgba(2,2,2,0.88));
   }
 }
+
+/* Heartbeat: while a home menu item is hovered, the reel briefly shows
+   its original colors (no grayscale); it reverts afterwards. */
+.ig-bg.ig-bg--color iframe,
+.ig-bg.ig-bg--color video {
+  filter: none;
+}

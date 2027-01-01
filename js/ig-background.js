@@ -80,21 +80,32 @@
     }
     host.appendChild(el);
 
-    var target = openUrl || info.open;
-    if (target && /^https?:/i.test(target)) {
-      var cta = document.querySelector(".home-cta");
-      if (cta) {
-        var a = document.createElement("a");
-        a.id = "home-ig-link";
-        a.className = "btn btn--ghost";
-        a.href = target;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "♥ WATCH ON INSTAGRAM ↗";
-        cta.appendChild(a);
-      }
-    }
+    // Reel CTA removed; Instagram button lives in home markup.
   }
+
+  // Heartbeat: hovering the home menu items (Music/Work/Life/About) briefly
+  // restores the reel/video's original colors; it reverts afterwards.
+  (function () {
+    var host = document.getElementById("ig-bg");
+    if (!host) return;
+    var links = document.querySelectorAll(".game-menu__link");
+    var timer = null;
+    function setColored(on) {
+      host.classList.toggle("ig-bg--color", on);
+    }
+    function arm() {
+      setColored(true);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { setColored(false); }, 1000);
+    }
+    links.forEach(function (a) {
+      a.addEventListener("mouseenter", arm);
+      a.addEventListener("mouseleave", function () {
+        setColored(false);
+        if (timer) { clearTimeout(timer); timer = null; }
+      });
+    });
+  })();
 
   window.initInstagramBackground = initInstagramBackground;
   ready(function () {
