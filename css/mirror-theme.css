@@ -251,6 +251,23 @@ body.mq-clean::after { opacity: 0.25; }
 .track-cover__bg--sharp, .featured-track__visual-bg--sharp, .project-card__cover-bg--sharp {
   background: radial-gradient(ellipse at center, #292929, #080808 70%) !important;
 }
+
+/* Real SoundCloud uploaded artwork on the Music screen */
+.track-cover__img, .featured-track__art {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: contrast(1.04) saturate(1) brightness(1);
+}
+.track-cover::after, .featured-track__visual::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4,4,4,0.12), rgba(4,4,4,0.42));
+}
+.featured-track__visual::after {
+  background: linear-gradient(180deg, rgba(4,4,4,0.26), rgba(4,4,4,0.62));
+}
+.track-cover__num, .track-cover__glyph, .track-cover__wave,
+.featured-track__visual-label, .featured-track__visual-title { z-index: 3; }
+.track-cover__wave { opacity: 0.35; }
 .track-title { font-family: "Space Grotesk", sans-serif !important; font-weight: 600 !important; color: var(--fg) !important; text-shadow: none !important; }
 .track-meta { font-family: "DM Mono", monospace !important; font-size: 10px !important; letter-spacing: 0.08em !important; text-transform: uppercase; color: #888 !important; }
 .track-desc { color: #9a9a9a !important; }

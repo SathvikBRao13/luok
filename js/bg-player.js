@@ -32,6 +32,7 @@
     bar.innerHTML =
       '<div class="bgp__inner">' +
         '<div class="bgp__now">' +
+          '<img class="bgp__art" id="bgp-art" alt="" hidden>' +
           '<span class="bgp__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
           '<span class="bgp__idx" id="bgp-idx"></span>' +
           '<span class="bgp__title" id="bgp-title"></span>' +
@@ -53,6 +54,7 @@
     var idxEl = document.getElementById("bgp-idx");
     var titleEl = document.getElementById("bgp-title");
     var genreEl = document.getElementById("bgp-genre");
+    var artEl = document.getElementById("bgp-art");
 
     /* ---------- Resolve a playable embeddable URL ---------- */
     function youtubeId(url) {
@@ -102,6 +104,13 @@
       idxEl.textContent = String(current + 1).padStart(2, "0") + "/" + String(tracks.length).padStart(2, "0");
       titleEl.textContent = t.title;
       genreEl.textContent = (t.genre && t.genre !== "—" ? t.genre : "Track") + (t.artist ? " · " + t.artist : "");
+      if (t.art) {
+        artEl.src = t.art;
+        artEl.hidden = false;
+      } else {
+        artEl.removeAttribute("src");
+        artEl.hidden = true;
+      }
       playBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY";
       bar.classList.toggle("is-playing", playing);
 

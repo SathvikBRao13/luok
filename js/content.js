@@ -68,6 +68,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist · ft. clvr",
       description: "Ambient freeverse featuring clvr.",
+      art: "https://i1.sndcdn.com/artworks-5ZTrnnf7FLRcAt9l-aZOrzA-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/babygirl-freeverse-ft-clvr",
       accent: "#7c5cff"
     },
@@ -77,6 +78,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Dance & EDM single.",
+      art: "https://i1.sndcdn.com/artworks-2nNwMOI1Vfxq8hgq-qdnh1w-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/remember",
       accent: "#22d3ee"
     },
@@ -86,6 +88,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Electronic single.",
+      art: "https://i1.sndcdn.com/artworks-oFWjP3IPg7EsvKwI-bvuuWg-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/all-is-weel",
       accent: "#e7c377"
     },
@@ -95,6 +98,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Ambient cut, self-produced.",
+      art: "https://i1.sndcdn.com/artworks-NeT5zN3UK3W798Os-yyBuxg-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/cold",
       accent: "#ff7ab6"
     },
@@ -104,6 +108,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Trap single.",
+      art: "https://i1.sndcdn.com/artworks-ZkPNrh92yPHTTwyV-VbyxoQ-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/stories",
       accent: "#f59e6c"
     },
@@ -113,6 +118,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Trap single.",
+      art: "https://i1.sndcdn.com/artworks-3xnr8ryyX2EyFB55-UfIAFw-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/numb",
       accent: "#7c5cff"
     },
@@ -122,6 +128,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Producer",
       description: "Sampled instrumental beat.",
+      art: "https://i1.sndcdn.com/artworks-EC3VlpM3eHczC8oq-5a51Xg-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/k9-beat",
       accent: "#22d3ee"
     },
@@ -131,6 +138,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist",
       description: "Raw trap freestyle.",
+      art: "https://i1.sndcdn.com/artworks-ypL2bfHUTzNxUWwb-uCn7VA-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/helldrive-raw-freestyle",
       accent: "#e7c377"
     },
@@ -140,6 +148,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist",
       description: "R&B / soul freestyle.",
+      art: "https://i1.sndcdn.com/artworks-ZzmessNbX3cl6VYu-RzoY4A-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/error",
       accent: "#ff7ab6"
     },
@@ -149,6 +158,7 @@ window.SITE_CONTENT = {
       year: "2026",
       role: "Artist / Producer",
       description: "Out now on SoundCloud.",
+      art: "https://i1.sndcdn.com/artworks-8h9yC9cS4eD7ipcC-i1pFig-t500x500.jpg",
       link: "https://soundcloud.com/dvw-561798069/gudiya",
       accent: "#f59e6c"
     }

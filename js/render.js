@@ -102,6 +102,7 @@
           '<div class="featured-track__inner">' +
             '<div class="featured-track__visual">' +
               '<div class="featured-track__visual-bg featured-track__visual-bg--sharp"></div>' +
+              (f.art ? '<img class="featured-track__art" src="' + esc(f.art) + '" alt="" loading="lazy">' : "") +
               '<span class="featured-track__visual-label">Featured track</span>' +
               '<h3 class="featured-track__visual-title">' + esc(f.title) + "</h3>" +
             "</div>" +
@@ -128,6 +129,7 @@
           return '<article class="track-row reveal-item" style="--i:' + Math.min(i, 6) + '">' +
             '<div class="track-cover">' +
               '<div class="track-cover__bg track-cover__bg--sharp"></div>' +
+              (t.art ? '<img class="track-cover__img" src="' + esc(t.art) + '" alt="" loading="lazy">' : "") +
               '<span class="track-cover__num">' + num + "</span>" +
               '<span class="track-cover__glyph" aria-hidden="true">♪</span>' +
               '<svg class="track-cover__wave" viewBox="0 0 82 34" preserveAspectRatio="none" aria-hidden="true">' + waveBars(i + 1) + "</svg>" +

@@ -67,7 +67,9 @@ keeps playing as you move between screens — no API key required.
   page so you can like/save it there
 
 To add or change music, edit the `music` list in `js/content.js` with real
-SoundCloud or YouTube URLs.
+SoundCloud or YouTube URLs. Each track's `art` field is its SoundCloud
+uploaded thumbnail URL (transparent `i1.sndcdn.com/artworks-...` links work
+best); it appears on the Music screen and in the player bar.
 
 To play an Instagram reel/video behind the Home page, paste its full
 `https://www.instagram.com/reel/...` or `/p/...` URL into `meta.instaReel` in
