@@ -36,13 +36,13 @@
 
     // now-playing swipe label
     var nowEl = document.getElementById("hp-now");
-    if (!nowEl && bar) {
+    if (!nowEl) {
       nowEl = document.createElement("div");
       nowEl.className = "hp__now";
       nowEl.id = "hp-now";
       nowEl.setAttribute("aria-live", "polite");
       nowEl.innerHTML = '<span class="hp__now-text" id="hp-now-text"></span>';
-      bar.insertBefore(nowEl, bar.firstChild);
+      document.body.appendChild(nowEl);
     }
     var nowText = document.getElementById("hp-now-text");
     var nowTimer = null;
@@ -55,6 +55,7 @@
       lastAnnounced = key;
       nowText.textContent = title;
       nowEl.classList.remove("is-show", "is-hide");
+      if (bar) bar.classList.add("is-announcing");
       // restart animation
       void nowEl.offsetWidth;
       nowEl.classList.add("is-show");
@@ -62,7 +63,7 @@
       nowTimer = setTimeout(function () {
         nowEl.classList.remove("is-show");
         nowEl.classList.add("is-hide");
-        setTimeout(function(){ nowEl.classList.remove("is-hide"); }, 700);
+        setTimeout(function(){ nowEl.classList.remove("is-hide"); if (bar) bar.classList.remove("is-announcing"); }, 700);
       }, 5000);
     }
 

@@ -393,3 +393,14 @@ body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; tra
 /* Player integrated into header */
 .site-header { position: relative !important; top: auto !important; margin-top: 0 !important; }
 .main { padding-top: 0 !important; }
+/* ---------- Auto-hide top bar (show on hover) ---------- */
+@media (hover: hover) {
+  .site-header {
+    opacity: 0;
+    transition: opacity 0.35s ease !important;
+  }
+  .site-header:hover,
+  .site-header:focus-within {
+    opacity: 1;
+  }
+}

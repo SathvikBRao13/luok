@@ -1,4 +1,4 @@
-/* ==========================================================
+﻿/* ==========================================================
    SOUNDQUEST — persistent background music player (MIRROR skin)
    ========================================================== */
 
@@ -174,3 +174,16 @@
     to   { opacity: 0; transform: translateX(-16px); filter: blur(8px); max-width: 0; }
   }
 }
+
+/* fixed now-playing label (visible even when header hidden) */
+.hp__now {
+  position: fixed;
+  top: 28px;
+  right: 140px;
+  z-index: 700;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .hp__now { top: 22px; right: 120px; }
+}
+
