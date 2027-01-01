@@ -106,8 +106,11 @@
     SQ.Router.current = route;
     window.__sqEnterWorldNav = false;
 
-    // Slide for any page change in order direction (both ways).
-    var useSlide = !initial && diff !== 0;
+    // Slide for Enter-the-world + scroll boundary ordered navigation (both ways).
+    var scrollNav = window.__sqScrollNav === true || window.__sqEnterWorldNav === true;
+    window.__sqScrollNav = false;
+    window.__sqEnterWorldNav = false;
+    var useSlide = !initial && diff !== 0 && scrollNav;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
