@@ -182,7 +182,7 @@ window.SITE_CONTENT = {
       tags: ["C++", "JUCE", "VST3"],
       summary: "Windows VST3 that turns short samples into ambient pads, granular clouds and drones.",
       details: "Six macro controls, key/scale-aware harmonic resonator, warp modes, bit-reduction and four variation slots. v0.2.0-alpha available on GitHub Releases.",
-      image: "assets/projects/araa-vst3.png",
+      image: "assets/projects/araa-ambience.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/araa-vst3" }]
     },
     {
@@ -222,7 +222,7 @@ window.SITE_CONTENT = {
       tags: ["Python", "Streamlit", "AI Agents", "Eval"],
       summary: "Team hackathon workspace for support-ticket resolution with a locked baseline-vs-Meko contract.",
       details: "Split into agent/, data/, kb/, eval/ and Streamlit app folders around resolve_ticket(ticket, mode='baseline'|'meko').",
-      image: "assets/projects/support-hackathon.png",
+      image: "assets/projects/support-hackathon-red.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/support-hackathon" }]
     }
   ],
