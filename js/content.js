@@ -29,7 +29,7 @@ window.SITE_CONTENT = {
     location: "Remote · Worldwide",
     email: "sathvikbrao131@gmail.com",
     bio: [
-      "I'm luok — a music producer and creative developer building worlds you can hear and play. A track, a sound pack, a tiny game, or a tool: it usually starts with one texture, groove, or idea and grows into something you can move through.",
+      "A music producer and creative developer building worlds you can hear and play. A track, a sound pack, a tiny game, or a tool: it usually starts with one texture, groove, or idea and grows into something you can move through.",
       "On the music side I work in Ableton Live and FL Studio — beats, sound design, mixing, and cinematic or game-ready audio. On the tech side I build with JavaScript, Python, and AI tools: small web games, audio utilities, and automations. The through-line is the same in both: timing, feedback, and feel."
     ],
     stats: [
