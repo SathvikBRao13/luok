@@ -8,6 +8,19 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#07070f">
+  <script>
+  (function () {
+    var V = "fb08184";
+    try {
+      var u = new URL(location.href);
+      if (localStorage.getItem("sq_v") !== V || u.searchParams.get("v") !== V) {
+        localStorage.setItem("sq_v", V);
+        u.searchParams.set("v", V);
+        location.replace(u.pathname + "?" + u.searchParams.toString() + (u.hash || "#/home"));
+      }
+    } catch (e) {}
+  })();
+  </script>
   <meta name="color-scheme" content="dark">
   <title>luok — Music &amp; Code Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
