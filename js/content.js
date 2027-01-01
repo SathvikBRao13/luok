@@ -231,6 +231,12 @@ window.SITE_CONTENT = {
 
   life: [
     {
+      date: "2026-12-25",
+      title: "Araa VST3 — Alpha Release 2",
+      mood: "Release",
+      text: "Dropped araa v0.2.0-alpha (Alpha Release 2) on GitHub — an ambient granular sample-transformation VST3 plugin for Windows (x64)."
+    },
+    {
       date: "2027-01-01",
       title: "Journal coming online",
       mood: "Life",
