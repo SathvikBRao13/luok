@@ -317,8 +317,21 @@
             if(line.indexOf("uciok")>-1){ sfReady=true; if(sfQueue){ var q=sfQueue; sfQueue=null; runEval(q.state,q.fen); } }
             var m = line.match(/score cp (-?\d+)/);
             var mm = line.match(/score mate (-?\d+)/);
-            if(m && sfQueue && sfQueue.state){ sfQueue.state.game._evalPct = evalPercent(Number(m[1]), null); sfQueue.state.game._evalLabel = (Number(m[1])/100).toFixed(1); if(Number(m[1])>0) sfQueue.state.game._evalLabel = "+"+sfQueue.state.game._evalLabel; }
-            if(mm && sfQueue && sfQueue.state){ var mate=Number(mm[1]); sfQueue.state.game._evalPct = evalPercent(null, mate); sfQueue.state.game._evalLabel = "M"+Math.abs(mate); }
+            var turnIsBlack = !!(sfQueue && sfQueue.fen && sfQueue.fen.split(/\s+/)[1] === "b");
+            if(m && sfQueue && sfQueue.state){
+              var cp = Number(m[1]);
+              var whiteCp = turnIsBlack ? -cp : cp; // UCI score is side-to-move perspective
+              sfQueue.state.game._evalPct = evalPercent(whiteCp, null);
+              sfQueue.state.game._evalLabel = (whiteCp/100).toFixed(1);
+              if(whiteCp>0) sfQueue.state.game._evalLabel = "+"+sfQueue.state.game._evalLabel;
+            }
+            if(mm && sfQueue && sfQueue.state){
+              var mate = Number(mm[1]);
+              var whiteMate = turnIsBlack ? -mate : mate;
+              sfQueue.state.game._evalPct = evalPercent(null, whiteMate);
+              sfQueue.state.game._evalLabel = "M"+Math.abs(whiteMate);
+              if (whiteMate < 0) sfQueue.state.game._evalLabel = "-M"+Math.abs(whiteMate);
+            }
             if(line.indexOf("bestmove")>-1 && sfQueue){ var st=sfQueue.state; sfQueue=null; mount(); }
           };
           sf.postMessage("uci");
