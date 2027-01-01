@@ -1,0 +1,284 @@
+/* ==========================================================
+   SOUNDQUEST — NEON AMOLED THEME (final layer)
+   Pure #000 Super-AMOLED · Orbitron / Chakra Petch / Monoton
+   neon-tube hero · cyan + magenta glow system.
+   Loaded AFTER sharp-theme.css and tv-theme.css.
+   ========================================================== */
+
+:root {
+  --n-cyan: #22f3ff;
+  --n-mag: #ff3df0;
+  --n-violet: #8b5cff;
+
+  /* Re-point the shared accent token so every var(--gold) goes neon cyan */
+  --gold: var(--n-cyan);
+  --cyan: var(--n-cyan);
+  --violet: var(--n-violet);
+  --danger: #ff5470;
+
+  --font-display: "Orbitron", "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Chakra Petch", "JetBrains Mono", "Segoe UI", sans-serif;
+  --font-neon: "Monoton", "Orbitron", cursive;
+}
+
+/* ---------------- AMOLED pure black surfaces ---------------- */
+html, body { background: #000 !important; }
+.site-header {
+  background: rgba(0, 0, 0, 0.72) !important;
+  border-bottom: 1px solid rgba(34, 243, 255, 0.16) !important;
+}
+.mobile-menu { background: #000 !important; }
+.site-footer { background: #000 !important; border-top: 1px solid rgba(34, 243, 255, 0.14) !important; }
+
+.panel, .hud-card, .stat-card, .timeline__card, .about-bio,
+.about-panels .panel, .contact-form-panel, .music-profile,
+.featured-track, .project-card, .track-row, .modal__panel, .toast {
+  background: rgba(255, 255, 255, 0.022) !important;
+  border-color: rgba(150, 225, 255, 0.14) !important;
+}
+.modal__panel {
+  background: #05060c !important;
+  border-color: rgba(34, 243, 255, 0.24) !important;
+  box-shadow: 0 0 80px rgba(34, 243, 255, 0.10), 0 40px 120px rgba(0,0,0,.8) !important;
+}
+
+/* ---------------- Typography: neon display ---------------- */
+.brand__name {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.2em !important;
+  color: #eaffff !important;
+  text-shadow: 0 0 10px rgba(34, 243, 255, 0.65), 0 0 26px rgba(34, 243, 255, 0.28) !important;
+}
+
+.home-title__line--main {
+  font-family: var(--font-neon) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  color: #eaffff !important;
+  text-transform: lowercase;
+  text-shadow:
+    0 0 3px rgba(255,255,255,0.9),
+    0 0 10px rgba(34, 243, 255, 0.95),
+    0 0 26px rgba(34, 243, 255, 0.7),
+    0 0 52px rgba(34, 243, 255, 0.45),
+    0 0 92px rgba(34, 243, 255, 0.28) !important;
+  animation: neon-buzz 5.5s infinite alternate;
+}
+@keyframes neon-buzz {
+  0%, 91%, 100% { opacity: 1; }
+  92% { opacity: 0.72; }
+  93% { opacity: 1; }
+  95% { opacity: 0.86; }
+  96% { opacity: 1; }
+}
+
+.screen-title {
+  color: #f3feff !important;
+  text-shadow: 0 0 22px rgba(34, 243, 255, 0.38) !important;
+}
+.game-menu__title, .project-card__title, .track-title,
+.timeline__title, .modal__title, .about-bio__name {
+  color: #eefcff !important;
+  letter-spacing: -0.01em;
+}
+.game-menu__title { text-shadow: 0 0 12px rgba(34, 243, 255, 0.22); }
+
+/* ---------------- Neon labels / indices / glyphs ---------------- */
+.eyebrow, .screen-header__eyebrow { color: var(--n-cyan) !important; }
+.eyebrow__dot {
+  background: var(--n-mag) !important;
+  box-shadow: 0 0 10px var(--n-mag), 0 0 20px rgba(255, 61, 240, 0.5) !important;
+}
+.screen-header__num, .game-menu__num, .site-nav__index {
+  color: var(--n-cyan) !important;
+  text-shadow: 0 0 10px rgba(34, 243, 255, 0.65) !important;
+}
+.screen-title__glyph {
+  color: var(--n-mag) !important;
+  text-shadow: 0 0 18px rgba(255, 61, 240, 0.6) !important;
+}
+.game-menu__icon {
+  color: var(--n-cyan) !important;
+  border-color: rgba(34, 243, 255, 0.38) !important;
+  box-shadow: inset 0 0 14px rgba(34, 243, 255, 0.10), 0 0 12px rgba(34, 243, 255, 0.08) !important;
+}
+.eq-bars span {
+  background: var(--n-cyan) !important;
+  box-shadow: 0 0 8px rgba(34, 243, 255, 0.8) !important;
+}
+.eq-bars span:nth-child(even) {
+  background: var(--n-mag) !important;
+  box-shadow: 0 0 8px rgba(255, 61, 240, 0.8) !important;
+}
+
+/* ---------------- Navigation active state ---------------- */
+.site-nav__link { color: #aebcc8 !important; }
+.site-nav__link:hover { color: #ffffff !important; }
+.site-nav__link.is-active,
+.site-nav__link[aria-current="page"] {
+  color: var(--n-cyan) !important;
+  text-shadow: 0 0 12px rgba(34, 243, 255, 0.65) !important;
+}
+.site-nav__link.is-active::after,
+.site-nav__link[aria-current="page"]::after {
+  background: var(--n-cyan) !important;
+  box-shadow: 0 0 8px var(--n-cyan);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn { letter-spacing: 0.14em !important; }
+.btn--primary {
+  background: transparent !important;
+  color: var(--n-cyan) !important;
+  border: 1px solid var(--n-cyan) !important;
+  box-shadow: 0 0 18px rgba(34, 243, 255, 0.20), inset 0 0 16px rgba(34, 243, 255, 0.07) !important;
+  text-shadow: 0 0 8px rgba(34, 243, 255, 0.75) !important;
+}
+.btn--primary:hover {
+  background: var(--n-cyan) !important;
+  color: #001318 !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 34px rgba(34, 243, 255, 0.6) !important;
+  transform: none !important;
+}
+.btn--ghost {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #e6f6ff !important;
+}
+.btn--ghost:hover {
+  border-color: var(--n-mag) !important;
+  color: var(--n-mag) !important;
+  box-shadow: 0 0 20px rgba(255, 61, 240, 0.22) !important;
+  transform: none !important;
+}
+
+/* ---------------- Chips / filters ---------------- */
+.chip {
+  border-color: rgba(140, 225, 255, 0.18) !important;
+  color: #c3d2dc !important;
+}
+.chip--accent { border-color: rgba(255, 61, 240, 0.4) !important; color: var(--n-mag) !important; }
+.filter-chip { color: #aebcc8 !important; }
+.filter-chip:hover {
+  color: var(--n-cyan) !important;
+  border-color: rgba(34, 243, 255, 0.55) !important;
+  background: rgba(34, 243, 255, 0.05) !important;
+}
+.filter-chip.is-active {
+  background: var(--n-cyan) !important;
+  color: #001318 !important;
+  border-color: var(--n-cyan) !important;
+  box-shadow: 0 0 24px rgba(34, 243, 255, 0.5) !important;
+}
+.filter-chip.is-active .filter-chip__count { color: rgba(0, 19, 24, 0.6) !important; }
+
+/* ---------------- Game menu rows ---------------- */
+.game-menu__link {
+  border-color: rgba(150, 225, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.018) !important;
+}
+.game-menu__title { color: #f2fcff !important; }
+.game-menu__hint { color: #93a3af !important; }
+.game-menu__link:hover,
+.game-menu__link:focus-visible {
+  border-color: rgba(34, 243, 255, 0.6) !important;
+  background: rgba(34, 243, 255, 0.045) !important;
+  box-shadow: inset 3px 0 0 var(--n-mag), 0 0 26px rgba(34, 243, 255, 0.12) !important;
+}
+
+/* ---------------- Cards / rows hover ---------------- */
+.project-card:hover, .track-row:hover, .timeline__card:hover {
+  border-color: rgba(34, 243, 255, 0.5) !important;
+  box-shadow: 0 0 28px rgba(34, 243, 255, 0.12), inset 0 0 0 1px rgba(34, 243, 255, 0.10) !important;
+}
+.project-card__cta, .track-link { color: var(--n-cyan) !important; }
+.track-link { border-color: rgba(34, 243, 255, 0.35) !important; background: rgba(34, 243, 255, 0.06) !important; }
+.track-link:hover { background: rgba(34, 243, 255, 0.14) !important; border-color: var(--n-cyan) !important; }
+
+/* Blueprint grid covers get a faint neon-cyan tint */
+.track-cover__bg--sharp,
+.featured-track__visual-bg--sharp,
+.project-card__cover-bg--sharp {
+  background-color: #05070d !important;
+  background-image:
+    linear-gradient(rgba(34, 243, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 243, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(120% 120% at 18% 0%, rgba(34, 243, 255, 0.12), transparent 62%) !important;
+}
+
+/* ---------------- Life timeline ---------------- */
+.timeline::before {
+  background: linear-gradient(180deg, var(--n-cyan), var(--n-mag), rgba(255,255,255,0.08)) !important;
+  width: 1px !important;
+}
+.timeline__dot {
+  border-color: var(--n-cyan) !important;
+  background: #041218 !important;
+  box-shadow: 0 0 12px rgba(34, 243, 255, 0.75) !important;
+}
+.timeline__mood {
+  color: var(--n-cyan) !important;
+  border-color: rgba(34, 243, 255, 0.42) !important;
+  background: rgba(34, 243, 255, 0.07) !important;
+}
+.timeline__delete:hover {
+  color: #fff !important;
+  background: rgba(255, 84, 112, 0.18) !important;
+  border-color: rgba(255, 84, 112, 0.5) !important;
+}
+
+/* ---------------- Contact ---------------- */
+.contact-link { border-color: rgba(150, 225, 255, 0.18) !important; }
+.contact-link svg { color: var(--n-cyan) !important; }
+.contact-link:hover {
+  border-color: var(--n-mag) !important;
+  color: var(--n-mag) !important;
+  box-shadow: 0 0 20px rgba(255, 61, 240, 0.2) !important;
+}
+.contact-link:hover svg { color: var(--n-mag) !important; }
+.field__input:focus {
+  border-color: var(--n-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 243, 255, 0.16) !important;
+}
+
+/* ---------------- Selection / scrollbar ---------------- */
+::selection { background: var(--n-cyan); color: #001318; }
+*::-webkit-scrollbar-thumb { background: #12323a; border-color: #000; }
+*::-webkit-scrollbar-thumb:hover { background: #1d5560; }
+
+/* ---------------- CRT layer tuned for neon ---------------- */
+.grain-overlay { opacity: 0.13 !important; }
+.tv-crt {
+  animation: none !important;
+  background:
+    repeating-linear-gradient(to bottom,
+      rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+      rgba(0,0,0,0.13) 3px),
+    radial-gradient(ellipse at center,
+      rgba(0,0,0,0) 64%, rgba(0,0,0,0.22) 90%, rgba(0,0,0,0.42) 100%) !important;
+}
+.tv-crt__scanbar {
+  background: linear-gradient(to bottom,
+    rgba(34,243,255,0) 0%, rgba(34,243,255,0.04) 45%,
+    rgba(255,61,240,0.05) 50%, rgba(34,243,255,0.04) 55%,
+    rgba(34,243,255,0) 100%) !important;
+}
+
+/* ---------------- Reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .home-title__line--main { animation: none !important; }
+}
+
+/* ---------------- Small phones: let menu hints wrap ---------------- */
+@media (max-width: 560px) {
+  .game-menu__link { padding: 15px 14px !important; gap: 12px !important; }
+  .game-menu__hint {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+  }
+  .game-menu__eq { display: none !important; }
+}

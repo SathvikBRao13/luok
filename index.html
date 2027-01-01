@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="luok — music producer and creative developer. Beats, games, and late-night builds.">
+  <meta name="theme-color" content="#07070f">
+  <meta name="color-scheme" content="dark">
+  <title>luok — Music &amp; Code Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mirror-theme.css">
+</head>
+<body>
+  <!-- Ambient background layers (decorative) -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb--violet"></div>
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Screen transition overlay -->
+  <div class="screen-wipe" id="screen-wipe" aria-hidden="true">
+    <div class="screen-wipe__inner">
+      <span class="screen-wipe__glyph">♞</span>
+      <span class="screen-wipe__label" id="screen-wipe-label">LOADING</span>
+    </div>
+  </div>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top HUD / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#/home" data-route="home" aria-label="SOUNDQUEST home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+            <circle cx="16" cy="16" r="7.5" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+            <circle cx="16" cy="16" r="2.2" fill="#e7c377"/>
+            <path d="M23.5 8.5v9.2a2.4 2.4 0 1 1-1.5-2.2V10.8l-7 1.5v7.9a2.4 2.4 0 1 1-1.5-2.2v-8l10-2z" fill="currentColor" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="brand__name" id="brand-name">SOUNDQUEST</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#/home" data-route="home"><span class="site-nav__index" aria-hidden="true">00</span>Home</a></li>
+          <li><a class="site-nav__link" href="#/music" data-route="music"><span class="site-nav__index" aria-hidden="true">01</span>Music</a></li>
+          <li><a class="site-nav__link" href="#/work" data-route="work"><span class="site-nav__index" aria-hidden="true">02</span>Work</a></li>
+          <li><a class="site-nav__link" href="#/life" data-route="life"><span class="site-nav__index" aria-hidden="true">03</span>Life</a></li>
+          <li><a class="site-nav__link" href="#/about" data-route="about"><span class="site-nav__index" aria-hidden="true">04</span>About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" title="Toggle ambient sound">
+          <span class="eq-icon" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="sound-toggle__label" id="sound-toggle-label">Sound off</span>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile full-screen menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <p class="mobile-menu__eyebrow"><span aria-hidden="true">♞ </span>Select destination</p>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-menu__link" href="#/home" data-route="home"><span class="mobile-menu__num">00</span><span class="mobile-menu__label">Home</span><span class="mobile-menu__hint">Title screen</span></a></li>
+          <li><a class="mobile-menu__link" href="#/music" data-route="music"><span class="mobile-menu__num">01</span><span class="mobile-menu__label">Music</span><span class="mobile-menu__hint">Tracks &amp; sound</span></a></li>
+          <li><a class="mobile-menu__link" href="#/work" data-route="work"><span class="mobile-menu__num">02</span><span class="mobile-menu__label">Work</span><span class="mobile-menu__hint">Projects &amp; builds</span></a></li>
+          <li><a class="mobile-menu__link" href="#/life" data-route="life"><span class="mobile-menu__num">03</span><span class="mobile-menu__label">Life</span><span class="mobile-menu__hint">Journal &amp; moments</span></a></li>
+          <li><a class="mobile-menu__link" href="#/about" data-route="about"><span class="mobile-menu__num">04</span><span class="mobile-menu__label">About</span><span class="mobile-menu__hint">Bio &amp; contact</span></a></li>
+        </ul>
+      </nav>
+      <p class="mobile-menu__footer"><span aria-hidden="true">♟ </span>Press a destination to enter</p>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <main id="main-content" class="main" tabindex="-1">
+
+    <!-- ==================== HOME ==================== -->
+    <section class="screen screen--home is-active" data-screen="home" id="screen-home">
+      <div class="home-layout">
+        <div class="home-hero">
+          <p class="eyebrow home-eyebrow reveal-item" style="--i:0">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            <span id="home-eyebrow-text">Player 1 · Music producer</span>
+          </p>
+
+          <p class="home-pretitle reveal-item" style="--i:1" id="home-brand-line">
+            <span class="home-pretitle__glyph" aria-hidden="true">♞</span>
+            <span id="home-brand-text">SOUNDQUEST</span>
+          </p>
+
+          <h1 class="home-title reveal-item" style="--i:2">
+            <span class="home-title__line home-title__line--main" id="home-artist-name">luok</span>
+            <span class="home-title__line home-title__line--sub" id="home-tagline">Beats, worlds, and late-night ideas.</span>
+          </h1>
+
+          <p class="home-intro reveal-item" style="--i:3" id="home-intro">
+            Music &amp; code — beats, games, and late-night builds by luok.
+          </p>
+
+          <div class="home-cta reveal-item" style="--i:4">
+            <a class="btn btn--primary" href="#/music" data-route="music" id="home-enter-btn">
+              <span class="btn__icon" aria-hidden="true">▶</span>
+              <span class="btn__text">Enter the world</span>
+            </a>
+            <a class="btn btn--ghost" href="#/work" data-route="work">
+              <span class="btn__text">View work</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="home-menu-wrap reveal-item" style="--i:5">
+            <p class="home-menu-label" id="menu-label">
+              <span class="home-menu-label__line" aria-hidden="true"></span>
+              <span class="home-menu-label__text">Main menu</span>
+              <span class="home-menu-label__line" aria-hidden="true"></span>
+            </p>
+            <ul class="game-menu" id="game-menu" aria-label="Main menu">
+              <li class="game-menu__item">
+                <a class="game-menu__link" href="#/music" data-route="music" data-menu-index="0">
+                  <span class="game-menu__num" aria-hidden="true">01</span>
+                  <span class="game-menu__icon" aria-hidden="true">♙</span>
+                  <span class="game-menu__body">
+                    <span class="game-menu__title">Music</span>
+                    <span class="game-menu__hint">Tracks, sounds &amp; moods</span>
+                  </span>
+                  <span class="game-menu__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </a>
+              </li>
+              <li class="game-menu__item">
+                <a class="game-menu__link" href="#/work" data-route="work" data-menu-index="1">
+                  <span class="game-menu__num" aria-hidden="true">02</span>
+                  <span class="game-menu__icon" aria-hidden="true">♖</span>
+                  <span class="game-menu__body">
+                    <span class="game-menu__title">Work</span>
+                    <span class="game-menu__hint">Projects, builds &amp; experiments</span>
+                  </span>
+                  <span class="game-menu__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </a>
+              </li>
+              <li class="game-menu__item">
+                <a class="game-menu__link" href="#/life" data-route="life" data-menu-index="2">
+                  <span class="game-menu__num" aria-hidden="true">03</span>
+                  <span class="game-menu__icon" aria-hidden="true">♗</span>
+                  <span class="game-menu__body">
+                    <span class="game-menu__title">Life</span>
+                    <span class="game-menu__hint">Journal, moments &amp; milestones</span>
+                  </span>
+                  <span class="game-menu__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </a>
+              </li>
+              <li class="game-menu__item">
+                <a class="game-menu__link" href="#/about" data-route="about" data-menu-index="3">
+                  <span class="game-menu__num" aria-hidden="true">04</span>
+                  <span class="game-menu__icon" aria-hidden="true">♔</span>
+                  <span class="game-menu__body">
+                    <span class="game-menu__title">About</span>
+                    <span class="game-menu__hint">The person behind the sound</span>
+                  </span>
+                  <span class="game-menu__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </a>
+              </li>
+            </ul>
+            <p class="home-hint">
+              <span class="keycap">↑</span><span class="keycap">↓</span> or <span class="keycap">Tab</span> + <span class="keycap">Enter</span> to select
+              <span class="home-hint__sep" aria-hidden="true">·</span>
+              <span class="keycap">Esc</span> home
+            </p>
+          </div>
+        </div>
+
+        <div class="home-visual reveal-item" style="--i:3" aria-hidden="true">
+          <div class="vinyl-stage">
+            <div class="vinyl-stage__glow"></div>
+            <div class="vinyl">
+              <div class="vinyl__ring vinyl__ring--1"></div>
+              <div class="vinyl__ring vinyl__ring--2"></div>
+              <div class="vinyl__ring vinyl__ring--3"></div>
+              <div class="vinyl__ring vinyl__ring--4"></div>
+              <div class="vinyl__grooves"></div>
+              <div class="vinyl__label">
+                <span class="vinyl__label-top">SOUND</span>
+                <span class="vinyl__label-glyph">♞</span>
+                <span class="vinyl__label-bottom">QUEST</span>
+              </div>
+              <div class="vinyl__shine"></div>
+            </div>
+            <div class="hud-card hud-card--now">
+              <p class="hud-card__eyebrow">Now in rotation</p>
+              <p class="hud-card__title" id="home-now-title">Night Circuit</p>
+              <div class="hud-card__wave">
+                <svg viewBox="0 0 240 48" preserveAspectRatio="none" class="wave-svg">
+                  <defs>
+                    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7c5cff"/>
+                      <stop offset="50%" stop-color="#22d3ee"/>
+                      <stop offset="100%" stop-color="#e7c377"/>
+                    </linearGradient>
+                  </defs>
+                  <path id="home-wave-path" d="M0 24 C 20 10, 30 38, 50 24 S 80 10, 100 24 S 130 38, 150 24 S 180 10, 200 24 S 220 38, 240 24" fill="none" stroke="url(#waveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                  <path id="home-wave-path-2" d="M0 28 C 20 18, 35 40, 55 28 S 85 16, 105 28 S 135 40, 155 28 S 185 16, 205 28 S 225 40, 240 28" fill="none" stroke="url(#waveGrad)" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
+                </svg>
+              </div>
+              <p class="hud-card__meta" id="home-now-meta">Electronic / Cinematic · 2026</p>
+            </div>
+            <div class="hud-card hud-card--stat">
+              <p class="hud-card__big" id="home-stat-value">♪</p>
+              <p class="hud-card__small" id="home-stat-label">music &amp; sound</p>
+            </div>
+            <div class="orbit-note orbit-note--a">♪</div>
+            <div class="orbit-note orbit-note--b">♫</div>
+            <div class="orbit-note orbit-note--c">♩</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mq-ticker" aria-hidden="true">
+        <div class="mq-ticker__track">
+          <span>SOUND DESIGN <i>✳</i> MUSIC PRODUCTION <i>✳</i> CREATIVE CODE <i>✳</i> VISUAL EXPERIMENTS <i>✳</i> BEATS · GAMES · WORLDS <i>✳</i>&nbsp;</span>
+          <span>SOUND DESIGN <i>✳</i> MUSIC PRODUCTION <i>✳</i> CREATIVE CODE <i>✳</i> VISUAL EXPERIMENTS <i>✳</i> BEATS · GAMES · WORLDS <i>✳</i>&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MUSIC ==================== -->
+    <section class="screen" data-screen="music" id="screen-music" aria-labelledby="music-title">
+      <div class="screen-inner">
+        <div class="screen-header">
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">01 /</span> The sound</p>
+          <h2 class="screen-title" id="music-title">Music <span class="screen-title__glyph" aria-hidden="true">♙</span></h2>
+          <p class="screen-lead">Tracks, textures, and moods from the studio. Press play on a vibe — every piece is a small world.</p>
+        </div>
+
+        <div class="music-profile panel reveal-item" style="--i:1">
+          <div class="music-profile__main">
+            <p class="music-profile__label">Artist profile</p>
+            <p class="music-profile__name" id="music-artist-name">luok</p>
+            <p class="music-profile__roles" id="music-roles">Music Producer · Sound Designer</p>
+            <p class="music-profile__location" id="music-location"><span aria-hidden="true">⌖ </span><span id="music-location-text">Your City, Earth</span></p>
+          </div>
+          <div class="music-profile__skills">
+            <p class="music-profile__label">Tools &amp; skills</p>
+            <div class="chip-row" id="music-skills"></div>
+          </div>
+        </div>
+
+        <div class="featured-track panel reveal-item" style="--i:2" id="featured-track">
+          <!-- rendered by JS -->
+        </div>
+
+        <div class="section-block reveal-item" style="--i:3">
+          <div class="section-block__head">
+            <h3 class="section-block__title">All tracks</h3>
+            <p class="section-block__count" id="music-count"></p>
+          </div>
+          <div class="track-list" id="track-list">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORK ==================== -->
+    <section class="screen" data-screen="work" id="screen-work" aria-labelledby="work-title">
+      <div class="screen-inner">
+        <div class="screen-header">
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">02 /</span> The build</p>
+          <h2 class="screen-title" id="work-title">Work <span class="screen-title__glyph" aria-hidden="true">♖</span></h2>
+          <p class="screen-lead">Music projects, sound design, web experiments, and small games — the things I make when curiosity wins.</p>
+        </div>
+
+        <div class="filter-bar reveal-item" style="--i:1" id="work-filters" aria-label="Project filters">
+          <!-- rendered by JS -->
+        </div>
+
+        <div class="project-grid reveal-item" style="--i:2" id="project-grid">
+          <!-- rendered by JS -->
+        </div>
+        <p class="empty-state" id="work-empty" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <!-- ==================== LIFE ==================== -->
+    <section class="screen" data-screen="life" id="screen-life" aria-labelledby="life-title">
+      <div class="screen-inner">
+        <div class="screen-header">
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">03 /</span> The journey</p>
+          <h2 class="screen-title" id="life-title">Life <span class="screen-title__glyph" aria-hidden="true">♗</span></h2>
+          <p class="screen-lead">A journal of studio moments, small wins, and ideas worth keeping. The real story behind the sound.</p>
+        </div>
+
+        <div class="life-toolbar reveal-item" style="--i:1">
+          <button class="btn btn--primary btn--small" type="button" id="add-memory-btn">
+            <span class="btn__icon" aria-hidden="true">＋</span>
+            <span class="btn__text">Add a memory</span>
+          </button>
+          <div class="life-toolbar__data">
+            <span class="life-toolbar__label">Your data:</span>
+            <button class="btn btn--ghost btn--tiny" type="button" id="export-life-btn">Export JSON</button>
+            <label class="btn btn--ghost btn--tiny file-btn" for="import-life-input">
+              <span>Import JSON</span>
+              <input type="file" id="import-life-input" accept=".json,application/json" class="sr-only">
+            </label>
+            <button class="btn btn--ghost btn--tiny btn--danger" type="button" id="reset-life-btn">Reset my entries</button>
+          </div>
+        </div>
+        <p class="life-note reveal-item" style="--i:1">
+          <span class="life-note__icon" aria-hidden="true">◈</span>
+          Memories you add here are saved only in <strong>this browser</strong> on this device. To make entries permanent on the site, add them to <code>js/content.js</code>. Use Export to back up your notes.
+        </p>
+
+        <div class="timeline reveal-item" style="--i:2" id="life-timeline" aria-label="Life timeline">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="screen" data-screen="about" id="screen-about" aria-labelledby="about-title">
+      <div class="screen-inner">
+        <div class="screen-header">
+          <p class="screen-header__eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span class="screen-header__num" aria-hidden="true">04 /</span> The player</p>
+          <h2 class="screen-title" id="about-title">About <span class="screen-title__glyph" aria-hidden="true">♔</span></h2>
+          <p class="screen-lead">A bit about me, what I use, and where to find me. Every good quest needs a party invite.</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-bio panel reveal-item" style="--i:1">
+            <div class="about-bio__avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" role="img">
+                <defs>
+                  <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c5cff" stop-opacity=".6"/>
+                    <stop offset="100%" stop-color="#22d3ee" stop-opacity=".3"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="58" fill="#0e0e1c" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="58" fill="url(#avatarGrad)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(231,195,119,.35)" stroke-width="1"/>
+                <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+                <text x="60" y="68" text-anchor="middle" font-size="34" fill="#e7c377" font-family="Georgia,serif">♞</text>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(124,92,255,.25)" stroke-width="8" stroke-dasharray="2 10"/>
+              </svg>
+            </div>
+            <div class="about-bio__content">
+              <p class="about-bio__name" id="about-name">luok</p>
+              <p class="about-bio__roles" id="about-roles">Music Producer · Sound Designer · Creative Builder</p>
+              <div class="about-bio__text" id="about-bio-text">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="about-stats reveal-item" style="--i:2" id="about-stats">
+            <!-- rendered by JS -->
+          </div>
+
+          <div class="about-panels">
+            <div class="panel reveal-item" style="--i:3">
+              <p class="panel__label">Skills &amp; tools</p>
+              <div class="chip-row" id="about-skills"></div>
+            </div>
+
+            <div class="panel reveal-item" style="--i:4">
+              <p class="panel__label">Find me here</p>
+              <p class="panel__note">Real links will show up when you add them in <code>js/content.js</code>.</p>
+              <div class="contact-links" id="contact-links">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="panel contact-form-panel reveal-item" style="--i:5">
+            <p class="panel__label">Send a message</p>
+            <p class="panel__note">This form opens your email app with the message ready to send (no server needed).</p>
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field__label">Your name</span>
+                  <input class="field__input" type="text" name="name" id="contact-name" autocomplete="name" placeholder="Alex">
+                </label>
+                <label class="field">
+                  <span class="field__label">Your email</span>
+                  <input class="field__input" type="email" name="email" id="contact-email" autocomplete="email" placeholder="alex@example.com">
+                </label>
+              </div>
+              <label class="field">
+                <span class="field__label">Message</span>
+                <textarea class="field__input field__input--area" name="message" id="contact-message" rows="5" placeholder="Tell me about your project, idea, or favorite chord..." required></textarea>
+              </label>
+              <p class="form-error" id="contact-form-error" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary">
+                  <span class="btn__text">Open in email app</span>
+                  <span class="btn__arrow" aria-hidden="true">↗</span>
+                </button>
+                <p class="form-hint">Nothing is stored or sent by this website.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__brand">
+        <span class="site-footer__glyph" aria-hidden="true">♞</span>
+        <span id="footer-brand">SOUNDQUEST</span>
+      </p>
+      <p class="site-footer__note">Built with <span class="site-footer__gold" aria-hidden="true">♟</span> + <span class="site-footer__cyan" aria-hidden="true">♪</span> <span class="sr-only">chess and music</span></p>
+      <p class="site-footer__copy">&copy; <span id="footer-year"></span> <span id="footer-name">luok</span></p>
+    </div>
+  </footer>
+
+  <!-- Project detail modal -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-modal-title">
+    <div class="modal__backdrop" id="project-modal-backdrop"></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <div class="modal__head-left">
+          <p class="modal__eyebrow" id="project-modal-category">Project</p>
+          <h3 class="modal__title" id="project-modal-title">Project title</h3>
+        </div>
+        <button class="modal__close" type="button" id="project-modal-close" aria-label="Close project details">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="modal__body" id="project-modal-body">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add memory modal -->
+  <div class="modal" id="memory-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="memory-modal-title">
+    <div class="modal__backdrop" id="memory-modal-backdrop"></div>
+    <div class="modal__panel modal__panel--form" role="document">
+      <div class="modal__head">
+        <div class="modal__head-left">
+          <p class="modal__eyebrow">Life journal</p>
+          <h3 class="modal__title" id="memory-modal-title">Add a memory</h3>
+        </div>
+        <button class="modal__close" type="button" id="memory-modal-close" aria-label="Close memory form">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form class="memory-form" id="memory-form" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Date</span>
+              <input class="field__input" type="date" name="date" id="memory-date" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Mood / category</span>
+              <select class="field__input field__select" name="mood" id="memory-mood">
+                <option value="Studio">Studio</option>
+                <option value="Life">Life</option>
+                <option value="Travel">Travel</option>
+                <option value="Win">Win</option>
+                <option value="Idea">Idea</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Title <span class="field__req">*</span></span>
+            <input class="field__input" type="text" name="title" id="memory-title" placeholder="A moment worth remembering" required maxlength="80">
+          </label>
+          <label class="field">
+            <span class="field__label">What happened? <span class="field__req">*</span></span>
+            <textarea class="field__input field__input--area" name="text" id="memory-text" rows="5" placeholder="Write the memory here..." required maxlength="600"></textarea>
+          </label>
+          <p class="form-error" id="memory-form-error" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">
+              <span class="btn__text">Save memory</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="memory-cancel-btn">Cancel</button>
+          </div>
+          <p class="form-hint">Saved locally in this browser. Export JSON from the Life screen for a backup.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Film grain / noise overlay (sharp theme) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Black & white CRT television overlay -->
+  <div class="tv-crt" aria-hidden="true"><span class="tv-crt__scanbar"></span></div>
+
+  <!-- Scripts (classic, file:// safe, order matters) -->
+  <script src="js/content.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/mirror-controls.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* ==========================================================
+   SOUNDQUEST — BLACK & WHITE CRT TELEVISION THEME
+   Loaded LAST. Pure grayscale + scanlines / vignette /
+   flicker / rolling scan bar / heavy static.
+   ========================================================== */
+
+:root {
+  /* Strip the last color: accents become white / light gray */
+  --gold: #e9e9e9;
+  --cyan: #ffffff;
+  --violet: #f4f4f4;
+  --danger: #d2d2d2;
+
+  /* CRT terminal face for labels */
+  --font-mono: "VT323", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+/* Any stray colored raster stays monochrome */
+.bg-canvas { filter: grayscale(1) contrast(1.05); }
+
+/* ---------- CRT terminal type: VT323 needs a size bump ---------- */
+.eyebrow, .screen-header__eyebrow { font-size: 0.86rem !important; letter-spacing: 0.2em !important; }
+.site-nav__link { font-size: 0.92rem !important; letter-spacing: 0.14em !important; }
+.site-nav__index { font-size: 0.95rem !important; }
+.game-menu__num { font-size: 1.15rem !important; min-width: 30px; }
+.game-menu__hint { font-size: 1.02rem !important; letter-spacing: 0.02em !important; }
+.game-menu__icon { color: #f2f2f2 !important; border-color: rgba(255,255,255,0.3) !important; }
+.filter-chip { font-size: 0.92rem !important; letter-spacing: 0.1em !important; }
+.chip { font-size: 0.88rem !important; letter-spacing: 0.05em !important; }
+.btn { font-size: 0.92rem !important; letter-spacing: 0.12em !important; }
+.track-meta, .project-card__category, .project-card__year,
+.timeline__date, .timeline__mood, .hud-card__eyebrow, .hud-card__meta,
+.form-hint, .life-note, .site-footer__note, .site-footer__copy,
+.panel__label, .modal__eyebrow, .featured-track__meta, .track-link,
+.keycap, .life-toolbar__label, .mobile-menu__num, .mobile-menu__hint,
+.contact-link { font-size: 0.95rem !important; }
+.timeline__mood, .project-card__category, .modal__eyebrow { letter-spacing: 0.12em !important; }
+
+.eyebrow, .screen-header__eyebrow, .game-menu__num, .site-nav__link,
+.filter-chip, .chip, .btn, .track-meta, .project-card__category,
+.project-card__year, .timeline__date, .timeline__mood, .hud-card__eyebrow,
+.hud-card__meta, .form-hint, .life-note, .site-footer__note,
+.site-footer__copy, .panel__label, .modal__eyebrow, .featured-track__meta,
+.track-link, .keycap, .life-toolbar__label, .game-menu__hint,
+.mobile-menu__num, .mobile-menu__hint, .contact-link { line-height: 1.25; }
+
+/* ---------- CRT phosphor bloom on big type ---------- */
+.home-title__line--main,
+.screen-title,
+.game-menu__title,
+.project-card__title,
+.track-title,
+.timeline__title,
+.modal__title,
+.about-bio__name,
+.brand__name {
+  text-shadow: 0 0 1px rgba(255,255,255,0.55), 0 0 16px rgba(255,255,255,0.10);
+}
+
+/* ---------- Monochrome timeline dots / pills (kill inline color glow) ---------- */
+.timeline__dot {
+  border-color: #ededed !important;
+  background: #0a0a0a !important;
+  box-shadow: none !important;
+}
+.timeline__mood {
+  color: #dcdcdc !important;
+  border-color: rgba(255,255,255,0.3) !important;
+  background: rgba(255,255,255,0.06) !important;
+}
+
+/* ---------- Stronger, faster TV static ---------- */
+.grain-overlay {
+  opacity: 0.2 !important;
+  background-size: 150px 150px !important;
+  animation-duration: 0.34s !important;
+  mix-blend-mode: normal !important;
+}
+
+/* ==========================================================
+   CRT SCREEN OVERLAY (scanlines + vignette + rolling bar)
+   ========================================================== */
+.tv-crt {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.15) 3px
+    ),
+    radial-gradient(ellipse at center,
+      rgba(0,0,0,0) 62%,
+      rgba(0,0,0,0.24) 88%,
+      rgba(0,0,0,0.48) 100%);
+  animation: tv-flicker 5.5s steps(1) infinite;
+}
+
+/* Rolling bright scan band */
+.tv-crt__scanbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22%;
+  height: 150px;
+  background: linear-gradient(to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.045) 45%,
+    rgba(255,255,255,0.07) 50%,
+    rgba(255,255,255,0.045) 55%,
+    rgba(255,255,255,0) 100%);
+  animation: tv-roll 7.5s linear infinite;
+}
+
+/* Aperture grille: faint vertical stripes for a CRT tube feel */
+.tv-crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255,255,255,0.022) 0px,
+    rgba(255,255,255,0.022) 1px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+@keyframes tv-roll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(150vh); }
+}
+
+@keyframes tv-flicker {
+  0%, 100% { opacity: 1; }
+  3%  { opacity: 0.965; }
+  6%  { opacity: 1; }
+  41% { opacity: 0.985; }
+  43% { opacity: 1; }
+  72% { opacity: 0.975; }
+  74% { opacity: 1; }
+}
+
+/* ---------- CRT power-on feel for screen switches ---------- */
+.screen.is-active {
+  animation: tv-screen-in 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes tv-screen-in {
+  0%   { opacity: 0; filter: brightness(2.2) contrast(1.25); transform: scaleY(0.985); }
+  55%  { opacity: 1; filter: brightness(1.25) contrast(1.05); }
+  100% { opacity: 1; filter: brightness(1) contrast(1); transform: none; }
+}
+
+/* ---------- Reduced motion: static CRT only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay { animation: none !important; }
+  .tv-crt { animation: none !important; }
+  .tv-crt__scanbar { animation: none !important; display: none; }
+  .screen.is-active { animation: none !important; }
+}
+
+/* ---------- Readability: lift text above the CRT layers ---------- */
+.game-menu__link {
+  border-color: rgba(255, 255, 255, 0.27) !important;
+  background: rgba(255, 255, 255, 0.028) !important;
+}
+.game-menu__title { color: #ffffff !important; }
+.game-menu__hint { color: #c2c2c2 !important; }
+.game-menu__num { color: #f2f2f2 !important; }
+.track-title, .project-card__title, .timeline__title,
+.modal__title, .about-bio__name { color: #f7f7f7 !important; }
+.track-meta, .project-card__desc, .timeline__text,
+.screen-lead, .home-intro, .about-bio__text p { color: #b6b6b6 !important; }
+.project-card, .track-row, .timeline__card, .panel,
+.modal__panel, .about-bio, .stat-card { border-color: rgba(255, 255, 255, 0.2) !important; }
+.site-nav__link { color: #cfcfcf !important; }
+.site-nav__link.is-active { color: #ffffff !important; }
