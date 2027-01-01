@@ -199,6 +199,25 @@
         SQ.toast("Opening your email app…", "success");
       });
     }
+
+    /* ---------- Enter the world: start music ---------- */
+    var enterBtn = document.getElementById("home-enter-btn");
+    if (enterBtn) {
+      enterBtn.addEventListener("click", function () {
+        try {
+          if (window.BGPlayer) {
+            if (window.BGPlayer.isMuted && window.BGPlayer.isMuted()) window.BGPlayer.unmute();
+            if (window.BGPlayer.isPlaying && !window.BGPlayer.isPlaying()) {
+              window.BGPlayer.play();
+            } else if (window.BGPlayer.play) {
+              window.BGPlayer.play();
+            }
+          } else if (window.AmbientAudio && window.AmbientAudio.start) {
+            window.AmbientAudio.start();
+          }
+        } catch (e) { /* ignore */ }
+      });
+    }
   });
 
   function wireModalClose(modalId, closeId, backdropId) {
@@ -247,3 +266,67 @@
     window.addEventListener("hashchange", function () { if (isHome()) armIdle(); else clearIdle(); });
     if (isHome()) armIdle();
   })();
+/* ---------- Scroll boundary -> next/prev screen (no wrap) ---------- */
+(function () {
+  var ROUTES = ["home", "music", "work", "life", "about"];
+  var lock = false;
+  var acc = 0;
+  var THRESH = 90;
+  var resetTimer = null;
+  function idx() {
+    var cur = (window.SQ && window.SQ.Router && window.SQ.Router.current) || "home";
+    var i = ROUTES.indexOf(cur);
+    return i < 0 ? 0 : i;
+  }
+  function atBottom() {
+    var el = document.scrollingElement || document.documentElement;
+    return (el.scrollTop + window.innerHeight) >= (el.scrollHeight - 10);
+  }
+  function atTop() {
+    var el = document.scrollingElement || document.documentElement;
+    return el.scrollTop <= 10;
+  }
+  function canScrollInside(target, dy) {
+    var el = target;
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (el.scrollHeight > el.clientHeight + 2) {
+        var style = window.getComputedStyle(el);
+        var oy = style.overflowY;
+        if (oy === "auto" || oy === "scroll" || oy === "overlay") {
+          var st = el.scrollTop, max = el.scrollHeight - el.clientHeight;
+          if (dy > 0 && st < max - 2) return true;
+          if (dy < 0 && st > 2) return true;
+        }
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function goNext() {
+    var i = idx();
+    if (i >= ROUTES.length - 1) return; // about = last, do nothing
+    lock = true; acc = 0;
+    window.SQ.Router.go(ROUTES[i + 1]);
+    setTimeout(function () { lock = false; acc = 0; }, 900);
+  }
+  function goPrev() {
+    var i = idx();
+    if (i <= 0) return; // home = first, no wrap
+    lock = true; acc = 0;
+    window.SQ.Router.go(ROUTES[i - 1]);
+    setTimeout(function () { lock = false; acc = 0; }, 900);
+  }
+  window.addEventListener("wheel", function (e) {
+    if (lock) return;
+    if (document.body.classList.contains("modal-open")) return;
+    var dy = e.deltaY;
+    if (Math.abs(dy) < 2) return;
+    if (canScrollInside(e.target, dy)) { acc = 0; return; }
+    if ((acc > 0 && dy < 0) || (acc < 0 && dy > 0)) acc = 0;
+    acc += dy;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () { acc = 0; }, 220);
+    if (acc > THRESH && atBottom()) { e.preventDefault(); goNext(); }
+    else if (acc < -THRESH && atTop()) { e.preventDefault(); goPrev(); }
+  }, { passive: false });
+})();

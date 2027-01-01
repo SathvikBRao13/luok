@@ -230,7 +230,6 @@
           '<span class="chess-card__dot" aria-hidden="true"></span>' +
         '</div>' +
         '<div class="cv">' +
-          '<div class="cv__eval" aria-label="Evaluation"><div class="cv__eval-black" style="height:' + (100-evalPct) + '%"></div><span class="cv__eval-label">' + esc(evalLabel) + '</span></div>' +
           '<div class="cv__main">' +
             '<div class="cv__player">' +
               '<span class="cv__player-name">' + esc(topName) + (topRating ? ' <span class="cv__rating">' + esc(topRating) + '</span>' : '') + '</span>' +
@@ -302,59 +301,8 @@
     });
 
     /* ---------- Eval (Stockfish) ---------- */
-    var sf = null, sfReady = false, sfQueue = null;
-    function initStockfish(){
-      if (sf || !window.Worker || window.__sfInit) return;
-      window.__sfInit = true;
-      try {
-        var url = "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js";
-        fetch(url).then(function(r){ return r.text(); }).then(function(txt){
-          var blob = new Blob([txt], {type:"application/javascript"});
-          var wurl = URL.createObjectURL(blob);
-          sf = new Worker(wurl);
-          sf.onmessage = function(e){
-            var line = String(e.data||"");
-            if(line.indexOf("uciok")>-1){ sfReady=true; if(sfQueue){ var q=sfQueue; sfQueue=null; runEval(q.state,q.fen); } }
-            var m = line.match(/score cp (-?\d+)/);
-            var mm = line.match(/score mate (-?\d+)/);
-            var turnIsBlack = !!(sfQueue && sfQueue.fen && sfQueue.fen.split(/\s+/)[1] === "b");
-            if(m && sfQueue && sfQueue.state){
-              var cp = Number(m[1]);
-              var whiteCp = turnIsBlack ? -cp : cp; // UCI score is side-to-move perspective
-              sfQueue.state.game._evalPct = evalPercent(whiteCp, null);
-              sfQueue.state.game._evalLabel = (whiteCp/100).toFixed(1);
-              if(whiteCp>0) sfQueue.state.game._evalLabel = "+"+sfQueue.state.game._evalLabel;
-            }
-            if(mm && sfQueue && sfQueue.state){
-              var mate = Number(mm[1]);
-              var whiteMate = turnIsBlack ? -mate : mate;
-              sfQueue.state.game._evalPct = evalPercent(null, whiteMate);
-              sfQueue.state.game._evalLabel = "M"+Math.abs(whiteMate);
-              if (whiteMate < 0) sfQueue.state.game._evalLabel = "-M"+Math.abs(whiteMate);
-            }
-            if(line.indexOf("bestmove")>-1 && sfQueue){ var st=sfQueue.state; sfQueue=null; mount(); }
-          };
-          sf.postMessage("uci");
-        }).catch(function(){ window.__sfInit = false; });
-      } catch(e){ sf=null; window.__sfInit=false; }
-    }
-    function runEval(st, fen){
-      if(!sf || !sfReady) return;
-      sfQueue = {state:st, fen:fen};
-      try {
-        sf.postMessage("stop");
-        sf.postMessage("position fen " + fen);
-        sf.postMessage("go depth 12");
-      } catch(e){}
-    }
-    function scheduleEval(st){
-      if(!sf) initStockfish();
-      if(!st) return;
-      var fen = st.states[st.idx] || st.states[st.states.length-1];
-      if(!fen) return;
-      if(sfReady) runEval(st, fen);
-      else sfQueue = {state:st, fen:fen};
-    }
+    // Eval bar removed per request; keep no-op to avoid dead calls.
+    function scheduleEval(){ /* no-op */ }
 
     /* ---------- Fetch / poll ---------- */
     function enrichGame(g){
