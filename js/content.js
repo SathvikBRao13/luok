@@ -43,6 +43,7 @@ window.SITE_CONTENT = {
     { type: "email", label: "Email", url: "mailto:sathvikbrao131@gmail.com" },
     { type: "youtube", label: "YouTube", url: "https://www.youtube.com/@4willphantom" },
     { type: "instagram", label: "Instagram", url: "https://www.instagram.com/luokfr8/" },
+    { type: "discord", label: "Discord", url: "https://discord.com/users/744019155312836660" },
     { type: "soundcloud", label: "SoundCloud", url: "https://soundcloud.com/dvw-561798069" },
     { type: "github", label: "GitHub", url: "https://github.com/SathvikBRao13" }
   ],

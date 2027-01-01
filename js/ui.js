@@ -110,7 +110,15 @@
       section.classList.toggle("is-active", isTarget);
       section.classList.remove("enter-forward", "enter-backward", "enter-initial");
       if (isTarget) {
-        section.classList.add(initial ? "enter-initial" : (direction === "forward" ? "enter-forward" : "enter-backward"));
+        if (window.__sqPreviewNav) {
+          // preview already animated into place
+        } else if (window.__sqEnterWorldNav) {
+          section.classList.add("enter-forward");
+          window.__sqEnterWorldNav = false;
+        } else if (initial) {
+          section.classList.add("enter-initial");
+        }
+        // nav clicks / normal route changes: no slide transition
       }
     });
 
