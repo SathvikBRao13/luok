@@ -105,10 +105,8 @@
 
     SQ.Router.current = route;
 
-    // Slide for Enter-the-world + scroll boundary ordered navigation (both ways).
-    // Read the flags first: Enter/scroll-nav must survive this reset.
-    var wantSlide = window.__sqScrollNav === true || window.__sqEnterWorldNav === true;
-    window.__sqScrollNav = false;
+    // Slide only for Enter-the-world navigation.
+    var wantSlide = window.__sqEnterWorldNav === true;
     window.__sqEnterWorldNav = false;
     var useSlide = !initial && diff !== 0 && wantSlide;
 
@@ -118,6 +116,8 @@
       section.classList.remove("enter-forward", "enter-backward", "enter-initial");
       if (isTarget) {
         if (useSlide) {
+          section.classList.remove("enter-forward", "enter-backward", "enter-initial");
+          void section.offsetWidth;
           section.classList.add(diff > 0 ? "enter-forward" : "enter-backward");
         } else if (initial) {
           section.classList.add("enter-initial");

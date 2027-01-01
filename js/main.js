@@ -225,7 +225,6 @@
       if (a.id === "home-enter-btn") return;
       a.addEventListener("click", function () {
         window.__sqEnterWorldNav = false;
-        window.__sqScrollNav = false;
         document.body.classList.remove("world-mode");
       });
     });
