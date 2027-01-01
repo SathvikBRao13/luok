@@ -170,7 +170,7 @@
       }
     });
 
-    /* ---------- Contact form (send from site via Web3Forms) ---------- */
+    /* ---------- Contact form (mailto fallback) ---------- */
     var contactForm = document.getElementById("contact-form");
     if (contactForm) {
       contactForm.addEventListener("submit", function (e) {
@@ -179,7 +179,6 @@
         var email = (document.getElementById("contact-email").value || "").trim();
         var message = (document.getElementById("contact-message").value || "").trim();
         var errEl = document.getElementById("contact-form-error");
-        var submitBtn = document.getElementById("contact-submit");
         if (!message) {
           if (errEl) errEl.textContent = "Please write a message first.";
           return;
@@ -188,40 +187,16 @@
           if (errEl) errEl.textContent = "That email address looks incomplete.";
           return;
         }
+        var to = (C.profile && C.profile.email) || "";
+        if (!to) {
+          if (errEl) errEl.textContent = "Contact email isn't set yet — add it in js/content.js (profile.email).";
+          return;
+        }
         if (errEl) errEl.textContent = "";
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.querySelector(".btn__text").textContent = "Sending…"; }
-
         var subject = "luok / SOUNDQUEST contact" + (name ? " — " + name : "");
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            access_key: "5f485ea8-1c9b-44ca-a902-ebcb51523e0f",
-            name: name || "Visitor",
-            email: email || (C.profile && C.profile.email) || "",
-            message: message,
-            subject: subject
-          })
-        }).then(function (res) { return res.json(); })
-          .then(function (data) {
-            if (data && data.success) {
-              contactForm.reset();
-              if (errEl) errEl.textContent = "";
-              SQ.toast("Message sent. Thank you!", "success");
-            } else {
-              var msg = (data && data.message) || "Could not send. Try again later.";
-              if (errEl) errEl.textContent = msg;
-              SQ.toast("Send failed: " + msg, "error");
-              console.warn("Web3Forms:", data);
-            }
-          })
-          .catch(function () {
-            if (errEl) errEl.textContent = "Could not send. Check connection and try again.";
-            SQ.toast("Send failed.", "error");
-          })
-          .finally(function () {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
-          });
+        var body = message + "\n\n— " + (name || "A visitor") + (email ? "\n" + email : "");
+        window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        SQ.toast("Opening your email app…", "success");
       });
     }
 
