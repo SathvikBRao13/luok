@@ -16,7 +16,12 @@
     var boards = {}; // gameUrl -> state
 
     function gameId(url){ var m = String(url||"").match(/\/(\d+)(?:\?|$)/); return m ? m[1] : ""; }
-    function nameFrom(ref){ return String(ref||"").split("/").pop() || "player"; }
+    function nameFrom(ref){
+      if (ref && typeof ref === "object") return ref.username || ref.name || "player";
+      var s = String(ref||"");
+      if (s.indexOf("http") === 0) return s.split("/").pop() || "player";
+      return s || "player";
+    }
 
     /* ---------- Minimal chess (FEN + PGN moves) ---------- */
     function parseFEN(fen){
@@ -261,7 +266,8 @@
         sub.textContent = "Checks every 5s";
         return;
       }
-      sub.textContent = entries.length + " game" + (entries.length===1?"":"s") + " · updates every 5s";
+      var isArchive = entries.some(function(s){ return s.archive; });
+      sub.textContent = (isArchive ? "Latest game (no live daily game now) · " : "") + entries.length + " game" + (entries.length===1?"":"s") + " · updates every 5s";
       grid.innerHTML = entries.map(function(s){
         return renderViewer(s.game, s.states, s.idx);
       }).join("");
@@ -324,6 +330,48 @@
     }
 
     /* ---------- Fetch / poll ---------- */
+    function enrichGame(g){
+      var url=g.url||"";
+      var pgn = g.pgn || "";
+      var states = buildStatesFromPGN(pgn);
+      if(!states || !states.length){ states = [g.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]; }
+      var lastMove = "";
+      if(ChessCtor && pgn){
+        try { var tmp=new ChessCtor(); tmp.load_pgn(pgn,{sloppy:true}); var hist=tmp.history(); lastMove = hist.length ? ("Last: " + hist[hist.length-1]) : ""; } catch(e){}
+      }
+      var whiteTime="", blackTime="";
+      try {
+        var clk = String(pgn||"").match(/\[%clk\s+([^\]]+)\]/g) || [];
+        if(clk.length>=2){
+          var last = clk[clk.length-1].match(/\[%clk\s+([^\]]+)\]/)[1];
+          var prev = clk[clk.length-2].match(/\[%clk\s+([^\]]+)\]/)[1];
+          var histLen = states.length-1;
+          if(histLen % 2 === 1){ whiteTime = last; blackTime = prev; } else { blackTime = last; whiteTime = prev; }
+        }
+      } catch(e){}
+      g._lastMove = lastMove;
+      g._whiteTime = whiteTime;
+      g._blackTime = blackTime;
+      return { url:url, states:states, lastMove:lastMove };
+    }
+
+    function fetchLastGame(){
+      return fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games/archives", { cache: "no-store" })
+        .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+        .then(function(d){
+          var arcs = (d && d.archives) ? d.archives : [];
+          if(!arcs.length) return null;
+          return fetch(arcs[arcs.length-1], { cache:"no-store" }).then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); });
+        })
+        .then(function(d){
+          if(!d) return null;
+          var games = (d && d.games) ? d.games : [];
+          if(!games.length) return null;
+          return games[games.length-1];
+        })
+        .catch(function(){ return null; });
+    }
+
     function fetchGames(){
       var gamesP = fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games", { cache: "no-store" })
         .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
@@ -339,55 +387,47 @@
           }
           return;
         }
-        // keep only current games (daily ongoing). If none, show last known? no.
-        var seen={};
-        games.forEach(function(g){
-          var url=g.url||""; if(!url) return; seen[url]=true;
-          var id=gameId(url);
-          var st = boards[url];
-          var pgn = g.pgn || "";
-          var states = buildStatesFromPGN(pgn);
-          if(!states || !states.length){ states = [g.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]; }
-          var lastMove = "";
-          if(ChessCtor && pgn){
-            try { var tmp=new ChessCtor(); tmp.load_pgn(pgn,{sloppy:true}); var hist=tmp.history(); lastMove = hist.length ? ("Last: " + hist[hist.length-1]) : ""; } catch(e){}
-          }
-          // extract clocks from PGN if present
-          var whiteTime="", blackTime="";
-          try {
-            var clk = String(pgn||"").match(/\[%clk\s+([^\]]+)\]/g) || [];
-            if(clk.length>=2){
-              var last = clk[clk.length-1].match(/\[%clk\s+([^\]]+)\]/)[1];
-              var prev = clk[clk.length-2].match(/\[%clk\s+([^\]]+)\]/)[1];
-              // last clock belongs to side who just moved
-              var histLen = states.length-1;
-              if(histLen % 2 === 1){ whiteTime = last; blackTime = prev; } else { blackTime = last; whiteTime = prev; }
-            }
-          } catch(e){}
 
-          g._lastMove = lastMove;
-          g._whiteTime = whiteTime;
-          g._blackTime = blackTime;
-          if(g._evalPct==null && st && st.game && st.game._evalPct!=null){ g._evalPct=st.game._evalPct; g._evalLabel=st.game._evalLabel; }
+        // if no current daily games, show latest game from archives
+        if (!games.length && !Object.keys(boards).length) {
+          sub.textContent = "No live daily game · showing latest game";
+          fetchLastGame().then(function(g){
+            if(!g){ mount(); return; }
+            games = [g];
+            processGames(games, true);
+          });
+          return;
+        }
 
-          if(!st){
-            boards[url] = { game:g, states:states, idx: states.length-1 };
-            st = boards[url];
-            scheduleEval(st);
-          } else {
-            var wasAtEnd = st.idx >= st.states.length-1;
-            st.game = g;
-            st.states = states;
-            if(wasAtEnd) st.idx = states.length-1;
-            if(st.idx > st.states.length-1) st.idx = st.states.length-1;
-          }
-        });
-        // remove ended
-        Object.keys(boards).forEach(function(k){ if(!seen[k]) delete boards[k]; });
-        mount();
-        // schedule eval for displayed
-        Object.keys(boards).forEach(function(k){ scheduleEval(boards[k]); });
+        processGames(games, false);
       });
+    }
+
+    function processGames(games, isArchive){
+      var seen={};
+      games.forEach(function(g){
+        var url=g.url||""; if(!url) return; seen[url]=true;
+        var st = boards[url];
+        var info = enrichGame(g);
+        var states = info.states;
+        if(g._evalPct==null && st && st.game && st.game._evalPct!=null){ g._evalPct=st.game._evalPct; g._evalLabel=st.game._evalLabel; }
+
+        if(!st){
+          boards[url] = { game:g, states:states, idx: states.length-1, archive: !!isArchive };
+          st = boards[url];
+          scheduleEval(st);
+        } else {
+          var wasAtEnd = st.idx >= st.states.length-1;
+          st.game = g;
+          st.states = states;
+          st.archive = !!isArchive;
+          if(wasAtEnd) st.idx = states.length-1;
+          if(st.idx > st.states.length-1) st.idx = st.states.length-1;
+        }
+      });
+      if(!isArchive){ Object.keys(boards).forEach(function(k){ if(!seen[k]) delete boards[k]; }); }
+      mount();
+      Object.keys(boards).forEach(function(k){ scheduleEval(boards[k]); });
     }
 
     fetchGames();
