@@ -42,14 +42,10 @@ list in `js/content.js`.
 
 ## 🎨 Fonts
 
-The site uses free Google Fonts — **Space Grotesk** (display/body),
-**Syne** (brand/editorial), **DM Mono** (technical labels), and
-**Archivo Black** (stat/art) — with system fallbacks, so it still works
-offline. The active skin is **`css/mirror-theme.css`** (MIRROR neon-VHS:
-near-black, acid-lime accent, hairline rules, scanlines/noise, chromatic
-glitch, marquee ticker). Use the **STYLE MIX** panel (bottom-right) to
-live-switch typography, VHS-glitch vs clean, and acid lime / cyan / magenta /
-red accents; your picks are saved in the browser.
+The site uses one free Google Font — **Syne** — with system fallbacks, so it
+still works offline. The active skin is **`css/mirror-theme.css`** (Clean
+AMOLED: pure black, hairline rules, signal red `#ff3131`, no grain/scanlines/
+glitch). Styling is locked — there is no style-switcher panel.
 To use a font file you own (e.g. a licensed Chess Sans), drop it in
 `assets/fonts/`, add an `@font-face` block at the top of `css/mirror-theme.css`,
 and change `--font-display` / `--font-mono` in its `:root`.
@@ -89,8 +85,8 @@ Leave `instaReel: ""` to keep the plain black background.
 ```
 index.html          all screens + modals (static shell)
 css/styles.css      base design system + components + responsive + reduced-motion
-css/mirror-theme.css active neon-VHS skin (loads last; remove <link> to revert)
-js/mirror-controls.js live STYLE MIX panel (font / glitch / accent)
+css/mirror-theme.css active Clean AMOLED skin (Syne / signal red; loads last)
+js/mirror-controls.js locks the style (Syne / clean / signal red)
 css/bg-player.css   persistent background music bar
 js/bg-player.js     SoundCloud/YouTube widget playback + NEXT + LIKE↗
 css/ig-background.css + js/ig-background.js  Home Instagram/MP4 background

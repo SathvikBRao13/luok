@@ -10,7 +10,7 @@
   border-top: 1px solid var(--line, #262626);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  font-family: "DM Mono", ui-monospace, monospace;
+  font-family: "Syne", sans-serif;
 }
 .bgp__inner {
   width: min(1180px, calc(100% - 48px));
@@ -31,7 +31,7 @@
 .bgp__art[hidden] { display: none; }
 .bgp__eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; flex: none; }
 .bgp__eq span {
-  width: 2px; height: 100%; background: var(--accent, #d8ff00);
+  width: 2px; height: 100%; background: var(--accent, #ff3131);
   transform: scaleY(0.25); transform-origin: bottom;
   opacity: 0.35; transition: opacity 0.2s ease;
 }
@@ -40,7 +40,7 @@
 .bgp.is-playing .bgp__eq span:nth-child(3) { animation-delay: 0.3s; }
 .bgp.is-playing .bgp__eq span:nth-child(4) { animation-delay: 0.45s; }
 
-.bgp__idx { color: var(--accent, #d8ff00); font-size: 10px; letter-spacing: 0.12em; flex: none; }
+.bgp__idx { color: var(--accent, #ff3131); font-size: 10px; letter-spacing: 0.12em; flex: none; }
 .bgp__title {
   font-size: 12px; color: #f4f4f4; font-weight: 500;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 36ch;
@@ -52,24 +52,24 @@
   display: inline-flex; align-items: center; justify-content: center;
   padding: 10px 14px; border-radius: 0;
   border: 1px solid #444; background: transparent; color: #ddd;
-  font: 10px "DM Mono", ui-monospace, monospace;
+  font: 600 10px "Syne", sans-serif;
   letter-spacing: 0.1em; text-transform: uppercase;
   cursor: pointer; white-space: nowrap;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 .bgp__btn:hover {
-  border-color: var(--accent, #d8ff00);
-  color: var(--accent, #d8ff00);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, #d8ff00), transparent 65%);
+  border-color: var(--accent, #ff3131);
+  color: var(--accent, #ff3131);
+  box-shadow: none;
 }
 .bgp__btn--like {
-  border-color: color-mix(in srgb, var(--accent, #d8ff00), transparent 45%);
-  color: var(--accent, #d8ff00);
+  border-color: var(--accent, #ff3131);
+  color: var(--accent, #ff3131);
 }
 .bgp__btn--like:hover {
-  background: var(--accent, #d8ff00);
+  background: var(--accent, #ff3131);
   color: #050505;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--accent, #d8ff00), transparent 45%);
+  box-shadow: none;
 }
 
 /* Offscreen (but rendered) iframe so the SoundCloud widget can play */
@@ -81,8 +81,7 @@
 }
 .bgp__widget iframe { width: 320px; height: 320px; border: 0; }
 
-/* Keep the style panel and toasts above the player bar */
-.mq-ctrl { bottom: 88px !important; }
+/* Keep toasts above the player bar */
 .toast-wrap { bottom: 88px !important; }
 
 @media (max-width: 760px) {
@@ -92,6 +91,5 @@
   .bgp__btn { padding: 9px 10px; font-size: 9px; }
   .bgp__btn--like { font-size: 0 !important; padding: 9px 12px !important; }
   .bgp__btn--like::before { content: "♥ ↗"; font-size: 12px; }
-  .mq-ctrl { bottom: 76px !important; }
   .toast-wrap { bottom: 76px !important; }
 }
