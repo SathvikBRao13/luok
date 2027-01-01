@@ -107,10 +107,10 @@
     window.__sqEnterWorldNav = false;
 
     // Slide for Enter-the-world + scroll boundary ordered navigation (both ways).
-    var scrollNav = window.__sqScrollNav === true || window.__sqEnterWorldNav === true;
+    var wantSlide = window.__sqScrollNav === true || window.__sqEnterWorldNav === true;
     window.__sqScrollNav = false;
-    window.__sqEnterWorldNav = false;
-    var useSlide = !initial && diff !== 0 && scrollNav;
+    var useSlide = !initial && diff !== 0 && wantSlide;
+    if (useSlide) window.__sqEnterWorldNav = false;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
