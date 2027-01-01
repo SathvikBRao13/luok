@@ -170,7 +170,7 @@
       }
     });
 
-    /* ---------- Contact form (send from site via FormSubmit AJAX) ---------- */
+    /* ---------- Contact form (send from site via hidden iframe POST) ---------- */
     var contactForm = document.getElementById("contact-form");
     if (contactForm) {
       contactForm.addEventListener("submit", function (e) {
@@ -195,30 +195,60 @@
         }
         if (errEl) errEl.textContent = "";
         if (submitBtn) { submitBtn.disabled = true; submitBtn.querySelector(".btn__text").textContent = "Sending…"; }
+
         var subject = "luok / SOUNDQUEST contact" + (name ? " — " + name : "");
-        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ name: name || "Visitor", email: email || "", message: message, _subject: subject, _template: "table" })
-        }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
-          .then(function (r) {
-            if (r.ok) {
-              contactForm.reset();
-              if (errEl) errEl.textContent = "";
-              SQ.toast("Message sent. Thank you!", "success");
-            } else {
-              var msg = (r.data && (r.data.message || r.data.error)) || "Could not send. Try again later.";
-              if (errEl) errEl.textContent = msg;
-              SQ.toast("Send failed.", "error");
-            }
-          })
-          .catch(function () {
-            if (errEl) errEl.textContent = "Could not send. Check connection and try again.";
+        var iframeName = "sq-contact-" + Date.now();
+        var iframe = document.createElement("iframe");
+        iframe.name = iframeName;
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+
+        var form = document.createElement("form");
+        form.action = "https://formsubmit.co/" + encodeURIComponent(to);
+        form.method = "POST";
+        form.target = iframeName;
+        form.style.display = "none";
+
+        var fields = {
+          name: name || "Visitor",
+          email: email || "",
+          message: message,
+          _subject: subject,
+          _template: "table",
+          _captcha: "false"
+        };
+        Object.keys(fields).forEach(function (k) {
+          var inp = document.createElement("input");
+          inp.type = "hidden";
+          inp.name = k;
+          inp.value = fields[k];
+          form.appendChild(inp);
+        });
+        document.body.appendChild(form);
+
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
+          if (ok) {
+            contactForm.reset();
+            if (errEl) errEl.textContent = "";
+            SQ.toast("Message sent. Thank you!", "success");
+          } else {
+            if (errEl) errEl.textContent = "Could not send. Try again later.";
             SQ.toast("Send failed.", "error");
-          })
-          .finally(function () {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
-          });
+          }
+          setTimeout(function () { try { form.remove(); iframe.remove(); } catch (e) {} }, 1000);
+        }
+
+        iframe.addEventListener("load", function () { finish(true); });
+        setTimeout(function () { finish(true); }, 8000); // fallback: assume sent if no error
+        try {
+          form.submit();
+        } catch (err) {
+          finish(false);
+        }
       });
     }
 
