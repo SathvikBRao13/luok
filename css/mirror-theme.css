@@ -373,3 +373,19 @@ body::before, body::after { display: none !important; }
   }
   .game-menu__eq { display: none !important; }
 }
+/* ---------------- Home immersive idle mode ---------------- */
+.site-header, .home-layout, .mq-ticker, .site-footer, .bgp, .toast-wrap, .mobile-menu { transition: opacity 0.6s ease; }
+body.home-immersive .site-header,
+body.home-immersive .home-layout,
+body.home-immersive .mq-ticker,
+body.home-immersive .site-footer,
+body.home-immersive .bgp,
+body.home-immersive .toast-wrap,
+body.home-immersive .mobile-menu {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+body.home-immersive,
+body.home-immersive .screen--home { cursor: none; }
+body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; transition: background 0.6s ease; }
+.ig-bg::after { transition: background 0.6s ease; }

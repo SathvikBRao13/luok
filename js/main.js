@@ -193,3 +193,32 @@
     if (backdrop) backdrop.addEventListener("click", function () { window.SQ.closeModal(modalId); });
   }
 })();
+  /* ---------- Home immersive idle (5s still mouse = hide UI) ---------- */
+  (function () {
+    var idleTimer = null;
+    var IDLE_MS = 5000;
+    function isHome() {
+      var h = document.getElementById("screen-home");
+      return !!(h && h.classList.contains("is-active"));
+    }
+    function clearIdle() {
+      if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+      document.body.classList.remove("home-immersive");
+    }
+    function armIdle() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (!isHome()) { document.body.classList.remove("home-immersive"); return; }
+      idleTimer = setTimeout(function () {
+        if (isHome()) document.body.classList.add("home-immersive");
+      }, IDLE_MS);
+    }
+    function onActivity() {
+      if (document.body.classList.contains("home-immersive")) document.body.classList.remove("home-immersive");
+      armIdle();
+    }
+    ["mousemove","mousedown","keydown","touchstart","scroll","wheel"].forEach(function (evt) {
+      window.addEventListener(evt, onActivity, { passive: true });
+    });
+    window.addEventListener("hashchange", function () { if (isHome()) armIdle(); else clearIdle(); });
+    if (isHome()) armIdle();
+  })();
