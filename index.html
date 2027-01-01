@@ -287,26 +287,6 @@
           <p class="screen-lead">A journal of studio moments, small wins, and ideas worth keeping. The real story behind the sound.</p>
         </div>
 
-        <div class="life-toolbar reveal-item" style="--i:1">
-          <button class="btn btn--primary btn--small" type="button" id="add-memory-btn">
-            <span class="btn__icon" aria-hidden="true">＋</span>
-            <span class="btn__text">Add a memory</span>
-          </button>
-          <div class="life-toolbar__data">
-            <span class="life-toolbar__label">Your data:</span>
-            <button class="btn btn--ghost btn--tiny" type="button" id="export-life-btn">Export JSON</button>
-            <label class="btn btn--ghost btn--tiny file-btn" for="import-life-input">
-              <span>Import JSON</span>
-              <input type="file" id="import-life-input" accept=".json,application/json" class="sr-only">
-            </label>
-            <button class="btn btn--ghost btn--tiny btn--danger" type="button" id="reset-life-btn">Reset my entries</button>
-          </div>
-        </div>
-        <p class="life-note reveal-item" style="--i:1">
-          <span class="life-note__icon" aria-hidden="true">◈</span>
-          Memories you add here are saved only in <strong>this browser</strong> on this device. To make entries permanent on the site, add them to <code>js/content.js</code>. Use Export to back up your notes.
-        </p>
-
         <div class="timeline reveal-item" style="--i:2" id="life-timeline" aria-label="Life timeline">
           <!-- rendered by JS -->
         </div>
@@ -427,59 +407,6 @@
       </div>
       <div class="modal__body" id="project-modal-body">
         <!-- rendered by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Add memory modal -->
-  <div class="modal" id="memory-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="memory-modal-title">
-    <div class="modal__backdrop" id="memory-modal-backdrop"></div>
-    <div class="modal__panel modal__panel--form" role="document">
-      <div class="modal__head">
-        <div class="modal__head-left">
-          <p class="modal__eyebrow">Life journal</p>
-          <h3 class="modal__title" id="memory-modal-title">Add a memory</h3>
-        </div>
-        <button class="modal__close" type="button" id="memory-modal-close" aria-label="Close memory form">
-          <span aria-hidden="true">✕</span>
-        </button>
-      </div>
-      <div class="modal__body">
-        <form class="memory-form" id="memory-form" novalidate>
-          <div class="form-row">
-            <label class="field">
-              <span class="field__label">Date</span>
-              <input class="field__input" type="date" name="date" id="memory-date" required>
-            </label>
-            <label class="field">
-              <span class="field__label">Mood / category</span>
-              <select class="field__input field__select" name="mood" id="memory-mood">
-                <option value="Studio">Studio</option>
-                <option value="Life">Life</option>
-                <option value="Travel">Travel</option>
-                <option value="Win">Win</option>
-                <option value="Idea">Idea</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-          </div>
-          <label class="field">
-            <span class="field__label">Title <span class="field__req">*</span></span>
-            <input class="field__input" type="text" name="title" id="memory-title" placeholder="A moment worth remembering" required maxlength="80">
-          </label>
-          <label class="field">
-            <span class="field__label">What happened? <span class="field__req">*</span></span>
-            <textarea class="field__input field__input--area" name="text" id="memory-text" rows="5" placeholder="Write the memory here..." required maxlength="600"></textarea>
-          </label>
-          <p class="form-error" id="memory-form-error" role="status" aria-live="polite"></p>
-          <div class="form-actions">
-            <button type="submit" class="btn btn--primary">
-              <span class="btn__text">Save memory</span>
-            </button>
-            <button type="button" class="btn btn--ghost" id="memory-cancel-btn">Cancel</button>
-          </div>
-          <p class="form-hint">Saved locally in this browser. Export JSON from the Life screen for a backup.</p>
-        </form>
       </div>
     </div>
   </div>
