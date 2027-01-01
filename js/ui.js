@@ -104,13 +104,13 @@
     var diff = nextIndex - prevIndex;
 
     SQ.Router.current = route;
-    window.__sqEnterWorldNav = false;
 
     // Slide for Enter-the-world + scroll boundary ordered navigation (both ways).
+    // Read the flags first: Enter/scroll-nav must survive this reset.
     var wantSlide = window.__sqScrollNav === true || window.__sqEnterWorldNav === true;
     window.__sqScrollNav = false;
+    window.__sqEnterWorldNav = false;
     var useSlide = !initial && diff !== 0 && wantSlide;
-    if (useSlide) window.__sqEnterWorldNav = false;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
