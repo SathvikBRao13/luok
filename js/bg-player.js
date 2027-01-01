@@ -34,6 +34,38 @@
     var artEl = document.getElementById("bgp-art") || document.getElementById("hp-art");
     var bar = document.getElementById("hp") || document.getElementById("bgp");
 
+    // now-playing swipe label
+    var nowEl = document.getElementById("hp-now");
+    if (!nowEl && bar) {
+      nowEl = document.createElement("div");
+      nowEl.className = "hp__now";
+      nowEl.id = "hp-now";
+      nowEl.setAttribute("aria-live", "polite");
+      nowEl.innerHTML = '<span class="hp__now-text" id="hp-now-text"></span>';
+      bar.insertBefore(nowEl, bar.firstChild);
+    }
+    var nowText = document.getElementById("hp-now-text");
+    var nowTimer = null;
+    var lastAnnounced = "";
+
+    function announceTrack(title, force) {
+      if (!nowEl || !nowText) return;
+      var key = String(current) + ":" + title;
+      if (!force && key === lastAnnounced) return;
+      lastAnnounced = key;
+      nowText.textContent = title;
+      nowEl.classList.remove("is-show", "is-hide");
+      // restart animation
+      void nowEl.offsetWidth;
+      nowEl.classList.add("is-show");
+      if (nowTimer) clearTimeout(nowTimer);
+      nowTimer = setTimeout(function () {
+        nowEl.classList.remove("is-show");
+        nowEl.classList.add("is-hide");
+        setTimeout(function(){ nowEl.classList.remove("is-hide"); }, 700);
+      }, 5000);
+    }
+
     // hidden widget host for SoundCloud/YouTube iframe
     var host = document.getElementById("bgp-widget");
     if (!host) {
@@ -156,8 +188,8 @@
           ? (w.src.indexOf("?") >= 0 ? "&" : "?") + "auto_play=" + (autoplay ? "true" : "false")
           : (autoplay ? "&autoplay=1" : "&autoplay=0"));
         host.appendChild(iframe);
-        if (autoplay) playing = true;
-        updateUI();
+        if (autoplay) { playing = true; updateUI(); announceTrack(t.title, true); }
+        else { updateUI(); }
       }).catch(function () {
         if (seq !== loadSeq) return;
         iframe = null;
@@ -177,6 +209,7 @@
       sendCommand("play");
       playing = true;
       updateUI();
+      announceTrack(tracks[current].title);
     }
 
     function pause() {
@@ -197,6 +230,7 @@
           if (muted) sendVolume(0);
         } else if (d.method === "play") {
           playing = true; if (muted) sendVolume(0); updateUI();
+          announceTrack(tracks[current].title);
         } else if (d.method === "pause") {
           playing = false; updateUI();
         }
@@ -212,6 +246,7 @@
       started = true;
       loadTrack(current + 1, true);
       toast("Next: " + tracks[current].title, "info");
+      announceTrack(tracks[current].title, true);
     });
 
     if (openLink) openLink.addEventListener("click", function () { started = true; });
