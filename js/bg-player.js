@@ -189,7 +189,7 @@
           ? (w.src.indexOf("?") >= 0 ? "&" : "?") + "auto_play=" + (autoplay ? "true" : "false")
           : (autoplay ? "&autoplay=1" : "&autoplay=0"));
         host.appendChild(iframe);
-        if (autoplay) { playing = true; updateUI(); announceTrack(t.title, true); }
+        if (autoplay) { pendingPlay = true; updateUI(); announceTrack(t.title, true); }
         else { updateUI(); }
       }).catch(function () {
         if (seq !== loadSeq) return;
@@ -256,13 +256,13 @@
     function tryAutoPlay() {
       if (started) return;
       started = true;
-      play();
+      loadTrack(current, true);
     }
     // try on load (may be blocked by browser policy)
     setTimeout(tryAutoPlay, 600);
-    // fallback: first user gesture
+    // fallback: first user gesture starts playback if blocked/not started
     function firstGesture() {
-      if (!started) { started = true; play(); }
+      if (!started) { started = true; loadTrack(current, true); }
       else if (!playing) { play(); }
       document.removeEventListener("pointerdown", firstGesture);
       document.removeEventListener("keydown", firstGesture);
