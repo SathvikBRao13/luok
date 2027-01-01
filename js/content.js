@@ -13,7 +13,7 @@
 
 window.SITE_CONTENT = {
   meta: {
-    brand: "",
+    brand: "luok",
     siteTitle: "luok — Music & Code Portfolio",
     tagline: "music code game.",
     themeColor: "#07070f",

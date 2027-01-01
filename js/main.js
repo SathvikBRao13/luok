@@ -362,9 +362,8 @@
 
   /* ---------- Logo heatup on hover (luok) ---------- */
   (function () {
-    var targets = [document.querySelector(".brand"), document.getElementById("home-artist-name")].filter(Boolean);
-    if (!targets.length) return;
-    targets.forEach(function (el) {
+    function bindHeat(el) {
+      if (!el) return;
       var heatTimer = null;
       function startHeat() {
         el.classList.add("is-heating");
@@ -381,6 +380,11 @@
       el.addEventListener("mouseenter", startHeat);
       el.addEventListener("mouseleave", stopHeat);
       el.addEventListener("blur", stopHeat);
-    });
+      el.addEventListener("touchstart", startHeat, { passive: true });
+      el.addEventListener("touchend", stopHeat);
+      el.addEventListener("touchcancel", stopHeat);
+    }
+    bindHeat(document.querySelector(".brand"));
+    bindHeat(document.getElementById("home-artist-name"));
   })();
 

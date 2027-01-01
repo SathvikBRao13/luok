@@ -285,9 +285,9 @@ code {
 /* Logo heatup: hover 5s => slowly heats, then overheated */
 .brand.is-heating .brand__name,
 #home-artist-name.is-heating {
-  color: #ff6a2a !important;
-  text-shadow: 0 0 8px rgba(255, 120, 40, 0.35), 0 0 18px rgba(255, 80, 20, 0.18);
-  filter: saturate(1.1);
+  color: #ff5a1a !important;
+  text-shadow: 0 0 10px rgba(255, 120, 40, 0.5), 0 0 24px rgba(255, 80, 20, 0.28), 0 0 48px rgba(255, 40, 0, 0.12);
+  filter: saturate(1.2);
   transition: color 5s linear, text-shadow 5s linear, filter 5s linear;
 }
 .brand.is-overheated .brand__name,
