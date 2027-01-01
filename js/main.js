@@ -371,7 +371,7 @@
         if (heatTimer) clearTimeout(heatTimer);
         heatTimer = setTimeout(function () {
           if (el.classList.contains("is-heating")) el.classList.add("is-overheated");
-        }, 8000);
+        }, 6500);
       }
       function stopHeat() {
         if (heatTimer) { clearTimeout(heatTimer); heatTimer = null; }
