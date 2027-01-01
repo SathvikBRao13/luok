@@ -210,8 +210,6 @@
         }
       } catch (e) { /* ignore */ }
     }
-    // First user click on any site entry triggers fullscreen (browser requires gesture).
-    document.addEventListener("click", function () { goFullscreen(); }, { once: true, capture: true });
     var enterBtn = document.getElementById("home-enter-btn");
     if (enterBtn) {
       enterBtn.addEventListener("click", function (e) {
