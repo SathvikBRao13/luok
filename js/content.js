@@ -172,7 +172,7 @@ window.SITE_CONTENT = {
       tags: ["HTML/CSS/JS", "SoundCloud", "Static"],
       summary: "This music + code portfolio: game-menu home, real SoundCloud player, reel background and one-file editing.",
       details: "Static HTML/CSS/JS with no build step — hash router, SoundCloud widget queue with NEXT and Like↗, looping reel background, and a Local life journal with JSON export.",
-      image: "assets/projects/soundquest-site.png",
+      image: "assets/projects/soundquest-visualizer.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/soundquest-site" }]
     },
     {
@@ -192,7 +192,7 @@ window.SITE_CONTENT = {
       tags: ["Flutter", "FastAPI", "PyTorch", "CLIP"],
       summary: "Open-source AI crop & plant health assistant for South Indian plantations (early MVP).",
       details: "Android app plus FastAPI backend using MobileNetV3 and Zero-Shot CLIP, grounded in verified ICAR/CPCRI treatment records for arecanut, coconut, pepper and banana.",
-      image: "assets/projects/agricure.png",
+      image: "assets/projects/agricure-hud.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/agricure" }]
     },
     {
