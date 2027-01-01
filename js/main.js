@@ -170,7 +170,7 @@
       }
     });
 
-    /* ---------- Contact form (mailto, no backend) ---------- */
+    /* ---------- Contact form (send from site via FormSubmit AJAX) ---------- */
     var contactForm = document.getElementById("contact-form");
     if (contactForm) {
       contactForm.addEventListener("submit", function (e) {
@@ -179,6 +179,7 @@
         var email = (document.getElementById("contact-email").value || "").trim();
         var message = (document.getElementById("contact-message").value || "").trim();
         var errEl = document.getElementById("contact-form-error");
+        var submitBtn = document.getElementById("contact-submit");
         if (!message) {
           if (errEl) errEl.textContent = "Please write a message first.";
           return;
@@ -193,10 +194,31 @@
           return;
         }
         if (errEl) errEl.textContent = "";
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.querySelector(".btn__text").textContent = "Sending…"; }
         var subject = "luok / SOUNDQUEST contact" + (name ? " — " + name : "");
-        var body = message + "\n\n— " + (name || "A visitor") + (email ? "\n" + email : "");
-        window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        SQ.toast("Opening your email app…", "success");
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ name: name || "Visitor", email: email || "", message: message, _subject: subject, _template: "table" })
+        }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+          .then(function (r) {
+            if (r.ok) {
+              contactForm.reset();
+              if (errEl) errEl.textContent = "";
+              SQ.toast("Message sent. Thank you!", "success");
+            } else {
+              var msg = (r.data && (r.data.message || r.data.error)) || "Could not send. Try again later.";
+              if (errEl) errEl.textContent = msg;
+              SQ.toast("Send failed.", "error");
+            }
+          })
+          .catch(function () {
+            if (errEl) errEl.textContent = "Could not send. Check connection and try again.";
+            SQ.toast("Send failed.", "error");
+          })
+          .finally(function () {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
+          });
       });
     }
 

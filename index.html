@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#07070f">
   <script>
   (function () {
-    var V = "luok-intro-13";
+    var V = "luok-intro-14";
     try {
       var u = new URL(location.href);
       if (localStorage.getItem("sq_v") !== V || u.searchParams.get("v") !== V) {
@@ -393,8 +393,8 @@
               </label>
               <p class="form-error" id="contact-form-error" role="status" aria-live="polite"></p>
               <div class="form-actions">
-                <button type="submit" class="btn btn--primary">
-                  <span class="btn__text">Open in email app</span>
+                <button type="submit" class="btn btn--primary" id="contact-submit">
+                  <span class="btn__text">Send message</span>
                   <span class="btn__arrow" aria-hidden="true">↗</span>
                 </button>
               </div>
@@ -445,7 +445,7 @@
   <script src="js/background.js"></script>
   <script src="js/ui.js?v=20270102b"></script>
   <script src="js/render.js?v=10"></script>
-  <script src="js/main.js?v=20270102e"></script>
+  <script src="js/main.js?v=20270102f"></script>
   <script src="js/mirror-controls.js?v=4"></script>
   <script src="js/player-tracks.js?v=2"></script>
   <script src="js/bg-player.js?v=12"></script>
