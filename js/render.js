@@ -64,7 +64,7 @@
       setText("home-artist-name", p.name);
       setText("home-tagline", m.tagline);
       setText("home-intro", (p.bio && p.bio[0]) || "");
-      setText("home-eyebrow-text", "");
+      setText("home-eyebrow-text", "UNDERGROUND");
 
       var t0 = c.music[0];
       if (t0) {
