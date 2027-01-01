@@ -16,7 +16,8 @@ window.SITE_CONTENT = {
     brand: "SOUNDQUEST",
     siteTitle: "luok — Music & Code Portfolio",
     tagline: "Beats, games, and late-night builds — sound and code from luok.",
-    themeColor: "#07070f"
+    themeColor: "#07070f",
+    instaReel: "https://www.instagram.com/reel/De7dH1HTm_2/"
   },
 
   profile: {

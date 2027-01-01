@@ -1,0 +1,90 @@
+/* ==========================================================
+   SOUNDQUEST — persistent background music player (MIRROR skin)
+   ========================================================== */
+
+.bgp {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 400;
+  background: rgba(2, 2, 2, 0.94);
+  border-top: 1px solid var(--line, #262626);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: "DM Mono", ui-monospace, monospace;
+}
+.bgp__inner {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.bgp__now { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.bgp__eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; flex: none; }
+.bgp__eq span {
+  width: 2px; height: 100%; background: var(--accent, #d8ff00);
+  transform: scaleY(0.25); transform-origin: bottom;
+  opacity: 0.35; transition: opacity 0.2s ease;
+}
+.bgp.is-playing .bgp__eq span { opacity: 1; animation: eqBounce 0.8s ease-in-out infinite; }
+.bgp.is-playing .bgp__eq span:nth-child(2) { animation-delay: 0.15s; }
+.bgp.is-playing .bgp__eq span:nth-child(3) { animation-delay: 0.3s; }
+.bgp.is-playing .bgp__eq span:nth-child(4) { animation-delay: 0.45s; }
+
+.bgp__idx { color: var(--accent, #d8ff00); font-size: 10px; letter-spacing: 0.12em; flex: none; }
+.bgp__title {
+  font-size: 12px; color: #f4f4f4; font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 36ch;
+}
+.bgp__genre { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #777; white-space: nowrap; }
+.bgp__actions { display: flex; align-items: center; gap: 8px; flex: none; }
+
+.bgp__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 14px; border-radius: 0;
+  border: 1px solid #444; background: transparent; color: #ddd;
+  font: 10px "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.bgp__btn:hover {
+  border-color: var(--accent, #d8ff00);
+  color: var(--accent, #d8ff00);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent, #d8ff00), transparent 65%);
+}
+.bgp__btn--like {
+  border-color: color-mix(in srgb, var(--accent, #d8ff00), transparent 45%);
+  color: var(--accent, #d8ff00);
+}
+.bgp__btn--like:hover {
+  background: var(--accent, #d8ff00);
+  color: #050505;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent, #d8ff00), transparent 45%);
+}
+
+/* Offscreen (but rendered) iframe so the SoundCloud widget can play */
+.bgp__widget {
+  position: fixed; left: -9999px; top: 0;
+  width: 320px; height: 320px;
+  opacity: 0; pointer-events: none;
+  overflow: hidden;
+}
+.bgp__widget iframe { width: 320px; height: 320px; border: 0; }
+
+/* Keep the style panel and toasts above the player bar */
+.mq-ctrl { bottom: 88px !important; }
+.toast-wrap { bottom: 88px !important; }
+
+@media (max-width: 760px) {
+  .bgp__inner { width: calc(100% - 28px); min-height: 62px; gap: 10px; }
+  .bgp__genre { display: none; }
+  .bgp__title { max-width: 16ch; font-size: 11px; }
+  .bgp__btn { padding: 9px 10px; font-size: 9px; }
+  .bgp__btn--like { font-size: 0 !important; padding: 9px 12px !important; }
+  .bgp__btn--like::before { content: "♥ ↗"; font-size: 12px; }
+  .mq-ctrl { bottom: 76px !important; }
+  .toast-wrap { bottom: 76px !important; }
+}

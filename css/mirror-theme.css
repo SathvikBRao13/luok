@@ -388,3 +388,18 @@ body.mq-glitch .screen-title__glyph { animation: mq-jitter 4.2s infinite steps(1
   .mq-ctrl { right: 10px; bottom: 10px; width: 168px; }
   .mq-ctrl__body { padding: 0 10px 10px; }
 }
+
+@media (max-width: 560px) {
+  .site-header__inner { gap: 8px !important; }
+  .brand__name { font-size: 15px !important; letter-spacing: -0.05em !important; }
+  .header-actions { gap: 6px !important; }
+  .sound-toggle { padding: 8px 9px !important; }
+  .menu-toggle { width: 40px !important; height: 40px !important; }
+  .game-menu__hint {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+  }
+  .game-menu__eq { display: none !important; }
+}

@@ -42,17 +42,38 @@ list in `js/content.js`.
 
 ## 🎨 Fonts
 
-The site uses free Google Fonts — **Monoton** (neon-tube hero name),
-**Orbitron** (display headings), **Chakra Petch** (technical labels/numbers),
-and **Inter** (body) — with system-font fallbacks, so it still looks right
-offline. Three optional skin layers load after `styles.css`:
-`sharp-theme.css` (greater.co-style sharp black + grain), `tv-theme.css`
-(B&W CRT scanlines/static), and `neon-theme.css` (the active Super-AMOLED
-neon cyan/magenta look, loaded last). Remove any `<link>` in `index.html`
-to revert that layer.
+The site uses free Google Fonts — **Space Grotesk** (display/body),
+**Syne** (brand/editorial), **DM Mono** (technical labels), and
+**Archivo Black** (stat/art) — with system fallbacks, so it still works
+offline. The active skin is **`css/mirror-theme.css`** (MIRROR neon-VHS:
+near-black, acid-lime accent, hairline rules, scanlines/noise, chromatic
+glitch, marquee ticker). Use the **STYLE MIX** panel (bottom-right) to
+live-switch typography, VHS-glitch vs clean, and acid lime / cyan / magenta /
+red accents; your picks are saved in the browser.
 To use a font file you own (e.g. a licensed Chess Sans), drop it in
-`assets/fonts/`, add an `@font-face` block at the top of `css/sharp-theme.css`,
+`assets/fonts/`, add an `@font-face` block at the top of `css/mirror-theme.css`,
 and change `--font-display` / `--font-mono` in its `:root`.
+
+## 🎵 Background music
+
+A persistent player bar plays the tracks listed in `content.js → music[].link`
+using SoundCloud's official widget (YouTube links work too). Audio starts on
+your first click/keypress anywhere on the site (browser autoplay rule), then
+keeps playing as you move between screens — no API key required.
+
+- **PLAY / PAUSE** — toggle playback
+- **NEXT ▶▶** — skip to the next track
+- **♥ LIKE ON SOUNDCLOUD ↗ / YOUTUBE ↗** — opens the current track's original
+  page so you can like/save it there
+
+To add or change music, edit the `music` list in `js/content.js` with real
+SoundCloud or YouTube URLs.
+
+To play an Instagram reel/video behind the Home page, paste its full
+`https://www.instagram.com/reel/...` or `/p/...` URL into `meta.instaReel` in
+`js/content.js` (or a local `assets/your-video.mp4` path). It renders muted,
+dimmed and grayscale under the hero with a `♥ WATCH ON INSTAGRAM ↗` button.
+Leave `instaReel: ""` to keep the plain black background.
 
 ## 🚀 Deploy free
 
@@ -66,9 +87,11 @@ and change `--font-display` / `--font-mono` in its `:root`.
 ```
 index.html          all screens + modals (static shell)
 css/styles.css      base design system + components + responsive + reduced-motion
-css/sharp-theme.css sharp black editorial skin + film grain
-css/tv-theme.css    black & white CRT-TV layer: grayscale + scanlines/static/flicker
-css/neon-theme.css  Super-AMOLED neon layer: Orbitron/Monoton + cyan/magenta glow (loads last)
+css/mirror-theme.css active neon-VHS skin (loads last; remove <link> to revert)
+js/mirror-controls.js live STYLE MIX panel (font / glitch / accent)
+css/bg-player.css   persistent background music bar
+js/bg-player.js     SoundCloud/YouTube widget playback + NEXT + LIKE↗
+css/ig-background.css + js/ig-background.js  Home Instagram/MP4 background
 js/content.js       ← EDIT THIS: all text, links, lists
 js/storage.js       local life-journal storage + JSON backup
 js/audio.js         optional generative ambient beat (starts only on click)
