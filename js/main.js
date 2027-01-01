@@ -205,7 +205,7 @@
     if (enterBtn) {
       enterBtn.addEventListener("click", function (e) {
         window.__sqEnterWorldNav = true;
-        window.__sqWorldMode = !!(e && e.isTrusted); // only real user click
+        if (e && e.isTrusted) document.body.classList.add("world-mode");
         try {
           if (window.BGPlayer) {
             if (window.BGPlayer.isMuted && window.BGPlayer.isMuted()) window.BGPlayer.unmute();
@@ -228,7 +228,6 @@
 
     /* ---------- After Enter the world: scroll boundary moves to next/prev page (ordered, both ways) ---------- */
     (function () {
-      window.__sqWorldMode = false;
       var ROUTES = ["home", "music", "work", "life", "about"];
       var lock = false, acc = 0, timer = null;
       function idx() { var i = ROUTES.indexOf((SQ.Router && SQ.Router.current) || "home"); return i < 0 ? 0 : i; }
@@ -258,7 +257,7 @@
         setTimeout(function () { lock = false; }, 1000);
       }
       window.addEventListener("wheel", function (e) {
-        if (!window.__sqWorldMode) return; // only after Enter the world
+        if (!document.body.classList.contains("world-mode")) return; // only after Enter the world
         if (lock || document.body.classList.contains("modal-open")) return;
         var dy = e.deltaY;
         if (Math.abs(dy) < 2) return;
