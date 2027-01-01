@@ -287,7 +287,18 @@
           <p class="screen-lead">A journal of studio moments, small wins, and ideas worth keeping. The real story behind the sound.</p>
         </div>
 
-        <div class="timeline reveal-item" style="--i:2" id="life-timeline" aria-label="Life timeline">
+        <div class="chess-live reveal-item" style="--i:2" id="chess-live">
+          <div class="chess-live__head">
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Live</p>
+            <h3 class="chess-live__title">Chess</h3>
+            <p class="chess-live__sub" id="chess-live-sub">What I'm playing right now</p>
+          </div>
+          <div class="chess-live__grid" id="chess-live-grid" aria-live="polite">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
+        <div class="timeline reveal-item" style="--i:3" id="life-timeline" aria-label="Life timeline">
           <!-- rendered by JS -->
         </div>
       </div>
@@ -426,5 +437,6 @@
   <script src="js/player-tracks.js?v=2"></script>
   <script src="js/bg-player.js?v=11"></script>
   <script src="js/ig-background.js?v=3"></script>
+  <script src="js/chess-live.js?v=1"></script>
 </body>
 </html>
