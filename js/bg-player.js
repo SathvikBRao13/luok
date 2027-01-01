@@ -22,41 +22,29 @@
     var loadSeq = 0;
     var widgetType = "";
     var iframe = null;
+    var muted = false;
 
-    /* ---------- Build bar ---------- */
-    var bar = document.createElement("div");
-    bar.className = "bgp";
-    bar.id = "bgp";
-    bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Background music player");
-    bar.innerHTML =
-      '<div class="bgp__inner">' +
-        '<div class="bgp__now">' +
-          '<img class="bgp__art" id="bgp-art" alt="" hidden>' +
-          '<span class="bgp__eq eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>' +
-          '<span class="bgp__idx" id="bgp-idx"></span>' +
-          '<span class="bgp__title" id="bgp-title"></span>' +
-          '<span class="bgp__genre" id="bgp-genre"></span>' +
-        "</div>" +
-        '<div class="bgp__actions">' +
-          '<button type="button" class="bgp__btn" id="bgp-play" aria-label="Play or pause">▶ PLAY</button>' +
-          '<button type="button" class="bgp__btn" id="bgp-next" aria-label="Skip to next track">NEXT ▶▶</button>' +
-          '<a class="bgp__btn bgp__btn--like" id="bgp-open" target="_blank" rel="noopener noreferrer">♥ OPEN ↗</a>' +
-        "</div>" +
-      "</div>" +
-      '<div class="bgp__widget" id="bgp-widget" aria-hidden="true"></div>';
-    document.body.appendChild(bar);
-
-    var host = document.getElementById("bgp-widget");
-    var playBtn = document.getElementById("bgp-play");
-    var nextBtn = document.getElementById("bgp-next");
+        /* ---------- Bind to integrated header controls (or fall back) ---------- */
+    var playBtn = document.getElementById("bgp-play") || document.getElementById("hp-play");
+    var nextBtn = document.getElementById("bgp-next") || document.getElementById("hp-next");
     var openLink = document.getElementById("bgp-open");
     var idxEl = document.getElementById("bgp-idx");
     var titleEl = document.getElementById("bgp-title");
     var genreEl = document.getElementById("bgp-genre");
-    var artEl = document.getElementById("bgp-art");
+    var artEl = document.getElementById("bgp-art") || document.getElementById("hp-art");
+    var bar = document.getElementById("hp") || document.getElementById("bgp");
 
-    /* ---------- Resolve a playable embeddable URL ---------- */
+    // hidden widget host for SoundCloud/YouTube iframe
+    var host = document.getElementById("bgp-widget");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "bgp__widget";
+      host.id = "bgp-widget";
+      host.setAttribute("aria-hidden", "true");
+      document.body.appendChild(host);
+    }
+
+/* ---------- Resolve a playable embeddable URL ---------- */
     function youtubeId(url) {
       var m = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(url);
       return m ? m[1] : "";
@@ -99,28 +87,45 @@
       } catch (e) {}
     }
 
+    function sendVolume(vol) {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        if (widgetType === "soundcloud") {
+          iframe.contentWindow.postMessage(JSON.stringify({ method: "setVolume", value: vol }), "*");
+        } else if (widgetType === "youtube") {
+          var fn = vol === 0 ? "mute" : "unMute";
+          iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: "" }), "https://www.youtube.com");
+          if (vol > 0) iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [vol] }), "https://www.youtube.com");
+        }
+      } catch (e) {}
+    }
+
+    function setMuted(v) {
+      muted = !!v;
+      sendVolume(muted ? 0 : 100);
+      try { window.dispatchEvent(new CustomEvent("bgp-mute", { detail: { muted: muted } })); } catch (e) {}
+      return muted;
+    }
+
     function updateUI() {
       var t = tracks[current];
-      idxEl.textContent = String(current + 1).padStart(2, "0") + "/" + String(tracks.length).padStart(2, "0");
-      titleEl.textContent = t.title;
-      genreEl.textContent = (t.genre && t.genre !== "—" ? t.genre : "Track") + (t.artist ? " · " + t.artist : "");
-      if (t.art) {
-        artEl.src = t.art;
-        artEl.hidden = false;
-      } else {
-        artEl.removeAttribute("src");
-        artEl.hidden = true;
+      if (idxEl) idxEl.textContent = String(current + 1).padStart(2, "0") + "/" + String(tracks.length).padStart(2, "0");
+      if (titleEl) titleEl.textContent = t.title;
+      if (genreEl) genreEl.textContent = (t.genre && t.genre !== "-" ? t.genre : "Track") + (t.artist ? " · " + t.artist : "");
+      if (artEl) {
+        if (t.art) { artEl.src = t.art; artEl.hidden = false; }
+        else { artEl.removeAttribute("src"); artEl.hidden = true; }
       }
-      playBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY";
-      bar.classList.toggle("is-playing", playing);
-
-      var url = t.link || "";
-      var label = "♥ OPEN ↗";
-      if (/soundcloud\.com/i.test(url)) label = "♥ LIKE ON SOUNDCLOUD ↗";
-      else if (/youtube\.com|youtu\.be/i.test(url)) label = "♥ LIKE ON YOUTUBE ↗";
-      else label = "♥ OPEN TRACK ↗";
-      openLink.textContent = label;
-      openLink.href = url;
+      if (playBtn) {
+        playBtn.classList.toggle("is-playing", playing);
+        playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+        playBtn.setAttribute("title", playing ? "Pause" : "Play");
+        // if it's the old text button, keep text fallback
+        if (playBtn.querySelector('.hp__icon--play')) { /* icon mode */ }
+        else { playBtn.textContent = playing ? "PAUSE" : "PLAY"; }
+      }
+      if (bar) bar.classList.toggle("is-playing", playing);
+      if (openLink) { openLink.href = t.link || ""; }
       try { window.dispatchEvent(new CustomEvent("bgp-state", { detail: { playing: playing } })); } catch (e) {}
     }
 
@@ -189,8 +194,9 @@
         if (d.method === "ready" && pendingPlay) {
           pendingPlay = false;
           sendCommand("play");
+          if (muted) sendVolume(0);
         } else if (d.method === "play") {
-          playing = true; updateUI();
+          playing = true; if (muted) sendVolume(0); updateUI();
         } else if (d.method === "pause") {
           playing = false; updateUI();
         }
@@ -198,17 +204,17 @@
     });
 
     /* ---------- Controls ---------- */
-    playBtn.addEventListener("click", function () {
+    if (playBtn) playBtn.addEventListener("click", function () {
       if (playing) pause(); else play();
     });
 
-    nextBtn.addEventListener("click", function () {
+    if (nextBtn) nextBtn.addEventListener("click", function () {
       started = true;
       loadTrack(current + 1, true);
       toast("Next: " + tracks[current].title, "info");
     });
 
-    openLink.addEventListener("click", function () { started = true; });
+    if (openLink) openLink.addEventListener("click", function () { started = true; });
 
     /* Start on first user gesture anywhere on the page (browser autoplay rule). */
     function firstGesture() {
@@ -227,7 +233,11 @@
       pause: pause,
       toggle: function () { if (playing) pause(); else play(); return playing; },
       isPlaying: function () { return playing; },
-      next: function () { started = true; loadTrack(current + 1, true); toast("Next: " + tracks[current].title, "info"); }
+      next: function () { started = true; loadTrack(current + 1, true); toast("Next: " + tracks[current].title, "info"); },
+      mute: function () { return setMuted(true); },
+      unmute: function () { return setMuted(false); },
+      toggleMute: function () { return setMuted(!muted); },
+      isMuted: function () { return muted; }
     };
 
     /* Load (but do not autoplay) the first track. */

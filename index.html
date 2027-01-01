@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mirror-theme.css?v=7">
-  <link rel="stylesheet" href="css/bg-player.css?v=9">
+  <link rel="stylesheet" href="css/bg-player.css?v=10">
   <link rel="stylesheet" href="css/ig-background.css?v=3">
 </head>
 <body>
@@ -55,12 +55,20 @@
       </nav>
 
       <div class="header-actions">
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" title="Toggle ambient sound">
-          <span class="eq-icon" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span class="sound-toggle__label" id="sound-toggle-label">Sound off</span>
-        </button>
+        <div class="hp" id="hp" aria-label="Music player">
+          <img class="hp__art" id="bgp-art" alt="" hidden>
+          <button type="button" class="hp__btn" id="bgp-play" aria-label="Play or pause" title="Play / Pause">
+            <svg class="hp__icon hp__icon--play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+            <svg class="hp__icon hp__icon--pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7V5zm7 0h3v14h-3V5z"/></svg>
+          </button>
+          <button type="button" class="hp__btn" id="bgp-next" aria-label="Next track" title="Next">
+            <svg class="hp__icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 6l8 6-8 6V6zm9 0h2v12h-2V6z"/></svg>
+          </button>
+          <button class="hp__btn sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound on/off" title="Sound on/off">
+            <svg class="hp__icon hp__icon--sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4z"/><path d="M16 9l4 4m0-4l-4 4"/></svg>
+            <svg class="hp__icon hp__icon--sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h3l4 4V5L7 9H4z"/><path d="M16 9a4 4 0 010 6"/><path d="M19 6a8 8 0 010 12"/></svg>
+          </button>
+        </div>
 
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <span class="menu-toggle__line"></span>
@@ -493,10 +501,10 @@
   <script src="js/background.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/render.js?v=6"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
   <script src="js/mirror-controls.js?v=4"></script>
   <script src="js/player-tracks.js?v=2"></script>
-  <script src="js/bg-player.js?v=5"></script>
+  <script src="js/bg-player.js?v=6"></script>
   <script src="js/ig-background.js?v=3"></script>
 </body>
 </html>

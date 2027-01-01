@@ -390,10 +390,6 @@ body.home-immersive .screen--home { cursor: none; }
 body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; transition: background 0.6s ease; }
 .ig-bg::after { transition: background 0.6s ease; }
 
-/* Player fixed at top; header flows below it (no overlap) */
-.site-header { position: relative !important; top: auto !important; margin-top: 70px !important; }
+/* Player integrated into header */
+.site-header { position: relative !important; top: auto !important; margin-top: 0 !important; }
 .main { padding-top: 0 !important; }
-@media (max-width: 760px) {
-  .site-header { margin-top: 62px !important; }
-  .main { padding-top: 0 !important; }
-}

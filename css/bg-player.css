@@ -93,3 +93,38 @@
   .bgp__btn--like::before { content: "♥ ↗"; font-size: 12px; }
 
 }
+
+/* ---------- Integrated header player (icon-only) ---------- */
+.hp { display: inline-flex; align-items: center; gap: 8px; }
+.hp__art {
+  width: 34px; height: 34px; object-fit: cover; display: block;
+  border: 1px solid #333; flex: none;
+  filter: contrast(1.06) saturate(0.88);
+}
+.hp__art[hidden] { display: none !important; }
+.hp__btn {
+  width: 34px; height: 34px; padding: 0; border-radius: 0;
+  border: 1px solid #444; background: transparent; color: #ddd;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: none;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.hp__btn:hover { border-color: var(--accent, #ff3131); color: var(--accent, #ff3131); }
+.hp__icon { display: block; pointer-events: none; }
+
+/* play/pause icon swap */
+#bgp-play .hp__icon--pause { display: none; }
+#bgp-play.is-playing .hp__icon--play { display: none; }
+#bgp-play.is-playing .hp__icon--pause { display: block; }
+
+/* sound on/off icon swap */
+.sound-toggle .hp__icon--sound-on { display: none; }
+.sound-toggle.is-on .hp__icon--sound-off { display: none; }
+.sound-toggle.is-on .hp__icon--sound-on { display: block; }
+.sound-toggle { font-size: 0; }
+
+@media (max-width: 760px) {
+  .hp { gap: 6px; }
+  .hp__art { width: 30px; height: 30px; }
+  .hp__btn { width: 32px; height: 32px; }
+}

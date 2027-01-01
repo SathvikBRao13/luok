@@ -32,28 +32,31 @@
     /* ---------- Ambient background ---------- */
     try { window.initBackground(); } catch (e) { /* background is decorative */ }
 
-    /* ---------- Sound toggle (controls music player) ---------- */
+    /* ---------- Sound toggle (mute/unmute) ---------- */
     var soundBtn = document.getElementById("sound-toggle");
     var soundLabel = document.getElementById("sound-toggle-label");
-    function syncSoundBtn(on) {
+    function syncSoundBtn(soundOn) {
       if (!soundBtn) return;
-      soundBtn.classList.toggle("is-on", !!on);
-      soundBtn.setAttribute("aria-pressed", String(!!on));
-      soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-      if (soundLabel) soundLabel.textContent = on ? "Sound on" : "Sound off";
+      soundBtn.classList.toggle("is-on", !!soundOn);
+      soundBtn.setAttribute("aria-pressed", String(!!soundOn));
+      soundBtn.setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+      soundBtn.setAttribute("title", soundOn ? "Sound on" : "Sound off");
+      if (soundLabel) soundLabel.textContent = soundOn ? "Sound on" : "Sound off";
     }
     if (soundBtn) {
+      // default: unmuted
+      syncSoundBtn(true);
       soundBtn.addEventListener("click", function () {
-        if (window.BGPlayer && typeof window.BGPlayer.toggle === "function") {
-          window.BGPlayer.toggle();
-          syncSoundBtn(window.BGPlayer.isPlaying());
+        if (window.BGPlayer && typeof window.BGPlayer.toggleMute === "function") {
+          var muted = window.BGPlayer.toggleMute();
+          syncSoundBtn(!muted);
         } else if (window.AmbientAudio) {
           var on = window.AmbientAudio.toggle();
           syncSoundBtn(on);
         }
       });
-      window.addEventListener("bgp-state", function (e) {
-        syncSoundBtn(e && e.detail && e.detail.playing);
+      window.addEventListener("bgp-mute", function (e) {
+        syncSoundBtn(!(e && e.detail && e.detail.muted));
       });
     }
 
