@@ -185,6 +185,8 @@
       var id = gameId(game.url);
       var white = nameFrom(game.white);
       var black = nameFrom(game.black);
+      var whiteRating = (game.white && game.white.rating) ? String(game.white.rating) : "";
+      var blackRating = (game.black && game.black.rating) ? String(game.black.rating) : "";
       var meWhite = white.toLowerCase() === user.toLowerCase();
       var opp = meWhite ? black : white;
       var flip = !meWhite; // show my side at bottom
@@ -196,6 +198,8 @@
       var blackCap = caps.blackCaptured; // captured by black (white pieces)
       var topName = flip ? white : black;
       var botName = flip ? black : white;
+      var topRating = flip ? whiteRating : blackRating;
+      var botRating = flip ? blackRating : whiteRating;
       var topCaps = flip ? renderCaptured(whiteCap, "b") : renderCaptured(blackCap, "w");
       var botCaps = flip ? renderCaptured(blackCap, "w") : renderCaptured(whiteCap, "b");
       var topMat = 0, botMat = 0;
@@ -229,13 +233,13 @@
           '<div class="cv__eval" aria-label="Evaluation"><div class="cv__eval-black" style="height:' + (100-evalPct) + '%"></div><span class="cv__eval-label">' + esc(evalLabel) + '</span></div>' +
           '<div class="cv__main">' +
             '<div class="cv__player">' +
-              '<span class="cv__player-name">' + esc(topName) + '</span>' +
+              '<span class="cv__player-name">' + esc(topName) + (topRating ? ' <span class="cv__rating">' + esc(topRating) + '</span>' : '') + '</span>' +
               '<span class="cv__caps">' + topCaps + (topMat>0?'<span class="cv__mat">+'+topMat+'</span>':'') + '</span>' +
               '<span class="cv__clock">' + esc(flip ? (game._whiteTime||"") : (game._blackTime||"")) + '</span>' +
             '</div>' +
             '<div class="cv__board-wrap">' + boardHTML(fen, flip) + '</div>' +
             '<div class="cv__player">' +
-              '<span class="cv__player-name">' + esc(botName) + ( (meWhite && !flip) || (!meWhite && flip) ? ' <span class="cv__you">(you)</span>' : '') + '</span>' +
+              '<span class="cv__player-name">' + esc(botName) + (botRating ? ' <span class="cv__rating">' + esc(botRating) + '</span>' : '') + ( (meWhite && !flip) || (!meWhite && flip) ? ' <span class="cv__you">(you)</span>' : '') + '</span>' +
               '<span class="cv__caps">' + botCaps + (botMat>0?'<span class="cv__mat">+'+botMat+'</span>':'') + '</span>' +
               '<span class="cv__clock">' + esc(flip ? (game._blackTime||"") : (game._whiteTime||"")) + '</span>' +
             '</div>' +
