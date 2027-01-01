@@ -101,24 +101,28 @@
     var prev = SQ.Router.current;
     var prevIndex = ROUTES.indexOf(prev);
     var nextIndex = ROUTES.indexOf(route);
-    var direction = nextIndex >= prevIndex ? "forward" : "backward";
+    var diff = nextIndex - prevIndex;
 
     SQ.Router.current = route;
+
+    if (!initial && window.__sqEnterWorldNav === true) {
+      window.__sqWorldMode = true;
+    }
+    window.__sqEnterWorldNav = false;
+
+    var useSlide = !initial && window.__sqWorldMode === true && Math.abs(diff) === 1;
 
     SQ.$$(".screen").forEach(function (section) {
       var isTarget = section.getAttribute("data-screen") === route;
       section.classList.toggle("is-active", isTarget);
       section.classList.remove("enter-forward", "enter-backward", "enter-initial");
       if (isTarget) {
-        if (window.__sqPreviewNav) {
-          // preview already animated into place
-        } else if (window.__sqEnterWorldNav) {
-          section.classList.add("enter-forward");
-          window.__sqEnterWorldNav = false;
+        if (useSlide) {
+          section.classList.add(diff > 0 ? "enter-forward" : "enter-backward");
         } else if (initial) {
           section.classList.add("enter-initial");
         }
-        // nav clicks / normal route changes: no slide transition
+        // non-adjacent nav clicks: instant
       }
     });
 
