@@ -170,7 +170,7 @@
       }
     });
 
-    /* ---------- Contact form (send from site via hidden iframe POST) ---------- */
+    /* ---------- Contact form (send from site via Web3Forms) ---------- */
     var contactForm = document.getElementById("contact-form");
     if (contactForm) {
       contactForm.addEventListener("submit", function (e) {
@@ -188,67 +188,38 @@
           if (errEl) errEl.textContent = "That email address looks incomplete.";
           return;
         }
-        var to = (C.profile && C.profile.email) || "";
-        if (!to) {
-          if (errEl) errEl.textContent = "Contact email isn't set yet — add it in js/content.js (profile.email).";
-          return;
-        }
         if (errEl) errEl.textContent = "";
         if (submitBtn) { submitBtn.disabled = true; submitBtn.querySelector(".btn__text").textContent = "Sending…"; }
 
         var subject = "luok / SOUNDQUEST contact" + (name ? " — " + name : "");
-        var iframeName = "sq-contact-" + Date.now();
-        var iframe = document.createElement("iframe");
-        iframe.name = iframeName;
-        iframe.style.display = "none";
-        document.body.appendChild(iframe);
-
-        var form = document.createElement("form");
-        form.action = "https://formsubmit.co/" + encodeURIComponent(to);
-        form.method = "POST";
-        form.target = iframeName;
-        form.style.display = "none";
-
-        var fields = {
-          name: name || "Visitor",
-          email: email || "",
-          message: message,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false"
-        };
-        Object.keys(fields).forEach(function (k) {
-          var inp = document.createElement("input");
-          inp.type = "hidden";
-          inp.name = k;
-          inp.value = fields[k];
-          form.appendChild(inp);
-        });
-        document.body.appendChild(form);
-
-        var done = false;
-        function finish(ok) {
-          if (done) return;
-          done = true;
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
-          if (ok) {
-            contactForm.reset();
-            if (errEl) errEl.textContent = "";
-            SQ.toast("Message sent. Thank you!", "success");
-          } else {
-            if (errEl) errEl.textContent = "Could not send. Try again later.";
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: "5f485ea8-1c9b-44ca-a902-ebcb51523e0f",
+            name: name || "Visitor",
+            email: email || (C.profile && C.profile.email) || "",
+            message: message,
+            subject: subject
+          })
+        }).then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.success) {
+              contactForm.reset();
+              if (errEl) errEl.textContent = "";
+              SQ.toast("Message sent. Thank you!", "success");
+            } else {
+              if (errEl) errEl.textContent = (data && data.message) || "Could not send. Try again later.";
+              SQ.toast("Send failed.", "error");
+            }
+          })
+          .catch(function () {
+            if (errEl) errEl.textContent = "Could not send. Check connection and try again.";
             SQ.toast("Send failed.", "error");
-          }
-          setTimeout(function () { try { form.remove(); iframe.remove(); } catch (e) {} }, 1000);
-        }
-
-        iframe.addEventListener("load", function () { finish(true); });
-        setTimeout(function () { finish(true); }, 8000); // fallback: assume sent if no error
-        try {
-          form.submit();
-        } catch (err) {
-          finish(false);
-        }
+          })
+          .finally(function () {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".btn__text").textContent = "Send message"; }
+          });
       });
     }
 
