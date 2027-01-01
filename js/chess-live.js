@@ -23,7 +23,7 @@
       lastKey = key;
       if (!games.length) {
         grid.innerHTML = '<div class="chess-empty">No live games right now. <a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '" target="_blank" rel="noopener noreferrer">Open profile ↗</a></div>';
-        sub.textContent = "No games in progress · checks every 30s";
+        sub.textContent = "No games in progress · checks every 5s";
         return;
       }
       sub.textContent = games.length + " game" + (games.length===1?"":"s") + " in progress · updates live";
@@ -69,6 +69,6 @@
     }
 
     fetchGames();
-    setInterval(fetchGames, 30000);
+    setInterval(fetchGames, 5000);
   });
 })();
