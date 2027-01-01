@@ -212,7 +212,7 @@ window.SITE_CONTENT = {
       tags: ["Python", "Streamlit", "Sentiment", "ML"],
       summary: "Stock price prediction from news sentiment in a six-stage modular pipeline.",
       details: "Market and news collection, text preprocessing, sentiment scoring, hybrid features, comparative modelling and evaluation charts in one Streamlit app.",
-      image: "assets/projects/stockvision-ai.png",
+      image: "assets/projects/stockvision-ai-dashboard.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/stockvision-ai" }]
     },
     {
