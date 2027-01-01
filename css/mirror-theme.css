@@ -390,9 +390,31 @@ body.home-immersive .screen--home { cursor: none; }
 body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; transition: background 0.6s ease; }
 .ig-bg::after { transition: background 0.6s ease; }
 
-/* Player integrated into header */
-.site-header { position: relative !important; top: auto !important; margin-top: 0 !important; }
+/* Top bar: hidden until hover. At top=in-flow/transparent. Scrolled=fixed+black on hover */
+.site-header {
+  position: relative !important;
+  top: auto !important; left: 0; right: 0;
+  margin-top: 0 !important;
+  z-index: 700 !important;
+}
 .main { padding-top: 0 !important; }
+
+body.is-scrolled .site-header {
+  position: fixed !important;
+  top: 0 !important;
+}
+body.is-scrolled { padding-top: var(--header-h, 82px); }
+
+body.is-scrolled .site-header:hover,
+body.is-scrolled .site-header:focus-within {
+  background: #000000 !important;
+  border-bottom: 1px solid #262626 !important;
+}
+body:not(.is-scrolled) .site-header:hover,
+body:not(.is-scrolled) .site-header:focus-within {
+  background: transparent !important;
+  border-bottom: none !important;
+}
 /* ---------- Auto-hide top bar (show on hover) ---------- */
 @media (hover: hover) {
   .site-header {

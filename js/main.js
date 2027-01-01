@@ -208,7 +208,17 @@
     if (backdrop) backdrop.addEventListener("click", function () { window.SQ.closeModal(modalId); });
   }
 })();
-  /* ---------- Home immersive idle (5s still mouse = hide UI) ---------- */
+      /* ---------- Top bar scroll state (black bg only when scrolled) ---------- */
+  (function () {
+    function sync() {
+      var scrolled = (window.scrollY || document.documentElement.scrollTop || 0) > 10;
+      document.body.classList.toggle("is-scrolled", scrolled);
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  })();
+
+/* ---------- Home immersive idle (5s still mouse = hide UI) ---------- */
   (function () {
     var idleTimer = null;
     var IDLE_MS = 5000;
