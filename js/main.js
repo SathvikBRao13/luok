@@ -220,56 +220,15 @@
         } catch (e) { /* ignore */ }
       });
     }
-    // Ensure only Enter the world gets slide transition; nav clicks do not.
+    // Top-bar/nav clicks: leave "enter the world" mode and use instant navigation (no slide).
     SQ.$$("[data-route]").forEach(function (a) {
       if (a.id === "home-enter-btn") return;
-      a.addEventListener("click", function () { window.__sqEnterWorldNav = false; });
+      a.addEventListener("click", function () {
+        window.__sqEnterWorldNav = false;
+        window.__sqScrollNav = false;
+        document.body.classList.remove("world-mode");
+      });
     });
-
-    /* ---------- After Enter the world: scroll boundary moves to next/prev page (ordered, both ways) ---------- */
-    (function () {
-      var ROUTES = ["home", "music", "work", "life", "about"];
-      var lock = false, acc = 0, timer = null;
-      function idx() { var i = ROUTES.indexOf((SQ.Router && SQ.Router.current) || "home"); return i < 0 ? 0 : i; }
-      function atBottom() { var el = document.scrollingElement || document.documentElement; return (el.scrollTop + window.innerHeight) >= (el.scrollHeight - 10); }
-      function atTop() { var el = document.scrollingElement || document.documentElement; return el.scrollTop <= 10; }
-      function canScrollInside(target, dy) {
-        var el = target;
-        while (el && el !== document.body && el !== document.documentElement) {
-          if (el.scrollHeight > el.clientHeight + 2) {
-            var style = window.getComputedStyle(el), oy = style.overflowY;
-            if (oy === "auto" || oy === "scroll" || oy === "overlay") {
-              var st = el.scrollTop, max = el.scrollHeight - el.clientHeight;
-              if (dy > 0 && st < max - 2) return true;
-              if (dy < 0 && st > 2) return true;
-            }
-          }
-          el = el.parentElement;
-        }
-        return false;
-      }
-      function go(dir) {
-        var i = idx(), next = i + dir;
-        if (next < 0 || next >= ROUTES.length) return;
-        lock = true; acc = 0;
-        window.__sqScrollNav = true;
-        SQ.Router.go(ROUTES[next]);
-        setTimeout(function () { lock = false; }, 1000);
-      }
-      window.addEventListener("wheel", function (e) {
-        if (!document.body.classList.contains("world-mode")) return; // only after Enter the world
-        if (lock || document.body.classList.contains("modal-open")) return;
-        var dy = e.deltaY;
-        if (Math.abs(dy) < 2) return;
-        if (canScrollInside(e.target, dy)) { acc = 0; return; }
-        if ((acc > 0 && dy < 0) || (acc < 0 && dy > 0)) acc = 0;
-        acc += dy;
-        clearTimeout(timer);
-        timer = setTimeout(function () { acc = 0; }, 180);
-        if (acc > 90 && atBottom()) { e.preventDefault(); go(1); }
-        else if (acc < -90 && atTop()) { e.preventDefault(); go(-1); }
-      }, { passive: false });
-    })();
   });
 
   function wireModalClose(modalId, closeId, backdropId) {
