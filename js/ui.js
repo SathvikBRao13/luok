@@ -105,9 +105,10 @@
 
     SQ.Router.current = route;
 
-    // Slide only for Enter-the-world navigation.
-    var wantSlide = window.__sqEnterWorldNav === true;
+    // Slide only for Enter-the-world navigation or scroll-wheel world navigation.
+    var wantSlide = window.__sqEnterWorldNav === true || window.__sqScrollNav === true;
     window.__sqEnterWorldNav = false;
+    window.__sqScrollNav = false;
     var useSlide = !initial && diff !== 0 && wantSlide;
 
     SQ.$$(".screen").forEach(function (section) {
@@ -116,7 +117,6 @@
       section.classList.remove("enter-forward", "enter-backward", "enter-initial");
       if (isTarget) {
         if (useSlide) {
-          section.classList.remove("enter-forward", "enter-backward", "enter-initial");
           void section.offsetWidth;
           section.classList.add(diff > 0 ? "enter-forward" : "enter-backward");
         } else if (initial) {

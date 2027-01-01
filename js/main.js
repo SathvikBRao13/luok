@@ -204,6 +204,7 @@
     var enterBtn = document.getElementById("home-enter-btn");
     if (enterBtn) {
       enterBtn.addEventListener("click", function (e) {
+        resetWheelNav();
         window.__sqEnterWorldNav = true;
         if (e && e.isTrusted) document.body.classList.add("world-mode");
         try {
@@ -220,12 +221,81 @@
         } catch (e) { /* ignore */ }
       });
     }
+
+    /* ---------- World-mode wheel navigation (scroll boundaries) ---------- */
+    var WHEEL_ROUTES = ["home", "music", "work", "life", "about"];
+    var wheelAcc = 0;
+    var wheelLock = false;
+    var wheelTimer = null;
+    function resetWheelNav() {
+      wheelAcc = 0;
+      wheelLock = false;
+      if (wheelTimer) { clearTimeout(wheelTimer); wheelTimer = null; }
+    }
+    function canScrollInside(target, dy) {
+      var el = target;
+      while (el && el !== document.documentElement) {
+        if (el === document.body) break;
+        var st = window.getComputedStyle(el);
+        var oy = st.overflowY;
+        var scrollable = (oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 1;
+        if (scrollable) {
+          if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+          if (dy < 0 && el.scrollTop > 1) return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+    function atBottom() {
+      return (window.scrollY || window.pageYOffset || 0) + window.innerHeight >= (document.documentElement.scrollHeight || document.body.scrollHeight) - 2;
+    }
+    function atTop() {
+      return (window.scrollY || window.pageYOffset || 0) <= 2;
+    }
+    function goWorldNav(dir) {
+      var cur = (window.SQ && window.SQ.Router && window.SQ.Router.current) || "home";
+      var idx = WHEEL_ROUTES.indexOf(cur);
+      if (idx < 0) idx = 0;
+      var next = idx + dir;
+      if (next < 0 || next >= WHEEL_ROUTES.length) { wheelAcc = 0; return; } // no wrap
+      var goingHome = (dir < 0 && WHEEL_ROUTES[next] === "home");
+      wheelLock = true;
+      wheelAcc = 0;
+      window.__sqScrollNav = true;
+      if (goingHome) {
+        // CRITICAL: remove world-mode when transitioning UP to home so scroll-nav stops at home.
+        document.body.classList.remove("world-mode");
+      }
+      window.SQ.Router.go(WHEEL_ROUTES[next]);
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(function () { wheelLock = false; wheelTimer = null; }, 1200);
+    }
+    window.addEventListener("wheel", function (e) {
+      if (!document.body.classList.contains("world-mode")) { wheelAcc = 0; return; }
+      if (wheelLock || document.body.classList.contains("modal-open")) { wheelAcc = 0; return; }
+      var dy = e.deltaY;
+      if (!dy) return;
+      if (canScrollInside(e.target, dy)) { wheelAcc = 0; return; }
+      if (dy > 0 && !atBottom()) { wheelAcc = 0; return; }
+      if (dy < 0 && !atTop()) { wheelAcc = 0; return; }
+      e.preventDefault();
+      wheelAcc += dy;
+      if (wheelAcc >= 90) {
+        goWorldNav(1);
+      } else if (wheelAcc <= -90) {
+        goWorldNav(-1);
+      }
+    }, { passive: false });
+
     // Top-bar/nav clicks: leave "enter the world" mode and use instant navigation (no slide).
     SQ.$$("[data-route]").forEach(function (a) {
       if (a.id === "home-enter-btn") return;
       a.addEventListener("click", function () {
         window.__sqEnterWorldNav = false;
+        window.__sqScrollNav = false;
         document.body.classList.remove("world-mode");
+        resetWheelNav();
       });
     });
   });
