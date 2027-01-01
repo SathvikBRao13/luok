@@ -17,16 +17,29 @@
     function gameId(url){ var m = String(url||"").match(/\/(\d+)(?:\?|$)/); return m ? m[1] : ""; }
     function nameFrom(ref){ return String(ref||"").split("/").pop() || "player"; }
 
-    function render(games){
-      var key = JSON.stringify(games.map(function(g){ return g.url + "|" + g.last_activity; }));
+    function render(games, online){
+      var key = JSON.stringify({ g: games.map(function(g){ return g.url + "|" + g.last_activity; }), o: !!online });
       if (key === lastKey) return;
       lastKey = key;
+
+      var status = online ? "Online now on Chess.com" : "Not playing right now";
+      if (games.length) {
+        sub.textContent = games.length + " game" + (games.length===1?"":"s") + " in progress · updates every 5s";
+      } else {
+        sub.textContent = status + " · checks every 5s";
+      }
+
       if (!games.length) {
-        grid.innerHTML = '<div class="chess-empty">No live games right now. <a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '" target="_blank" rel="noopener noreferrer">Open profile ↗</a></div>';
-        sub.textContent = "No games in progress · checks every 5s";
+        grid.innerHTML =
+          '<div class="chess-empty">' +
+            '<p style="margin:0 0 10px 0;">' + (online ? 'Online now. No public daily game board available at the moment.' : 'No live game detected right now.') + '</p>' +
+            '<a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '" target="_blank" rel="noopener noreferrer">Open Chess.com profile ↗</a>' +
+            ' <span style="color:#555"> · </span> ' +
+            '<a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '/games" target="_blank" rel="noopener noreferrer">Watch games ↗</a>' +
+          '</div>';
         return;
       }
-      sub.textContent = games.length + " game" + (games.length===1?"":"s") + " in progress · updates live";
+
       grid.innerHTML = games.map(function(g){
         var id = gameId(g.url);
         var white = nameFrom(g.white);
@@ -54,18 +67,31 @@
     }
 
     function fetchGames(){
-      fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games", { cache: "no-store" })
+      var gamesP = fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user) + "/games", { cache: "no-store" })
         .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-        .then(function(d){
-          var games = (d && d.games) ? d.games : [];
-          render(games);
+        .then(function(d){ return (d && d.games) ? d.games : []; })
+        .catch(function(){ return null; });
+
+      var profileP = fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user), { cache: "no-store" })
+        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(p){
+          var last = Number(p && p.last_online || 0) * 1000;
+          return last && (Date.now() - last) < 5 * 60 * 1000;
         })
-        .catch(function(){
+        .catch(function(){ return false; });
+
+      Promise.all([gamesP, profileP]).then(function(res){
+        var games = res[0];
+        var online = !!res[1];
+        if (games === null) {
           if (!lastKey) {
-            grid.innerHTML = '<div class="chess-empty">Could not load live games right now. <a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '/games" target="_blank" rel="noopener noreferrer">Open Chess.com ↗</a></div>';
+            grid.innerHTML = '<div class="chess-empty">Could not load live games right now. <a class="chess-card__link" href="https://www.chess.com/member/' + esc(user) + '" target="_blank" rel="noopener noreferrer">Open Chess.com ↗</a></div>';
             sub.textContent = "Live status unavailable";
           }
-        });
+          return;
+        }
+        render(games, online);
+      });
     }
 
     fetchGames();
