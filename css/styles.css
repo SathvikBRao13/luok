@@ -133,7 +133,7 @@ code {
 
 /* Focus visible (keyboard) */
 :focus { outline: none; }
-:focus-visible {
+:focus-visible:not(body):not(html):not(main):not(.screen):not(.screen--home) {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
