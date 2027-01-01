@@ -228,7 +228,7 @@
 
     /* ---------- After Enter the world: scroll boundary moves to next/prev page (ordered, both ways) ---------- */
     (function () {
-      if (window.__sqWorldMode !== true) window.__sqWorldMode = false;
+      window.__sqWorldMode = false;
       var ROUTES = ["home", "music", "work", "life", "about"];
       var lock = false, acc = 0, timer = null;
       function idx() { var i = ROUTES.indexOf((SQ.Router && SQ.Router.current) || "home"); return i < 0 ? 0 : i; }
