@@ -479,3 +479,7 @@ body:not(.is-scrolled) .site-header:focus-within {
   .cv__board-wrap { max-width: 100%; }
   .cv__eval { min-height: 240px; }
 }
+
+/* nav piece icons */
+.nav-piece { margin-right: 8px; font-size: 14px; line-height: 1; display: inline-block; transform: translateY(1px); }
+.mobile-menu__label .nav-piece { margin-right: 10px; }

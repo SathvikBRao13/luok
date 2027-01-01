@@ -189,8 +189,8 @@
           ? (w.src.indexOf("?") >= 0 ? "&" : "?") + "auto_play=" + (autoplay ? "true" : "false")
           : (autoplay ? "&autoplay=1" : "&autoplay=0"));
         host.appendChild(iframe);
-        if (autoplay) { pendingPlay = true; updateUI(); announceTrack(t.title, true); }
-        else { updateUI(); }
+        if (autoplay) { pendingPlay = true; playing = true; updateUI(); announceTrack(t.title, true); }
+        else { playing = false; updateUI(); }
       }).catch(function () {
         if (seq !== loadSeq) return;
         iframe = null;
