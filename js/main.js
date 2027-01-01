@@ -203,9 +203,9 @@
     /* ---------- Enter the world: start music + transition only here ---------- */
     var enterBtn = document.getElementById("home-enter-btn");
     if (enterBtn) {
-      enterBtn.addEventListener("click", function () {
+      enterBtn.addEventListener("click", function (e) {
         window.__sqEnterWorldNav = true;
-        window.__sqWorldMode = true;
+        window.__sqWorldMode = !!(e && e.isTrusted); // only real user click
         try {
           if (window.BGPlayer) {
             if (window.BGPlayer.isMuted && window.BGPlayer.isMuted()) window.BGPlayer.unmute();
@@ -228,6 +228,7 @@
 
     /* ---------- After Enter the world: scroll boundary moves to next/prev page (ordered, both ways) ---------- */
     (function () {
+      if (window.__sqWorldMode !== true) window.__sqWorldMode = false;
       var ROUTES = ["home", "music", "work", "life", "about"];
       var lock = false, acc = 0, timer = null;
       function idx() { var i = ROUTES.indexOf((SQ.Router && SQ.Router.current) || "home"); return i < 0 ? 0 : i; }
@@ -252,7 +253,6 @@
         var i = idx(), next = i + dir;
         if (next < 0 || next >= ROUTES.length) return;
         lock = true; acc = 0;
-        window.__sqWorldMode = true;
         window.__sqScrollNav = true;
         SQ.Router.go(ROUTES[next]);
         setTimeout(function () { lock = false; }, 1000);
