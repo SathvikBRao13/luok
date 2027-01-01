@@ -202,7 +202,7 @@ window.SITE_CONTENT = {
       tags: ["Node.js", "MCP", "Audit", "Tests"],
       summary: "One shared memory layer across Antigravity and OpenCode coding agents — hackathon demo.",
       details: "Connects both harnesses to a Meko datapack, with before/after APIs, a 0/5 → 5/5 compliance audit and passing node:test suites.",
-      image: "assets/projects/meko-one-memory-yosh.png",
+      image: "assets/projects/meko-memory.png",
       links: [{ label: "Open on GitHub", url: "https://github.com/SathvikBRao13/meko-one-memory-yosh" }]
     },
     {
