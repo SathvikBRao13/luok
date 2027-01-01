@@ -4,10 +4,11 @@
 
 .bgp {
   position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 400;
+  left: 0; right: 0; top: 0; bottom: auto;
+  z-index: 600;
   background: transparent;
   border-top: none;
+  border-bottom: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   font-family: "Syne", sans-serif;
@@ -81,8 +82,7 @@
 }
 .bgp__widget iframe { width: 320px; height: 320px; border: 0; }
 
-/* Keep toasts above the player bar */
-.toast-wrap { bottom: 88px !important; }
+/* Toasts default position */
 
 @media (max-width: 760px) {
   .bgp__inner { width: calc(100% - 28px); min-height: 62px; gap: 10px; }
@@ -91,5 +91,5 @@
   .bgp__btn { padding: 9px 10px; font-size: 9px; }
   .bgp__btn--like { font-size: 0 !important; padding: 9px 12px !important; }
   .bgp__btn--like::before { content: "♥ ↗"; font-size: 12px; }
-  .toast-wrap { bottom: 76px !important; }
+
 }

@@ -1,4 +1,4 @@
-/* SOUNDQUEST — persistent background music player (SoundCloud / YouTube). */
+﻿/* SOUNDQUEST — persistent background music player (SoundCloud / YouTube). */
 (function () {
   "use strict";
 
@@ -121,6 +121,7 @@
       else label = "♥ OPEN TRACK ↗";
       openLink.textContent = label;
       openLink.href = url;
+      try { window.dispatchEvent(new CustomEvent("bgp-state", { detail: { playing: playing } })); } catch (e) {}
     }
 
     function loadTrack(index, autoplay) {
@@ -220,6 +221,14 @@
     }
     document.addEventListener("pointerdown", firstGesture, { once: true });
     document.addEventListener("keydown", firstGesture, { once: true });
+
+    window.BGPlayer = {
+      play: play,
+      pause: pause,
+      toggle: function () { if (playing) pause(); else play(); return playing; },
+      isPlaying: function () { return playing; },
+      next: function () { started = true; loadTrack(current + 1, true); toast("Next: " + tracks[current].title, "info"); }
+    };
 
     /* Load (but do not autoplay) the first track. */
     loadTrack(0, false);

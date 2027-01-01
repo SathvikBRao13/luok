@@ -1,4 +1,4 @@
-/* SOUNDQUEST — bootstrap: render, route, wire all interactions. */
+﻿/* SOUNDQUEST — bootstrap: render, route, wire all interactions. */
 (function () {
   "use strict";
 
@@ -32,16 +32,28 @@
     /* ---------- Ambient background ---------- */
     try { window.initBackground(); } catch (e) { /* background is decorative */ }
 
-    /* ---------- Sound toggle ---------- */
+    /* ---------- Sound toggle (controls music player) ---------- */
     var soundBtn = document.getElementById("sound-toggle");
     var soundLabel = document.getElementById("sound-toggle-label");
-    if (soundBtn && window.AmbientAudio) {
+    function syncSoundBtn(on) {
+      if (!soundBtn) return;
+      soundBtn.classList.toggle("is-on", !!on);
+      soundBtn.setAttribute("aria-pressed", String(!!on));
+      soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+      if (soundLabel) soundLabel.textContent = on ? "Sound on" : "Sound off";
+    }
+    if (soundBtn) {
       soundBtn.addEventListener("click", function () {
-        var on = window.AmbientAudio.toggle();
-        soundBtn.classList.toggle("is-on", on);
-        soundBtn.setAttribute("aria-pressed", String(on));
-        soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-        if (soundLabel) soundLabel.textContent = on ? "Sound on" : "Sound off";
+        if (window.BGPlayer && typeof window.BGPlayer.toggle === "function") {
+          window.BGPlayer.toggle();
+          syncSoundBtn(window.BGPlayer.isPlaying());
+        } else if (window.AmbientAudio) {
+          var on = window.AmbientAudio.toggle();
+          syncSoundBtn(on);
+        }
+      });
+      window.addEventListener("bgp-state", function (e) {
+        syncSoundBtn(e && e.detail && e.detail.playing);
       });
     }
 

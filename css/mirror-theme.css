@@ -1,4 +1,4 @@
-/* ==========================================================
+﻿/* ==========================================================
    SOUNDQUEST — Clean AMOLED skin
    Pure black · Syne only · hairline rules · signal red accent.
    Loaded LAST after styles.css. Visual override only.
@@ -389,3 +389,11 @@ body.home-immersive,
 body.home-immersive .screen--home { cursor: none; }
 body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; transition: background 0.6s ease; }
 .ig-bg::after { transition: background 0.6s ease; }
+
+/* Music player moved to top */
+.site-header { top: 70px !important; }
+.main { padding-top: calc(var(--header-h) + 70px) !important; }
+@media (max-width: 760px) {
+  .site-header { top: 62px !important; }
+  .main { padding-top: calc(var(--header-h) + 62px) !important; }
+}
