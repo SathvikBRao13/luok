@@ -216,6 +216,7 @@
     var enterBtn = document.getElementById("home-enter-btn");
     if (enterBtn) {
       enterBtn.addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
         goFullscreen();
         resetWheelNav();
         window.__sqEnterWorldNav = true;
@@ -232,6 +233,7 @@
             window.AmbientAudio.start();
           }
         } catch (e) { /* ignore */ }
+        window.SQ.Router.go("music");
       });
     }
 
