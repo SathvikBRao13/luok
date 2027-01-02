@@ -115,10 +115,16 @@
       var isTarget = section.getAttribute("data-screen") === route;
       section.classList.toggle("is-active", isTarget);
       section.classList.remove("enter-forward", "enter-backward", "enter-initial");
+      section.style.removeProperty("animation");
       if (isTarget) {
         if (useSlide) {
           void section.offsetWidth;
+          var slideName = diff > 0 ? "pageTurnUp" : "pageTurnDown";
           section.classList.add(diff > 0 ? "enter-forward" : "enter-backward");
+          section.style.setProperty("animation", slideName + " 2200ms cubic-bezier(0.16, 1, 0.3, 1) both", "important");
+          setTimeout(function () {
+            if (section.getAttribute("data-screen") === SQ.Router.current) section.style.removeProperty("animation");
+          }, 2400);
         } else if (initial) {
           section.classList.add("enter-initial");
         }
