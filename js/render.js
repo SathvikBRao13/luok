@@ -77,7 +77,7 @@
         setText("home-stat-value", s0.value);
         setText("home-stat-label", s0.label.toLowerCase());
       }
-      setText("footer-name", p.name);
+      setText("footer-name", "");
     },
 
     /* ---------------- MUSIC ---------------- */
