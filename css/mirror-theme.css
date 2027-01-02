@@ -339,7 +339,7 @@ body::before, body::after { display: none !important; }
 .toast { border-radius: 0 !important; background: rgba(0,0,0,0.96) !important; border: 1px solid #333 !important; font-family: "Syne", sans-serif !important; font-size: 11px !important; }
 .toast--success { border-color: color-mix(in srgb, var(--accent), transparent 45%) !important; }
 .site-footer { background: transparent !important; border-top: none !important; padding: 22px 16px !important; position: relative; z-index: 2; overflow-x: hidden; }
-.site-footer__inner { font-family: "Syne", sans-serif !important; font-size: 10px !important; letter-spacing: 0.1em !important; text-transform: uppercase; color: #777 !important; }
+.site-footer__inner { font-family: "Syne", sans-serif !important; font-size: 10px !important; letter-spacing: 0.1em !important; text-transform: none !important; color: #777 !important; }
 .site-footer__brand { font-family: "Syne", sans-serif !important; color: var(--fg) !important; }
 .site-footer__glyph { color: var(--accent) !important; }
 .site-footer__copy, .site-footer__copy span { color: var(--accent) !important; }
