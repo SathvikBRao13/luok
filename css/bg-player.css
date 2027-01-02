@@ -129,18 +129,55 @@
   .hp__btn { width: 44px; height: 44px; }
 }
 
-/* ---------- Now playing swipe label (hidden to prevent overlap) ---------- */
-.hp__now { display: none !important; }
-
-/* fixed now-playing label (visible even when header hidden) */
+/* ---------- Now playing swipe label ---------- */
 .hp__now {
   position: fixed;
   top: 28px;
-  right: 140px;
+  right: 160px;
   z-index: 700;
   pointer-events: none;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(18px);
+  white-space: nowrap;
+}
+.hp__now-text {
+  display: inline-block;
+  padding-right: 10px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d8d8d8;
+  white-space: nowrap;
+}
+.hp__now.is-show {
+  animation: hpNowIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.hp__now.is-hide {
+  animation: hpNowOut 0.6s ease forwards;
+}
+@keyframes hpNowIn {
+  from { opacity: 0; transform: translateX(18px); filter: blur(4px); max-width: 0; }
+  to   { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 240px; }
+}
+@keyframes hpNowOut {
+  from { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 240px; }
+  to   { opacity: 0; transform: translateX(-16px); filter: blur(8px); max-width: 0; }
+}
+@media (max-width: 1100px) {
+  .hp__now { right: 190px; }
 }
 @media (max-width: 760px) {
-  .hp__now { top: 22px; right: 120px; }
+  .hp__now { right: 210px; top: 24px; }
+  .hp__now-text { font-size: 9px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+  @keyframes hpNowIn {
+    from { opacity: 0; transform: translateX(18px); filter: blur(4px); max-width: 0; }
+    to   { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 110px; }
+  }
+  @keyframes hpNowOut {
+    from { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 110px; }
+    to   { opacity: 0; transform: translateX(-16px); filter: blur(8px); max-width: 0; }
+  }
 }
 
