@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#07070f">
   <script>
   (function () {
-    var V = "luok-intro-45";
+    var V = "luok-intro-46";
     try {
       var u = new URL(location.href);
       if (localStorage.getItem("sq_v") !== V || u.searchParams.get("v") !== V) {
@@ -95,7 +95,6 @@
   <!-- Mobile full-screen menu -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <div class="mobile-menu__inner">
-      <p class="mobile-menu__eyebrow">Select destination</p>
       <nav aria-label="Mobile navigation">
         <ul class="mobile-menu__list">
           <li><a class="mobile-menu__link" href="#/home" data-route="home"><span class="mobile-menu__label">Home</span><span class="mobile-menu__hint">Title screen</span></a></li>
@@ -105,7 +104,7 @@
           <li><a class="mobile-menu__link" href="#/about" data-route="about"><span class="mobile-menu__label">About</span><span class="mobile-menu__hint">Bio &amp; contact</span></a></li>
         </ul>
       </nav>
-      <p class="mobile-menu__footer"><span aria-hidden="true">♟ </span>Press a destination to enter</p>
+
     </div>
   </div>
 
