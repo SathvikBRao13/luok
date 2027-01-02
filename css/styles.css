@@ -2034,7 +2034,6 @@ code {
 .site-footer__gold { color: var(--gold); }
 .site-footer__cyan { color: var(--cyan); }
 .site-footer__copy { font-size: 0.78rem; color: var(--mist-muted); overflow-wrap: anywhere; }
-#footer-name { display: none !important; }
 
 /* ==========================================================
    RESPONSIVE
