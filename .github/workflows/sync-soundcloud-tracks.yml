@@ -29,12 +29,10 @@ jobs:
           try { existing = JSON.parse(fs.readFileSync(existingPath,'utf8')); } catch(e) {}
           const byLink = {};
           existing.forEach(t => { if(t && t.link) byLink[t.link]=t; });
-          // add/update found tracks (keeps existing metadata); keep existing tracks not found (conservative)
-          const merged = [];
-          const seenOut = {};
-          found.forEach(t => {
+          // Use scraped list as source of truth (adds + removes). Keep existing metadata.
+          const merged = found.map(t => {
             const prev = byLink[t.link] || {};
-            merged.push({
+            return {
               title: t.title || prev.title || 'Untitled',
               genre: prev.genre || 'Original',
               year: t.year || prev.year || '',
@@ -43,10 +41,8 @@ jobs:
               link: t.link,
               art: prev.art || undefined,
               accent: prev.accent || undefined
-            });
-            seenOut[t.link]=1;
+            };
           });
-          existing.forEach(t => { if(t && t.link && !seenOut[t.link]) merged.push(t); });
           fs.mkdirSync('data',{recursive:true});
           fs.writeFileSync(existingPath, JSON.stringify(merged, null, 2) + '\n');
           console.log('tracks:', merged.length);

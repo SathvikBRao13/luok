@@ -144,26 +144,6 @@ window.SITE_CONTENT = {
       link: "https://soundcloud.com/dvw-561798069/helldrive-raw-freestyle",
       accent: "#e7c377"
     },
-    {
-      title: "error",
-      genre: "R&B / Soul",
-      year: "2026",
-      role: "Artist",
-      description: "R&B / soul freestyle.",
-      art: "https://i1.sndcdn.com/artworks-ZzmessNbX3cl6VYu-RzoY4A-t500x500.jpg",
-      link: "https://soundcloud.com/dvw-561798069/error",
-      accent: "#ff7ab6"
-    },
-    {
-      title: "flower",
-      genre: "—",
-      year: "2026",
-      role: "Artist / Producer",
-      description: "Out now on SoundCloud.",
-      art: "https://i1.sndcdn.com/artworks-8h9yC9cS4eD7ipcC-i1pFig-t500x500.jpg",
-      link: "https://soundcloud.com/dvw-561798069/gudiya",
-      accent: "#f59e6c"
-    }
   ],
 
   projects: [
