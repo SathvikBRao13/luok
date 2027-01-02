@@ -400,13 +400,30 @@
       var scLink = null;
       for (var i=0;i<links.length;i++){ if(links[i] && links[i].type === "soundcloud"){ scLink = links[i]; break; } }
       var pageUrl = ((scLink && scLink.url) ? scLink.url : "https://soundcloud.com/dvw-561798069").replace(/\/+$/,"") + "/tracks";
-      var proxies = [
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
-        "https://corsproxy.io/?url=" + encodeURIComponent(pageUrl)
-      ];
-      function fetchText(i){
-        if(i>=proxies.length) return Promise.reject(new Error("no proxy"));
-        return fetch(proxies[i], {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("bad"); return r.text(); }).catch(function(){ return fetchText(i+1); });
+
+      function applyTracks(merged){
+        if(!merged || !merged.length) return;
+        C.music = merged;
+        if (window.SQ && window.SQ.Render && window.SQ.Render.music) window.SQ.Render.music(C);
+        if (window.BGPlayer && window.BGPlayer.refreshTracks) window.BGPlayer.refreshTracks(merged);
+      }
+      function mergeTracks(dynamicTracks){
+        var old = (C && C.music) || [];
+        var byLink = {};
+        old.forEach(function(t){ if(t && t.link) byLink[t.link] = t; });
+        return dynamicTracks.map(function(t){
+          var prev = byLink[t.link] || {};
+          return {
+            title: t.title || prev.title || "Untitled",
+            genre: t.genre || prev.genre || "Original",
+            year: t.year || prev.year || "",
+            role: t.role || prev.role || "Produce · Mix",
+            description: t.description || prev.description || "Out now on SoundCloud.",
+            link: t.link,
+            art: t.art || prev.art || undefined,
+            accent: t.accent || prev.accent || undefined
+          };
+        });
       }
       function parseTracks(html){
         var doc = new DOMParser().parseFromString(html, "text/html");
@@ -425,36 +442,29 @@
           var timeEl = item.querySelector("time[pubdate]");
           var date = timeEl ? (timeEl.getAttribute("datetime") || timeEl.textContent || "").trim() : "";
           var m = date.match(/(\d{4})/);
-          var year = m ? m[1] : "";
-          out.push({title:title, link:full, year:year});
+          out.push({title:title, link:full, year:m?m[1]:""});
         });
         return out;
       }
-      function mergeTracks(dynamicTracks){
-        var old = (C && C.music) || [];
-        var byLink = {};
-        old.forEach(function(t){ if(t && t.link) byLink[t.link] = t; });
-        return dynamicTracks.map(function(t){
-          var prev = byLink[t.link] || {};
-          return {
-            title: t.title || prev.title || "Untitled",
-            genre: prev.genre || "Original",
-            year: t.year || prev.year || "",
-            role: prev.role || "Produce · Mix",
-            description: prev.description || "Out now on SoundCloud.",
-            link: t.link,
-            art: prev.art || undefined
-          };
-        });
+      function fetchProxy(){
+        var proxies = [
+          "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
+          "https://corsproxy.io/?url=" + encodeURIComponent(pageUrl)
+        ];
+        function fetchText(i){
+          if(i>=proxies.length) return Promise.reject(new Error("no proxy"));
+          return fetch(proxies[i], {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("bad"); return r.text(); }).catch(function(){ return fetchText(i+1); });
+        }
+        return fetchText(0).then(function(html){ var dyn=parseTracks(html); if(!dyn.length) throw new Error("empty"); return mergeTracks(dyn); });
       }
-      fetchText(0).then(function(html){
-        var dyn = parseTracks(html);
-        if(!dyn.length) return;
-        var merged = mergeTracks(dyn);
-        C.music = merged;
-        if (window.SQ && window.SQ.Render && window.SQ.Render.music) window.SQ.Render.music(C);
-        if (window.BGPlayer && window.BGPlayer.refreshTracks) window.BGPlayer.refreshTracks(merged);
-      }).catch(function(){ /* keep hardcoded */ });
+
+      // 1) same-origin data/tracks.json (reliable)  2) live proxy scrape
+      fetch("data/tracks.json", {cache:"no-store"})
+        .then(function(r){ if(!r.ok) throw new Error("no json"); return r.json(); })
+        .then(function(arr){
+          if(Array.isArray(arr) && arr.length) { applyTracks(mergeTracks(arr)); return; }
+          throw new Error("bad json");
+        })
+        .catch(function(){ return fetchProxy().then(applyTracks).catch(function(){}); });
     });
   })();
-

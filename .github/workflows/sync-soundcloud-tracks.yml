@@ -1,0 +1,61 @@
+name: Sync SoundCloud tracks
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and parse SoundCloud tracks
+        run: |
+          curl -sL -A "Mozilla/5.0" "https://soundcloud.com/dvw-561798069/tracks" -o /tmp/sc.html
+          node - <<'NODE'
+          const fs = require('fs');
+          const h = fs.readFileSync('/tmp/sc.html','utf8');
+          const re = /<article[^>]*itemprop="track"[\s\S]*?<h2[^>]*itemprop="name"[\s\S]*?<a[^>]*itemprop="url"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<\/h2>[\s\S]*?<time[^>]*pubdate[^>]*(?:datetime="([^"]+)")?[^>]*>([\s\S]*?)<\/time>/g;
+          let m; const found=[]; const seen={};
+          while((m=re.exec(h))){ const href=m[1]; const full=href.startsWith('http')?href:'https://soundcloud.com'+href; if(seen[full]) continue; seen[full]=1; const title=m[2].replace(/<[^>]+>/g,'').trim(); const date=(m[3]||m[4]||'').trim(); const year=(date.match(/(\d{4})/)||['',''])[1]; found.push({title,link:full,year}); }
+          if(!found.length){ console.log('No tracks parsed; keeping existing.'); process.exit(0); }
+          const existingPath = 'data/tracks.json';
+          let existing = [];
+          try { existing = JSON.parse(fs.readFileSync(existingPath,'utf8')); } catch(e) {}
+          const byLink = {};
+          existing.forEach(t => { if(t && t.link) byLink[t.link]=t; });
+          // add/update found tracks (keeps existing metadata); keep existing tracks not found (conservative)
+          const merged = [];
+          const seenOut = {};
+          found.forEach(t => {
+            const prev = byLink[t.link] || {};
+            merged.push({
+              title: t.title || prev.title || 'Untitled',
+              genre: prev.genre || 'Original',
+              year: t.year || prev.year || '',
+              role: prev.role || 'Produce · Mix',
+              description: prev.description || 'Out now on SoundCloud.',
+              link: t.link,
+              art: prev.art || undefined,
+              accent: prev.accent || undefined
+            });
+            seenOut[t.link]=1;
+          });
+          existing.forEach(t => { if(t && t.link && !seenOut[t.link]) merged.push(t); });
+          fs.mkdirSync('data',{recursive:true});
+          fs.writeFileSync(existingPath, JSON.stringify(merged, null, 2) + '\n');
+          console.log('tracks:', merged.length);
+          NODE
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tracks.json
+          git diff --staged --quiet || git commit -m "chore: sync SoundCloud tracks"
+          git push
