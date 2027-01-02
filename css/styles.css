@@ -2086,7 +2086,6 @@ code {
   .home-cta .btn { width: 100%; justify-content: center; }
   .home-cta { display: grid; gap: 10px; }
   .game-menu__link { padding: 13px 14px; gap: 12px; }
-  .game-menu__icon { display: none; }
 }
 
 /* ==========================================================
