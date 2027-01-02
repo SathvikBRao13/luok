@@ -2033,7 +2033,8 @@ code {
 .site-footer__note { font-size: 0.8rem; color: var(--mist-muted); }
 .site-footer__gold { color: var(--gold); }
 .site-footer__cyan { color: var(--cyan); }
-.site-footer__copy { font-size: 0.78rem; color: var(--mist-muted); }
+.site-footer__copy { font-size: 0.78rem; color: var(--mist-muted); overflow-wrap: anywhere; }
+#footer-name { display: none !important; }
 
 /* ==========================================================
    RESPONSIVE
@@ -2076,7 +2077,8 @@ code {
   .life-toolbar { align-items: stretch; flex-direction: column; }
   .life-toolbar__data { width: 100%; }
   .life-toolbar__data .btn, .life-toolbar__data .file-btn { flex: 1 1 auto; justify-content: center; }
-  .site-footer__inner { flex-direction: column; text-align: center; }
+  .site-footer__inner { flex-direction: column; align-items: flex-start; text-align: left; }
+  .site-footer__copy { overflow-wrap: anywhere; word-break: break-word; }
   .toast-wrap { right: 12px; bottom: 12px; max-width: calc(100vw - 24px); }
 }
 
