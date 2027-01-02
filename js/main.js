@@ -303,6 +303,30 @@
       }
     }, { passive: false });
 
+    // Mobile touch swipe navigation (world-mode, at scroll boundaries)
+    var touchStartY = 0, touchStartX = 0, touchStartTarget = null;
+    window.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      touchStartTarget = e.target;
+    }, { passive: true });
+    window.addEventListener("touchend", function (e) {
+      if (!document.body.classList.contains("world-mode")) return;
+      if (wheelLock || document.body.classList.contains("modal-open")) return;
+      var t = (e.changedTouches && e.changedTouches[0]) || null;
+      if (!t) return;
+      var dy = touchStartY - t.clientY; // positive = swipe up (next)
+      var dx = t.clientX - touchStartX;
+      if (Math.abs(dx) > Math.abs(dy)) return;
+      if (Math.abs(dy) < 60) return;
+      var target = touchStartTarget || e.target;
+      if (canScrollInside(target, dy)) return;
+      if (dy > 0 && !atBottom()) return;
+      if (dy < 0 && !atTop()) return;
+      goWorldNav(dy > 0 ? 1 : -1);
+    }, { passive: true });
+
     // Top-bar/nav clicks: leave "enter the world" mode and use instant navigation (no slide).
     SQ.$$("[data-route]").forEach(function (a) {
       if (a.id === "home-enter-btn") return;
