@@ -390,3 +390,71 @@
     bindHeat(document.getElementById("home-artist-name"));
   })();
 
+  /* ---------- Refresh music list from SoundCloud (fallback to hardcoded) ---------- */
+  (function () {
+    function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+    ready(function(){
+      var C = window.SITE_CONTENT;
+      var p = C && C.profile;
+      var links = (p && p.links) || [];
+      var scLink = null;
+      for (var i=0;i<links.length;i++){ if(links[i] && links[i].type === "soundcloud"){ scLink = links[i]; break; } }
+      var pageUrl = ((scLink && scLink.url) ? scLink.url : "https://soundcloud.com/dvw-561798069").replace(/\/+$/,"") + "/tracks";
+      var proxies = [
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
+        "https://corsproxy.io/?url=" + encodeURIComponent(pageUrl)
+      ];
+      function fetchText(i){
+        if(i>=proxies.length) return Promise.reject(new Error("no proxy"));
+        return fetch(proxies[i], {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("bad"); return r.text(); }).catch(function(){ return fetchText(i+1); });
+      }
+      function parseTracks(html){
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var items = Array.prototype.slice.call(doc.querySelectorAll("article.audible[itemprop='track'], article[itemprop='track']"));
+        var out = [];
+        var seen = {};
+        items.forEach(function(item){
+          var a = item.querySelector("h2[itemprop='name'] a[itemprop='url']") || item.querySelector("a[itemprop='url']");
+          if(!a) return;
+          var href = a.getAttribute("href") || "";
+          if(!href) return;
+          var full = href.indexOf("http") === 0 ? href : "https://soundcloud.com" + href;
+          if(seen[full]) return;
+          seen[full] = true;
+          var title = (a.textContent || "").trim();
+          var timeEl = item.querySelector("time[pubdate]");
+          var date = timeEl ? (timeEl.getAttribute("datetime") || timeEl.textContent || "").trim() : "";
+          var m = date.match(/(\d{4})/);
+          var year = m ? m[1] : "";
+          out.push({title:title, link:full, year:year});
+        });
+        return out;
+      }
+      function mergeTracks(dynamicTracks){
+        var old = (C && C.music) || [];
+        var byLink = {};
+        old.forEach(function(t){ if(t && t.link) byLink[t.link] = t; });
+        return dynamicTracks.map(function(t){
+          var prev = byLink[t.link] || {};
+          return {
+            title: t.title || prev.title || "Untitled",
+            genre: prev.genre || "Original",
+            year: t.year || prev.year || "",
+            role: prev.role || "Produce · Mix",
+            description: prev.description || "Out now on SoundCloud.",
+            link: t.link,
+            art: prev.art || undefined
+          };
+        });
+      }
+      fetchText(0).then(function(html){
+        var dyn = parseTracks(html);
+        if(!dyn.length) return;
+        var merged = mergeTracks(dyn);
+        C.music = merged;
+        if (window.SQ && window.SQ.Render && window.SQ.Render.music) window.SQ.Render.music(C);
+        if (window.BGPlayer && window.BGPlayer.refreshTracks) window.BGPlayer.refreshTracks(merged);
+      }).catch(function(){ /* keep hardcoded */ });
+    });
+  })();
+

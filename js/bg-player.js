@@ -279,7 +279,16 @@
       mute: function () { return setMuted(true); },
       unmute: function () { return setMuted(false); },
       toggleMute: function () { return setMuted(!muted); },
-      isMuted: function () { return muted; }
+      isMuted: function () { return muted; },
+      refreshTracks: function (newTracks) {
+        var list = (newTracks || []).filter(function (t) { return t && t.link; });
+        if (!list.length) return;
+        var curUrl = tracks[current] && tracks[current].link;
+        tracks = list;
+        var found = -1;
+        if (curUrl) { for (var i = 0; i < tracks.length; i++) { if (tracks[i].link === curUrl) { found = i; break; } } }
+        current = found >= 0 ? found : 0;
+      }
     };
 
     /* Load (but do not autoplay) the first track. */
