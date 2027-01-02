@@ -492,3 +492,26 @@
         .catch(function(){ return fetchProxy().then(applyTracks).catch(function(){}); });
     });
   })();
+
+  /* ---------- Refresh Work/Life from JSON files (easy add/delete) ---------- */
+  (function () {
+    function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+    ready(function(){
+      var C = window.SITE_CONTENT;
+      function loadJSON(path){
+        return fetch(path, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("no"); return r.json(); });
+      }
+      loadJSON("data/work.json").then(function(arr){
+        if(Array.isArray(arr) && arr.length){
+          C.projects = arr;
+          if (window.SQ && window.SQ.Render && window.SQ.Render.work) window.SQ.Render.work(C);
+        }
+      }).catch(function(){});
+      loadJSON("data/life.json").then(function(arr){
+        if(Array.isArray(arr)){
+          C.life = arr;
+          if (window.SQ && window.SQ.Render && window.SQ.Render.life) window.SQ.Render.life(C);
+        }
+      }).catch(function(){});
+    });
+  })();
