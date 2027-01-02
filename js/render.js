@@ -278,7 +278,7 @@
       var p = c.profile;
       var setText = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
 
-      setText("about-name", p.name);
+      setText("about-name", "Sathvik");
       setText("about-roles", (p.roles || []).join(" · "));
 
       var bio = $("#about-bio-text");
