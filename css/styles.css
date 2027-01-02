@@ -2098,10 +2098,11 @@ code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .screen.is-active.enter-forward,
+  .screen.is-active.enter-forward {
+    animation: pageTurnUp 2200ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  }
   .screen.is-active.enter-backward {
-    animation-duration: 2200ms !important;
-    transition-duration: 0ms !important;
+    animation: pageTurnDown 2200ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
   }
   .reveal-item { opacity: 1 !important; transform: none !important; }
   .screen.is-active .reveal-item { animation: none !important; }

@@ -386,6 +386,10 @@ body.home-immersive .mobile-menu {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+/* Keep home-layout clickable on mobile so first tap can hit Enter/links */
+body.home-immersive .home-layout {
+  pointer-events: auto !important;
+}
 body.home-immersive,
 body.home-immersive .screen--home { cursor: none; }
 body.home-immersive .ig-bg::after { background: rgba(0,0,0,0.18) !important; transition: background 0.6s ease; }
