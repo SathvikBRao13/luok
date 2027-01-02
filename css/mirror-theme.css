@@ -354,7 +354,7 @@ body::before, body::after { display: none !important; }
   .site-header__inner { height: 68px; min-height: 68px; }
   .home-title__line--main { font-size: clamp(64px, 18vw, 112px) !important; }
   .game-menu__link { padding: 18px 8px !important; gap: 14px !important; }
-  .game-menu__icon { display: none; }
+  .game-menu__icon { width: 28px !important; height: 28px !important; min-width: 28px !important; font-size: 14px !important; }
   .game-menu__title { font-size: 19px !important; }
   .mq-ticker { margin-top: 40px; }
   .toast-wrap { left: 12px !important; bottom: 12px !important; max-width: calc(100vw - 24px); }
