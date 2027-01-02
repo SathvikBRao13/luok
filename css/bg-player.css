@@ -164,15 +164,7 @@
   to   { opacity: 0; transform: translateX(-16px); filter: blur(8px); max-width: 0; }
 }
 @media (max-width: 760px) {
-  .hp__now-text { font-size: 9px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
-  @keyframes hpNowIn {
-    from { opacity: 0; transform: translateX(18px); filter: blur(4px); max-width: 0; }
-    to   { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 130px; }
-  }
-  @keyframes hpNowOut {
-    from { opacity: 1; transform: translateX(0); filter: blur(0); max-width: 130px; }
-    to   { opacity: 0; transform: translateX(-16px); filter: blur(8px); max-width: 0; }
-  }
+  .hp__now { display: none !important; }
 }
 
 /* fixed now-playing label (visible even when header hidden) */
