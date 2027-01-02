@@ -273,14 +273,7 @@ code {
 }
 .brand:hover .brand__mark { transform: rotate(-8deg) scale(1.04); }
 .brand__name {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
-  padding-top: 2px;
-  transition: color 0.2s ease, text-shadow 0.2s ease, filter 0.2s ease;
+  display: none !important;
 }
 /* Logo heatup: hover 5s => slowly heats, then overheated */
 .brand.is-heating .brand__name,
